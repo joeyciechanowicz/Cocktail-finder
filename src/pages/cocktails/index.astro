@@ -1,36 +1,88 @@
 ---
+import CocktailCard from '../../components/CocktailCard.astro';
+import CocktailFilter from '../../components/CocktailFilter.astro';
+import LetterRail from '../../components/LetterRail.astro';
 import Base from '../../layouts/Base.astro';
+import { groupByLetter } from '../../lib/browse.ts';
 import { cocktails } from '../../site/data.ts';
 
-// Basic list for the scaffold; the full A–Z (letter rail, filters, detail pages) is the next milestone.
+const groups = groupByLetter(cocktails, (c) => c.name);
+const counts = new Map([...groups].map(([letter, list]) => [letter, list.length]));
 ---
 
-<Base title="Cocktails A–Z" description="All IBA official cocktails, A–Z.">
-  <section class="stack">
+<Base title="Cocktails A–Z" description={`All ${cocktails.length} IBA official cocktails, A–Z, with ingredients and method.`}>
+  <header class="page-header stack">
     <h1>Cocktails A–Z</h1>
-    <p class="muted">{cocktails.length} IBA official cocktails.</p>
-    <ul class="list">
-      {
-        cocktails.map((c) => (
-          <li>
-            {c.name} <span class="muted">· {c.category}</span>
-          </li>
+    <CocktailFilter />
+  </header>
+
+  <LetterRail counts={counts} />
+
+  <div class="letters">
+    {
+      [...groups]
+        .filter(([, list]) => list.length > 0)
+        .map(([letter, list]) => (
+          <section id={`letter-${letter.toLowerCase()}`} data-letter-section={letter} aria-labelledby={`heading-${letter.toLowerCase()}`}>
+            <h2 id={`heading-${letter.toLowerCase()}`} class="letter-heading">
+              {letter}
+            </h2>
+            <ul class="cards">
+              {list.map((c) => (
+                <CocktailCard cocktail={c} />
+              ))}
+            </ul>
+          </section>
         ))
-      }
-    </ul>
-  </section>
+    }
+  </div>
 </Base>
 
 <style>
-  .list {
-    columns: 16rem auto;
-    gap: var(--space-l);
+  .page-header {
+    --stack-space: var(--space-m);
+    margin-block-end: var(--space-m);
+  }
+
+  .letters {
+    container-type: inline-size;
+  }
+
+  section {
+    /* Keep the heading clear of the sticky letter rail when jumping to it. */
+    scroll-margin-block-start: 4.5rem;
+    padding-block-start: var(--space-l);
+  }
+
+  .letter-heading {
+    font-size: var(--step-3);
+    color: var(--color-accent);
+    margin-block-end: var(--space-s);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
     padding: 0;
     list-style: none;
+  }
 
-    & li {
-      break-inside: avoid;
-      padding-block: var(--space-3xs);
+  @container (min-width: 34rem) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @container (min-width: 52rem) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @container (min-width: 70rem) {
+    .cards {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

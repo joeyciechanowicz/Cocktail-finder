@@ -1,0 +1,277 @@
+---
+import CategoryBadge from '../../components/CategoryBadge.astro';
+import Base from '../../layouts/Base.astro';
+import { formatAmount, formatLine } from '../../lib/format.ts';
+import type { Cocktail } from '../../lib/schema.ts';
+import { cocktails } from '../../site/data.ts';
+import { GLASS_LABELS } from '../../site/labels.ts';
+import { url } from '../../site/url.ts';
+
+export function getStaticPaths() {
+  return cocktails.map((cocktail, i) => ({
+    params: { slug: cocktail.slug },
+    props: { cocktail, prev: cocktails[i - 1], next: cocktails[i + 1] },
+  }));
+}
+
+interface Props {
+  cocktail: Cocktail;
+  prev: Cocktail | undefined;
+  next: Cocktail | undefined;
+}
+
+const { cocktail, prev, next } = Astro.props;
+const { name, aliases, category, glass, ingredients, method, garnish, variations, source } = cocktail;
+const listedAs = source.originalName && source.originalName !== name ? source.originalName : undefined;
+
+const description = `${name}: ${ingredients
+  .filter((l) => !l.optional)
+  .map((l) => l.label)
+  .join(', ')}. IBA official recipe with method${garnish ? ' and garnish' : ''}.`;
+
+// schema.org Recipe structured data, so search engines can show the recipe.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Recipe',
+  name,
+  ...(aliases?.length ? { alternateName: aliases } : {}),
+  recipeCategory: 'Cocktail',
+  recipeIngredient: ingredients.map(formatLine),
+  recipeInstructions: [{ '@type': 'HowToStep', text: method }, ...(garnish ? [{ '@type': 'HowToStep', text: `Garnish: ${garnish}` }] : [])],
+  ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
+};
+---
+
+<Base title={name} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <p class="back"><a href={url('cocktails')}>← All cocktails</a></p>
+
+  <article class="cocktail">
+    <header class="cocktail__header stack">
+      <h1 style={`view-transition-name: cocktail-${cocktail.slug}`}>{name}</h1>
+      {aliases?.length ? <p class="muted">Also known as {aliases.join(', ')}</p> : null}
+      <ul class="meta" role="list">
+        <li><CategoryBadge category={category} /></li>
+        {glass && <li class="muted">Glass: {GLASS_LABELS[glass]}</li>}
+      </ul>
+    </header>
+
+    <div class="recipe">
+      <section class="recipe__ingredients" aria-labelledby="ingredients-heading">
+        <h2 id="ingredients-heading">Ingredients</h2>
+        <ul class="ingredients" role="list">
+          {
+            ingredients.map((line) => {
+              const { amount, note } = formatAmount(line);
+              return (
+                <li data-ids={line.ids.join(' ')} class:list={{ optional: line.optional }}>
+                  <span class="ingredients__amount">{amount}</span>
+                  <span class="ingredients__label">
+                    {line.label}
+                    {note && <span class="muted">, {note}</span>}
+                    {line.optional && <span class="tag">optional</span>}
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </section>
+
+      <section class="recipe__method stack" aria-labelledby="method-heading">
+        <h2 id="method-heading">Method</h2>
+        <p>{method}</p>
+        {
+          garnish && (
+            <>
+              <h3>Garnish</h3>
+              <p>{garnish}</p>
+            </>
+          )
+        }
+      </section>
+    </div>
+
+    {
+      variations?.length ? (
+        <section class="variations stack" aria-labelledby="variations-heading">
+          <h2 id="variations-heading">Variations</h2>
+          <dl>
+            {variations.map((v) => (
+              <div>
+                <dt>{v.name}</dt>
+                <dd>{v.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null
+    }
+
+    <p class="source muted">
+      Recipe: {source.name}{listedAs && <> (listed as “{listedAs}”)</>}.
+    </p>
+  </article>
+
+  <nav class="pager" aria-label="Previous and next cocktail">
+    {
+      prev ? (
+        <a href={url('cocktails', prev.slug)} rel="prev">
+          <span class="muted">Previous</span>
+          {prev.name}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      next && (
+        <a href={url('cocktails', next.slug)} rel="next" class="pager__next">
+          <span class="muted">Next</span>
+          {next.name}
+        </a>
+      )
+    }
+  </nav>
+</Base>
+
+<style>
+  .back {
+    margin-block-end: var(--space-m);
+    font-size: var(--step--1);
+  }
+
+  .cocktail {
+    container-type: inline-size;
+  }
+
+  .cocktail__header {
+    --stack-space: var(--space-xs);
+    margin-block-end: var(--space-l);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-s);
+    padding: 0;
+    list-style: none;
+    font-size: var(--step--1);
+  }
+
+  .recipe {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  @container (min-width: 44rem) {
+    .recipe {
+      grid-template-columns: minmax(16rem, 2fr) 3fr;
+      gap: var(--space-xl);
+    }
+  }
+
+  .recipe h2,
+  .variations h2 {
+    font-size: var(--step-1);
+    margin-block-end: var(--space-s);
+  }
+
+  .recipe__ingredients {
+    padding: var(--space-m);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    align-self: start;
+  }
+
+  .ingredients {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: 0;
+    list-style: none;
+
+    & li {
+      display: grid;
+      grid-template-columns: 6.5rem 1fr;
+      gap: var(--space-xs);
+      padding-block: var(--space-3xs);
+      border-block-end: 1px dashed var(--color-border);
+
+      &:last-child {
+        border-block-end: 0;
+      }
+    }
+  }
+
+  .ingredients__amount {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+  }
+
+  .tag {
+    margin-inline-start: var(--space-2xs);
+    padding: 0 0.5em;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-2);
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+
+  .recipe__method {
+    --stack-space: var(--space-xs);
+
+    & h3 {
+      font-size: var(--step-0);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      margin-block-start: var(--space-m);
+    }
+  }
+
+  .variations {
+    --stack-space: var(--space-s);
+    margin-block-start: var(--space-xl);
+
+    & dl {
+      display: grid;
+      gap: var(--space-s);
+    }
+
+    & dt {
+      font-weight: 700;
+    }
+  }
+
+  .source {
+    margin-block-start: var(--space-xl);
+    font-size: var(--step--1);
+  }
+
+  .pager {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-m);
+    border-block-start: 1px solid var(--color-border);
+
+    & a {
+      display: grid;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: var(--step-1);
+
+      & span {
+        font-family: var(--font-sans);
+        font-size: var(--step--1);
+      }
+    }
+  }
+
+  .pager__next {
+    text-align: end;
+  }
+</style>

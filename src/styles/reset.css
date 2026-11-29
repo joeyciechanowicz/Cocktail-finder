@@ -9,6 +9,11 @@
     margin: 0;
   }
 
+  /* Author display rules (grid, flex) must never un-hide an element with the hidden attribute. */
+  [hidden] {
+    display: none !important;
+  }
+
   html {
     -webkit-text-size-adjust: none;
     text-size-adjust: none;

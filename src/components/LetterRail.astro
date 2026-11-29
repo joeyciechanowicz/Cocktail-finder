@@ -1,0 +1,78 @@
+---
+interface Props {
+  /** Letter → number of cocktails starting with it. */
+  counts: Map<string, number>;
+}
+const { counts } = Astro.props;
+---
+
+<nav class="rail" aria-label="Jump to letter">
+  <ol>
+    {
+      [...counts].map(([letter, count]) => (
+        <li>
+          {count > 0 ? (
+            <a href={`#letter-${letter.toLowerCase()}`} data-letter={letter}>
+              {letter}
+            </a>
+          ) : (
+            <span aria-hidden="true">{letter}</span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .rail {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+    margin-inline: calc(-1 * var(--space-2xs));
+    padding: var(--space-2xs);
+    background: color-mix(in oklab, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-block-end: 1px solid var(--color-border);
+
+    & ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3xs);
+      padding: 0;
+      list-style: none;
+    }
+
+    & a,
+    & span {
+      display: grid;
+      place-items: center;
+      min-inline-size: 2rem;
+      min-block-size: 2rem;
+      border-radius: var(--radius-s);
+      font-weight: 600;
+      font-size: var(--step--1);
+    }
+
+    & a {
+      color: var(--color-text);
+      text-decoration: none;
+
+      &:hover {
+        background: var(--color-surface-2);
+      }
+
+      /* Set by the filter when no visible cocktail starts with this letter. */
+      &[aria-disabled='true'] {
+        color: var(--color-text-muted);
+        opacity: 0.45;
+        pointer-events: none;
+      }
+    }
+
+    & span {
+      color: var(--color-text-muted);
+      opacity: 0.45;
+    }
+  }
+</style>
