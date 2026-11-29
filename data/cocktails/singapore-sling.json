@@ -1,0 +1,79 @@
+{
+  "slug": "singapore-sling",
+  "name": "Singapore Sling",
+  "category": "Contemporary Classics",
+  "glass": "hurricane",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cherry-liqueur"
+      ],
+      "label": "Cherry Liqueur",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cointreau"
+      ],
+      "label": "Cointreau",
+      "quantity": 7.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "benedictine"
+      ],
+      "label": "Dom Bénédictine",
+      "quantity": 7.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "pineapple-juice"
+      ],
+      "label": "Fresh Pineapple Juice",
+      "quantity": 120,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "grenadine"
+      ],
+      "label": "Grenadine Syrup",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 1,
+      "unit": "dash"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker filled with ice cubes. Shake well. Strain into Hurricane glass.",
+  "garnish": "Pineapple and maraschino cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Singapore Sling"
+  }
+}

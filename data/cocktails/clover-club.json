@@ -1,0 +1,48 @@
+{
+  "slug": "clover-club",
+  "name": "Clover Club",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "raspberry-syrup"
+      ],
+      "label": "Raspberry Syrup",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": null,
+      "unit": "drop",
+      "note": "a few drops"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "garnish": "Fresh raspberries",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Clover Club"
+  }
+}

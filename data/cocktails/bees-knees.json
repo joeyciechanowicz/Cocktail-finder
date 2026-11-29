@@ -1,0 +1,47 @@
+{
+  "slug": "bees-knees",
+  "name": "Bee's Knees",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "london-dry-gin"
+      ],
+      "label": "Dry Gin",
+      "quantity": 52.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "honey-syrup"
+      ],
+      "label": "Honey Syrup",
+      "quantity": 2,
+      "unit": "teaspoon"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-juice"
+      ],
+      "label": "Fresh Orange Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Stir honey with lemon and orange juices until it dissolves, add gin and shake with ice. Strain into a chilled cocktail glass.",
+  "garnish": "Lemon or orange zest (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Bee's Knees"
+  }
+}

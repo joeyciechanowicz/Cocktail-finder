@@ -1,0 +1,39 @@
+{
+  "slug": "planters-punch",
+  "name": "Planter's Punch",
+  "category": "The Unforgettables",
+  "glass": "tumbler",
+  "ingredients": [
+    {
+      "ids": [
+        "jamaican-rum"
+      ],
+      "label": "Jamaican Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sugar-cane-juice"
+      ],
+      "label": "Sugar Cane Juice",
+      "quantity": 30,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients directly in a small tumbler or a typical terracotta glass. Add dilution up to taste; it can be given by water, ice or fresh juices.",
+  "garnish": "Orange zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Planter's Punch"
+  }
+}

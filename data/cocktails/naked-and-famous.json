@@ -1,0 +1,46 @@
+{
+  "slug": "naked-and-famous",
+  "name": "Naked and Famous",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "mezcal"
+      ],
+      "label": "Mezcal",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "yellow-chartreuse"
+      ],
+      "label": "Yellow Chartreuse",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "aperol"
+      ],
+      "label": "Aperol",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Naked and Famous"
+  }
+}

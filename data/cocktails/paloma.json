@@ -1,0 +1,47 @@
+{
+  "slug": "paloma",
+  "name": "Paloma",
+  "category": "New Era Drinks",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "tequila"
+      ],
+      "label": "100% Agave Tequila",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "salt"
+      ],
+      "label": "Salt",
+      "quantity": 1,
+      "unit": "pinch"
+    },
+    {
+      "ids": [
+        "grapefruit-soda"
+      ],
+      "label": "Pink Grapefruit Soda",
+      "quantity": 100,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour the tequila into a highball glass, squeeze the lime juice. Add ice and salt, fill up pink grapefruit soda. Stir gently.",
+  "garnish": "Lime slice",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Paloma"
+  }
+}

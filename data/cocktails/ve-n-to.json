@@ -1,0 +1,57 @@
+{
+  "slug": "ve-n-to",
+  "name": "VE.N.TO",
+  "category": "New Era Drinks",
+  "glass": "tumbler",
+  "ingredients": [
+    {
+      "ids": [
+        "grappa"
+      ],
+      "label": "White Smooth Grappa",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "honey-syrup"
+      ],
+      "label": "Honey Mix",
+      "quantity": 15,
+      "unit": "ml",
+      "note": "replace water with chamomile"
+    },
+    {
+      "ids": [
+        "chamomile-cordial"
+      ],
+      "label": "Chamomile Cordial",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": 10,
+      "unit": "ml",
+      "optional": true
+    }
+  ],
+  "method": "Pour all ingredients into the shaker. Shake vigorously with ice. Strain into a chilled small tumbler glass filled with ice. If desired, water can be replaced by chamomile infusion in the honey mix.",
+  "garnish": "Lemon zest and white grapes",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "VE.N.TO"
+  }
+}

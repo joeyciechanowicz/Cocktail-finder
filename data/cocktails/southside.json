@@ -1,0 +1,60 @@
+{
+  "slug": "southside",
+  "name": "Southside",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "london-dry-gin"
+      ],
+      "label": "London Dry Gin",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "mint"
+      ],
+      "label": "Mint Leaves",
+      "quantity": {
+        "min": 5,
+        "max": 6
+      },
+      "unit": "piece"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": null,
+      "unit": "drop",
+      "optional": true,
+      "note": "a few drops"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, double-strain into chilled cocktail glass. If egg white is used, shake vigorously.",
+  "garnish": "Mint sprigs",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Southside"
+  }
+}

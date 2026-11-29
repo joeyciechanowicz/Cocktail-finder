@@ -1,0 +1,31 @@
+{
+  "slug": "dry-martini",
+  "name": "Dry Martini",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "dry-vermouth"
+      ],
+      "label": "Dry Vermouth",
+      "quantity": 10,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into chilled martini cocktail glass.",
+  "garnish": "Oil squeezed from lemon peel onto the drink, or green olives if requested",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Dry Martini"
+  }
+}

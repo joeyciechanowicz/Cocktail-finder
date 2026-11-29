@@ -1,0 +1,72 @@
+{
+  "slug": "bloody-mary",
+  "name": "Bloody Mary",
+  "category": "Contemporary Classics",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "tomato-juice"
+      ],
+      "label": "Tomato Juice",
+      "quantity": 90,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "worcestershire-sauce"
+      ],
+      "label": "Worcestershire Sauce",
+      "quantity": 2,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "hot-sauce"
+      ],
+      "label": "Tabasco",
+      "quantity": null,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "celery-salt"
+      ],
+      "label": "Celery Salt",
+      "quantity": null,
+      "unit": "pinch"
+    },
+    {
+      "ids": [
+        "black-pepper"
+      ],
+      "label": "Pepper",
+      "quantity": null,
+      "unit": "pinch",
+      "note": "to taste"
+    }
+  ],
+  "method": "Stir gently all the ingredients in a mixing glass with ice, pour into rocks glass. If requested served with ice, pour into highball glass.",
+  "garnish": "Celery, lemon wedge (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Bloody Mary"
+  }
+}

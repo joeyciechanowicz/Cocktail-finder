@@ -1,0 +1,47 @@
+{
+  "slug": "casino",
+  "name": "Casino",
+  "category": "The Unforgettables",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "old-tom-gin"
+      ],
+      "label": "Old Tom Gin",
+      "quantity": 40,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "maraschino-liqueur"
+      ],
+      "label": "Maraschino Luxardo",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-bitters"
+      ],
+      "label": "Orange Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled rocks glass with ice.",
+  "garnish": "Lemon zest and a maraschino cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Casino"
+  }
+}

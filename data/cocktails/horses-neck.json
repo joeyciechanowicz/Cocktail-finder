@@ -1,0 +1,40 @@
+{
+  "slug": "horses-neck",
+  "name": "Horse's Neck",
+  "category": "Contemporary Classics",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 40,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "ginger-ale"
+      ],
+      "label": "Ginger Ale",
+      "quantity": 120,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 1,
+      "unit": "dash",
+      "optional": true
+    }
+  ],
+  "method": "Pour Cognac and ginger ale directly into a highball glass with ice cubes. Stir gently. If preferred, add dashes of Angostura bitters.",
+  "garnish": "Spiral of the rind of one lemon",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Horse's Neck"
+  }
+}

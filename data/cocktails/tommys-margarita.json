@@ -1,0 +1,41 @@
+{
+  "slug": "tommys-margarita",
+  "name": "Tommy's Margarita",
+  "category": "New Era Drinks",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "tequila-reposado"
+      ],
+      "label": "Tequila Agave 100% Reposado",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "Persiano"
+    },
+    {
+      "ids": [
+        "agave-syrup"
+      ],
+      "label": "Agave Syrup",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "1/2 water + 1/2 agave nectar"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into a chilled rocks glass filled with ice.",
+  "garnish": "Lime slice",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Tommy's Margarita"
+  }
+}

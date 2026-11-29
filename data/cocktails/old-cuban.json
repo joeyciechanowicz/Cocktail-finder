@@ -1,0 +1,67 @@
+{
+  "slug": "old-cuban",
+  "name": "Old Cuban",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "mint"
+      ],
+      "label": "Mint Leaves",
+      "quantity": {
+        "min": 6,
+        "max": 8
+      },
+      "unit": "piece"
+    },
+    {
+      "ids": [
+        "aged-rum"
+      ],
+      "label": "Aged Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "champagne",
+        "prosecco"
+      ],
+      "label": "Brut Champagne or Prosecco",
+      "quantity": 60,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker except the wine, shake well with ice, strain into chilled elegant cocktail glass. Top up with the sparkling wine.",
+  "garnish": "Mint sprigs",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Old Cuban"
+  }
+}

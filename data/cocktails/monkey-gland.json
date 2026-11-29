@@ -1,0 +1,46 @@
+{
+  "slug": "monkey-gland",
+  "name": "Monkey Gland",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "london-dry-gin"
+      ],
+      "label": "Dry Gin",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-juice"
+      ],
+      "label": "Fresh Orange Juice",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "absinthe"
+      ],
+      "label": "Absinthe",
+      "quantity": 1,
+      "unit": "tablespoon"
+    },
+    {
+      "ids": [
+        "grenadine"
+      ],
+      "label": "Grenadine Syrup",
+      "quantity": 1,
+      "unit": "tablespoon"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into a chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Monkey Gland"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "slug": "bramble",
+  "name": "Bramble",
+  "category": "New Era Drinks",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 25,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Sugar Syrup",
+      "quantity": 12.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "creme-de-mure"
+      ],
+      "label": "Crème de Mûre",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker except the Crème de Mûre, shake well with ice, strain into chilled old fashioned glass filled with crushed ice, then pour the blackberry liqueur (Crème de Mûre) over the top of the drink, in a circular motion.",
+  "garnish": "Lemon slice and blackberries (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Bramble"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "fernandito",
+  "name": "Fernandito",
+  "category": "New Era Drinks",
+  "glass": "double-rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "fernet-branca"
+      ],
+      "label": "Fernet Branca",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cola"
+      ],
+      "label": "Cola",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Pour the Fernet Branca into a double old fashioned glass with ice, fill the glass up with cola. Gently stir.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Fernandito"
+  }
+}

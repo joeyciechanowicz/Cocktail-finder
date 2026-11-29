@@ -1,0 +1,55 @@
+{
+  "slug": "russian-spring-punch",
+  "name": "Russian Spring Punch",
+  "category": "New Era Drinks",
+  "glass": "tumbler",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 25,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 25,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "creme-de-cassis"
+      ],
+      "label": "Crème de Cassis",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Sugar Syrup",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sparkling-wine"
+      ],
+      "label": "Sparkling Wine",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker except the sparkling wine, shake well with ice, strain into a chilled tall tumbler glass filled with ice, and top up with sparkling wine.",
+  "garnish": "Blackberries and lemon slice (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Russian Spring Punch"
+  }
+}

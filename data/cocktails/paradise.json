@@ -1,0 +1,38 @@
+{
+  "slug": "paradise",
+  "name": "Paradise",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "apricot-brandy"
+      ],
+      "label": "Apricot Brandy",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-juice"
+      ],
+      "label": "Fresh Orange Juice",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Paradise"
+  }
+}

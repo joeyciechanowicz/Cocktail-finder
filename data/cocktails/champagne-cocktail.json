@@ -1,0 +1,58 @@
+{
+  "slug": "champagne-cocktail",
+  "name": "Champagne Cocktail",
+  "category": "Contemporary Classics",
+  "glass": "flute",
+  "ingredients": [
+    {
+      "ids": [
+        "champagne"
+      ],
+      "label": "Champagne",
+      "quantity": 90,
+      "unit": "ml",
+      "note": "chilled"
+    },
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "grand-marnier"
+      ],
+      "label": "Grand Marnier",
+      "quantity": null,
+      "unit": "drop",
+      "optional": true,
+      "note": "a few drops"
+    },
+    {
+      "ids": [
+        "sugar-cube"
+      ],
+      "label": "Sugar Cube",
+      "quantity": 1,
+      "unit": "piece"
+    }
+  ],
+  "method": "Place the sugar cube with 2 dashes of bitters in a large Champagne glass, add the cognac. Pour gently chilled Champagne.",
+  "garnish": "Orange zest and maraschino cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Champagne Cocktail"
+  }
+}

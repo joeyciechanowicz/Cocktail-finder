@@ -1,0 +1,46 @@
+{
+  "slug": "between-the-sheets",
+  "name": "Between the Sheets",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Rum",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "triple-sec"
+      ],
+      "label": "Triple Sec",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 20,
+      "unit": "ml"
+    }
+  ],
+  "method": "Add all ingredients into a cocktail shaker. Shake with ice and strain into a chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Between the Sheets"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "french-connection",
+  "name": "French Connection",
+  "category": "Contemporary Classics",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 35,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "amaretto"
+      ],
+      "label": "Amaretto",
+      "quantity": 35,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients directly into an old fashioned glass filled with ice cubes. Stir gently.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "French Connection"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "slug": "ramos-fizz",
+  "name": "Ramos Fizz",
+  "category": "The Unforgettables",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Sugar Syrup",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cream"
+      ],
+      "label": "Cream",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-flower-water"
+      ],
+      "label": "Orange Flower Water",
+      "quantity": 3,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "vanilla-extract"
+      ],
+      "label": "Vanilla Extract",
+      "quantity": 2,
+      "unit": "drop"
+    },
+    {
+      "ids": [
+        "soda-water"
+      ],
+      "label": "Soda Water",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Pour all ingredients except soda water in a cocktail shaker with ice, shake for two minutes, double strain in a glass, pour the drink back in the shaker, and hard shake without ice for one minute. Strain into a highball glass, top up with soda. The drink was invented by Henry Ramos in 1888 at his bar Meyer's Table d'Hôtel Internationale in New Orleans. The Ramos Fizz was originally shaken for 12 minutes by a crew of 30 bartenders who passed the shaker from one to another.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Ramos Fizz"
+  }
+}

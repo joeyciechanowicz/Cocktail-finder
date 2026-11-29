@@ -1,0 +1,40 @@
+{
+  "slug": "alexander",
+  "name": "Alexander",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "creme-de-cacao"
+      ],
+      "label": "Crème de Cacao",
+      "quantity": 30,
+      "unit": "ml",
+      "note": "brown"
+    },
+    {
+      "ids": [
+        "cream"
+      ],
+      "label": "Fresh Cream",
+      "quantity": 30,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker filled with ice cubes. Shake and strain into a chilled cocktail glass.",
+  "garnish": "Fresh ground nutmeg sprinkled on top",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Alexander"
+  }
+}

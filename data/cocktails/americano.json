@@ -1,0 +1,39 @@
+{
+  "slug": "americano",
+  "name": "Americano",
+  "category": "The Unforgettables",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "campari"
+      ],
+      "label": "Bitter Campari",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sweet-vermouth"
+      ],
+      "label": "Sweet Red Vermouth",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "soda-water"
+      ],
+      "label": "Soda Water",
+      "quantity": 1,
+      "unit": "splash"
+    }
+  ],
+  "method": "Mix the ingredients directly in an old fashioned glass filled with ice cubes. Add a splash of soda water. Stir gently.",
+  "garnish": "Half orange slice and a lemon zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Americano"
+  }
+}

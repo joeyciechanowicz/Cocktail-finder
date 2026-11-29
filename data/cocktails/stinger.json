@@ -1,0 +1,31 @@
+{
+  "slug": "stinger",
+  "name": "Stinger",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "white-creme-de-menthe"
+      ],
+      "label": "White Crème de Menthe",
+      "quantity": 20,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into a chilled martini cocktail glass.",
+  "garnish": "Mint leaf (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Stinger"
+  }
+}

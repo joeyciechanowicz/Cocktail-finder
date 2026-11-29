@@ -1,0 +1,39 @@
+{
+  "slug": "tequila-sunrise",
+  "name": "Tequila Sunrise",
+  "category": "Contemporary Classics",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "tequila"
+      ],
+      "label": "Tequila",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-juice"
+      ],
+      "label": "Fresh Orange Juice",
+      "quantity": 90,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "grenadine"
+      ],
+      "label": "Grenadine Syrup",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour tequila and orange juice directly into highball glass filled with ice cubes. Add the grenadine syrup to create chromatic effect (sunrise); do not stir.",
+  "garnish": "Half orange slice or orange zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Tequila Sunrise"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "corpse-reviver-2",
+  "name": "Corpse Reviver #2",
+  "category": "Contemporary Classics",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cointreau"
+      ],
+      "label": "Cointreau",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lillet-blanc"
+      ],
+      "label": "Lillet Blanc",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "absinthe"
+      ],
+      "label": "Absinthe",
+      "quantity": 1,
+      "unit": "dash"
+    }
+  ],
+  "method": "Pour all ingredients into shaker with ice. Shake well and strain into chilled cocktail glass.",
+  "garnish": "Orange zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Corpse Reviver #2"
+  }
+}

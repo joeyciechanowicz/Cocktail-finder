@@ -1,0 +1,47 @@
+{
+  "slug": "pisco-sour",
+  "name": "Pisco Sour",
+  "category": "Contemporary Classics",
+  "glass": "goblet",
+  "ingredients": [
+    {
+      "ids": [
+        "pisco"
+      ],
+      "label": "Pisco",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Raw Egg White",
+      "quantity": 1,
+      "unit": "piece"
+    }
+  ],
+  "method": "Add all ingredients into a shaker with ice. Shake and strain into a chilled goblet glass.",
+  "garnish": "A few dashes of Amargo bitters on top",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Pisco Sour"
+  }
+}

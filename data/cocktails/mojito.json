@@ -1,0 +1,54 @@
+{
+  "slug": "mojito",
+  "name": "Mojito",
+  "category": "Contemporary Classics",
+  "ingredients": [
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Cuban Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "mint"
+      ],
+      "label": "Mint Sprigs",
+      "quantity": 6,
+      "unit": "piece"
+    },
+    {
+      "ids": [
+        "white-cane-sugar"
+      ],
+      "label": "White Cane Sugar",
+      "quantity": 2,
+      "unit": "teaspoon"
+    },
+    {
+      "ids": [
+        "soda-water"
+      ],
+      "label": "Soda Water",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Mix mint sprigs with sugar and lime juice. Add splash of soda water and fill the glass with ice. Pour the rum and top with soda water. Light stir to involve all ingredients.",
+  "garnish": "Sprigs of mint and a slice of lime",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Mojito"
+  }
+}

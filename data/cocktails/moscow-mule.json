@@ -1,0 +1,39 @@
+{
+  "slug": "moscow-mule",
+  "name": "Moscow Mule",
+  "category": "Contemporary Classics",
+  "glass": "mule-mug",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Smirnoff Vodka",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "ginger-beer"
+      ],
+      "label": "Ginger Beer",
+      "quantity": 120,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 10,
+      "unit": "ml"
+    }
+  ],
+  "method": "In a Mule Cup or rocks glass, combine the vodka and ginger beer. Add lime juice and gently stir to involve all ingredients.",
+  "garnish": "Lime slice",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Moscow Mule"
+  }
+}

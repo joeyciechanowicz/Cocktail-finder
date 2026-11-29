@@ -1,0 +1,58 @@
+{
+  "slug": "new-york-sour",
+  "name": "New York Sour",
+  "category": "New Era Drinks",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "rye-whiskey",
+        "bourbon"
+      ],
+      "label": "Rye Whiskey or Bourbon",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": null,
+      "unit": "drop",
+      "note": "a few"
+    },
+    {
+      "ids": [
+        "red-wine"
+      ],
+      "label": "Red Wine",
+      "quantity": 15,
+      "unit": "ml",
+      "note": "Shiraz or Malbec"
+    }
+  ],
+  "method": "Pour all ingredients into the shaker. Shake vigorously with ice. Strain into a chilled rocks glass filled with ice. Float the wine on top.",
+  "garnish": "Lemon or orange zest with cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "New York Sour"
+  }
+}

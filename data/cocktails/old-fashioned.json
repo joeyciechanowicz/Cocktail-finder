@@ -1,0 +1,50 @@
+{
+  "slug": "old-fashioned",
+  "name": "Old Fashioned",
+  "category": "The Unforgettables",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "bourbon",
+        "rye-whiskey"
+      ],
+      "label": "Bourbon or Rye Whiskey",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sugar-cube"
+      ],
+      "label": "Sugar Cube",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": null,
+      "unit": "dash",
+      "note": "a few"
+    },
+    {
+      "ids": [
+        "water"
+      ],
+      "label": "Plain Water",
+      "quantity": null,
+      "unit": "dash",
+      "note": "a few"
+    }
+  ],
+  "method": "Place sugar cube in old fashioned glass and saturate with bitters, add few dashes of plain water. Muddle until dissolved. Fill the glass with ice cubes and add whiskey. Stir gently.",
+  "garnish": "Orange slice or zest, and a cocktail cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Old Fashioned"
+  }
+}

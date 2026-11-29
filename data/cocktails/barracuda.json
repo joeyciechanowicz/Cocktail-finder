@@ -1,0 +1,55 @@
+{
+  "slug": "barracuda",
+  "name": "Barracuda",
+  "category": "New Era Drinks",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "gold-rum"
+      ],
+      "label": "Gold Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "galliano"
+      ],
+      "label": "Galliano",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "pineapple-juice"
+      ],
+      "label": "Fresh Pineapple Juice",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 1,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "prosecco"
+      ],
+      "label": "Prosecco",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker except the Prosecco, shake well with ice, strain into chilled highball glass filled with ice and top up with Prosecco.",
+  "garnish": "Pineapple and cherry, mint sprig for additional aroma (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Barracuda"
+  }
+}
