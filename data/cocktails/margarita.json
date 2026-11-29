@@ -1,0 +1,39 @@
+{
+  "slug": "margarita",
+  "name": "Margarita",
+  "category": "Contemporary Classics",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "tequila"
+      ],
+      "label": "Tequila 100% Agave",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "triple-sec"
+      ],
+      "label": "Triple Sec",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Freshly Squeezed Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Add all ingredients into a shaker with ice. Shake and strain into a chilled cocktail glass.",
+  "garnish": "Half salt rim (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Margarita"
+  }
+}

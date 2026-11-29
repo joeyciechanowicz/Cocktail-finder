@@ -1,0 +1,39 @@
+{
+  "slug": "manhattan",
+  "name": "Manhattan",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "rye-whiskey"
+      ],
+      "label": "Rye Whiskey",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sweet-vermouth"
+      ],
+      "label": "Sweet Red Vermouth",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 1,
+      "unit": "dash"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into a chilled cocktail glass.",
+  "garnish": "Cocktail cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Manhattan"
+  }
+}

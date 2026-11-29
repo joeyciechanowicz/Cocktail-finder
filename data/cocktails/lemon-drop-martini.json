@@ -1,0 +1,39 @@
+{
+  "slug": "lemon-drop-martini",
+  "name": "Lemon Drop Martini",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "citrus-vodka"
+      ],
+      "label": "Vodka Citron",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "triple-sec"
+      ],
+      "label": "Triple Sec",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "garnish": "Sugar rim around the glass",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Lemon drop Martini"
+  }
+}

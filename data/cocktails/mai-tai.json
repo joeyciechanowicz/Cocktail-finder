@@ -1,0 +1,64 @@
+{
+  "slug": "mai-tai",
+  "name": "Mai Tai",
+  "category": "Contemporary Classics",
+  "glass": "double-rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "jamaican-rum"
+      ],
+      "label": "Amber Jamaican Rum",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "martinique-rum"
+      ],
+      "label": "Martinique Molasses Rum",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-curacao"
+      ],
+      "label": "Orange Curaçao",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orgeat"
+      ],
+      "label": "Orgeat Syrup",
+      "quantity": 15,
+      "unit": "ml",
+      "note": "almond"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 7.5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Add all ingredients into a shaker with ice. Shake and pour into a double rocks glass or a highball glass. The Martinique molasses rum used by Trader Vic was not an Agricole rum but a type of \"rummy\" from molasses.",
+  "garnish": "Pineapple spear, mint leaves, and lime peel",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Mai-Tai"
+  }
+}
