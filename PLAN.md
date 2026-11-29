@@ -56,7 +56,7 @@ Why:
 
 Other tooling:
 - **Package manager:** npm (Node LTS, pinned in `.nvmrc` / `engines`)
-- **Testing:** Vitest (unit), Playwright (e2e, already in the dev environment), `@axe-core/playwright` (accessibility)
+- **Testing:** Node's built-in test runner (`node --test`, unit; no extra dependency), Playwright (e2e, already in the dev environment), `@axe-core/playwright` (accessibility)
 - **Lint/format:** ESLint + Prettier (or Biome as a single faster tool)
 - **CI/CD:** GitHub Actions, which build, test and deploy to GitHub Pages
 
@@ -83,50 +83,33 @@ All of these have good support in current evergreen browsers (Baseline):
 
 ---
 
-## 5. Data pipeline (build time)
+## 5. Data: curated dataset + agent-driven ingestion
 
-The raw file stays the source of truth. It is never edited by hand. A build step turns it into clean, typed data.
+> **Decision (review of v1):** names and recipes are cleaned by an agent-driven workflow, which is also how new
+> recipes are added later. The cleaned records are therefore the source of truth, committed to the repo. Raw
+> sources are kept untouched for provenance.
 
 ```
-iba-cocktails-web.json.txt ─┐
-                            ├─► scripts/build-data.ts ─► src/data/cocktails.json
-data/ingredients.ts ────────┘     (validate + normalise)   src/data/ingredients.json
-(curated canonical list +
- raw-name → id mapping)
+data/sources/iba-cocktails-web.json   raw source, never edited (one file per source/import)
+data/ingredients.json                 canonical ingredient catalogue (id, name, group, parent, madeFrom, aliases, staple)
+data/cocktails/<slug>.json            one cleaned record per cocktail (diff-friendly, parallel-editable)
+data/staging/<batch>/                 temporary working area for an ingestion batch (gitignored)
 ```
 
-### 5.1 Curated ingredient catalogue: `data/ingredients.ts`
-
-This is a hand-maintained, typed list. Each canonical ingredient looks like this:
-
-```ts
-{
-  id: 'white-rum',
-  name: 'White Rum',
-  group: 'spirit',          // spirit | liqueur | wine | bitters | juice | syrup | mixer | dairy-egg | fresh | pantry
-  parent: 'rum',            // optional; builds a hierarchy for matching
-  aliases: ['light rum', 'silver rum', 'blanco rum', 'ron blanco'],
-  staple: false,            // true for water, sugar, salt, pepper…
-  matches: ['White Rum', 'White rum', 'White Cuban Ron'], // raw strings from the IBA file
-}
-```
-
-Alternatives are mapped to more than one id. For example `'Cognac or Brandy'` becomes `anyOf: ['cognac', 'brandy']`.
-
-### 5.2 `scripts/build-data.ts`
-
-1. Read the raw JSON and apply `normalize('NFC')` to every string.
-2. For each ingredient row, look up the raw `ingredient` string in the mapping.
-   - **If any string is unmapped, the build fails** and the error lists it. Adding new cocktails then can't silently break filtering.
-3. Work out `optional: true` from `note` / `direction`, matching `/optional|to taste/i`.
-4. Generate a URL slug per cocktail: `Dark ‘n' stormy` → `dark-n-stormy`, `Corpse Reviver #2` → `corpse-reviver-2`. Check that slugs are unique.
-5. Tidy display text: title-case the names where the source is inconsistent (`KIR` → `Kir`, `Lemon drop Martini` → `Lemon Drop Martini`). Keep `direction` as the human-readable line.
-6. Write the output:
-   - `cocktails.json`: `{ slug, name, category, method, garnish?, ingredients: [{ ids: string[], direction, quantity, unit, optional }] }`
-   - `ingredients.json`: the canonical list plus `usedBy` counts, which are used to rank suggestions.
-7. Run it as `prebuild` / `predev` so the data is always fresh.
-
-Unit tests cover the mapping coverage (every raw name maps), slug uniqueness and a few spot checks.
+- **Schema:** `src/lib/schema.ts` (zod). It covers cocktails (`slug, name, aliases?, category, glass?, ingredients[], method,
+  garnish?, variations?, source`) and ingredient lines (`ids[]` (more than one means "any of"), `label, quantity
+  (number | {min,max} | null), unit, optional?, note?`).
+- **Editorial rules:** `docs/data-style-guide.md`, covering name casing and spelling, units, optional ingredients, variations
+  pulled out of method notes, garnish and glass, brands, the ingredient hierarchy and `madeFrom` preparations.
+- **Workflow:** the `/ingest-cocktails` skill (`.claude/skills/ingest-cocktails/SKILL.md`) orchestrates subagents
+  (`.claude/agents/`). There is one `ingredient-curator` (it owns the catalogue), parallel `recipe-cleaner`s (one file
+  each) and parallel read-only `recipe-reviewer`s (fidelity against the source). Full description: `docs/ingestion.md`.
+- **CLI:** `npm run cocktail -- <command>` (`scripts/cli.ts`, Node's built-in TypeScript support, no build step).
+  Commands: `validate`, `stage`, `batch status`, `ingredient search|show|tree|list|add|update|rename`,
+  `cocktail search|show|source|list`, `name check`, `can-make`, `stats`. Agents use these to check every decision.
+  `validate` runs in CI and blocks invalid data.
+- **Site build:** Astro reads `data/` directly at build time, for example as a content collection with a `glob` loader
+  using the same zod schema. No separate transform step is needed.
 
 ---
 
@@ -147,26 +130,30 @@ The user's query is matched against each ingredient's `name` and its `aliases`:
 3. Within a tier, break ties by popularity (`usedBy` count), then alphabetically.
 4. Leave out ingredients already selected. Return the top 8 results with match ranges so the matched characters can be highlighted with `<mark>`.
 
-### 6.2 "Can I make it?" matching: `src/lib/match.ts`
+### 6.2 "Can I make it?" matching: `src/lib/match.ts` (implemented)
+
+> **Decision (review of v1):** White Rum is a subgroup of Rum. If you say you have **Rum**, you see recipes for White
+> *and* Dark Rum. If you say you have **White Rum**, you see White Rum and generic Rum recipes, but **not** Dark Rum ones.
 
 ```
-have: Set<id>  (+ staples when "assume pantry staples" is on)
-
-satisfies(requirement) =
-  requirement.optional
-  OR any id in requirement.ids is "owned", where an id is owned if
-     the user has it, OR the user has a descendant of it
-     (recipe says "Rum", user has "White Rum" ✔)
+covered = ⋃ over owned (+ staples when "assume pantry staples" is on) of
+            { the ingredient, its ancestors, its descendants }       ← hierarchy, both directions, never siblings
+        + every ingredient whose madeFrom ⊆ covered, repeated until nothing changes
+                                                                     ← Simple Syrup ← Sugar + Water, Lime Juice ← Lime
+satisfies(line) = line.optional OR any id in line.ids ∈ covered
 ```
 
-The reverse direction is **not** matched. If the recipe says "Islay Scotch" and the user only has "Scotch", the ingredient still shows as missing.
+- Have Rum, recipe asks for White Rum: ✔. Have White Rum, recipe asks for Rum: ✔. Have White Rum, recipe asks for
+  Dark Rum: ✘.
+- `madeFrom` means that someone with limes can make the lime juice recipes, and that simple syrup is always
+  available while staples are assumed. Bottled lime juice does **not** count as limes.
 
 For each cocktail, compute `missing = requirements.filter(r => !satisfies(r))`. Then:
 - **Can make:** `missing.length === 0`
 - **Almost:** 1–2 missing, each named (for example "Missing: Lillet Blanc")
 - Sort by fewest missing, then by most of your ingredients used, then by name.
 
-**"Next best bottle":** across the "Almost" cocktails, find the one ingredient that would unlock the most new cocktails, and show it as a suggestion chip ("Add Cointreau to unlock 6 more").
+**"Next best bottle":** across the "Almost" cocktails, find the one ingredient that would unlock the most new cocktails, and show it as a suggestion chip ("Add Cointreau to unlock 6 more"). A suggested bottle counts only as itself and its ancestors, so generic "Rum" doesn't claim every rum recipe.
 
 This is O(cocktails × ingredients), roughly 356 checks, so it runs instantly on every keystroke and needs no index.
 
@@ -240,15 +227,26 @@ This is O(cocktails × ingredients), roughly 356 checks, so it runs instantly on
 
 ```
 /
-├─ iba-cocktails-web.json.txt      # raw source (unchanged)
-├─ data/ingredients.ts             # curated canonical ingredient catalogue + mapping
-├─ scripts/build-data.ts           # raw → normalised JSON, validation
+├─ .claude/
+│  ├─ skills/ingest-cocktails/     # orchestrator skill for the ingestion workflow
+│  └─ agents/                      # ingredient-curator, recipe-cleaner, recipe-reviewer
+├─ data/
+│  ├─ sources/                     # raw sources, unchanged (iba-cocktails-web.json)
+│  ├─ ingredients.json             # canonical ingredient catalogue
+│  ├─ cocktails/<slug>.json        # cleaned records
+│  └─ staging/                     # ingestion working area (gitignored)
+├─ docs/{data-style-guide,ingestion}.md
+├─ scripts/
+│  ├─ cli.ts                       # `npm run cocktail -- …` data CLI
+│  └─ lib/{data,validate}.ts
 ├─ src/
-│  ├─ data/                        # generated (gitignored)
-│  ├─ lib/
-│  │  ├─ normalize.ts              # text normalisation helpers
+│  ├─ lib/                         # browser-safe, shared by the site and the CLI
+│  │  ├─ schema.ts                 # zod schema + types
+│  │  ├─ normalize.ts              # text normalisation, slugify
+│  │  ├─ names.ts                  # Title Case + name lint
 │  │  ├─ fuzzy.ts                  # suggestion scorer
-│  │  ├─ match.ts                  # makeable / missing logic
+│  │  ├─ ingredients.ts            # hierarchy graph
+│  │  ├─ match.ts                  # makeable / missing / next-best logic
 │  │  └─ state.ts                  # URL + localStorage sync, change events
 │  ├─ components/
 │  │  ├─ ingredient-picker.ts      # <ingredient-picker> custom element
@@ -263,7 +261,7 @@ This is O(cocktails × ingredients), roughly 356 checks, so it runs instantly on
 │  │  └─ 404.astro
 │  └─ styles/{reset,tokens,global}.css
 ├─ tests/
-│  ├─ unit/{build-data,fuzzy,match}.test.ts
+│  ├─ unit/{normalize,names,fuzzy,match}.test.ts
 │  └─ e2e/{explorer,browse,a11y}.spec.ts
 ├─ .github/workflows/deploy.yml
 └─ astro.config.mjs                # output: 'static', site/base for GitHub Pages
@@ -277,7 +275,8 @@ Custom elements talk through DOM `CustomEvent`s (`bar-change`). `state.ts` is th
 
 | Layer | What |
 |---|---|
-| Unit (Vitest) | Every raw ingredient maps to a catalogue id. Slugs are unique. Fuzzy ranking cases (`"lim"` → Lime Juice first, `"creme de cass"` → Crème de Cassis, `"whisky"` ↔ `"whiskey"`, `"cntru"` → Cointreau). Matching cases (hierarchy, `anyOf`, optional, staples). "Next best bottle" calculation. |
+| Data (`npm run validate`, in CI) | Schema, unknown ids, slug and file name, duplicate names and aliases, hierarchy cycles, name, label and method style, provenance (`source.originalName` exists in `source.file`). |
+| Unit (`node --test`) | Fuzzy ranking cases (`"lim"` → Lime Juice first, `"creme de cass"` → Crème de Cassis, `"whisky"` ↔ `"whiskey"`, `"cntru"` → Cointreau). Matching cases (hierarchy, `anyOf`, optional, staples). "Next best bottle" calculation. |
 | E2E (Playwright) | Type, pick with keyboard and mouse, results update, chip removal, URL round-trip, reload restores the bar from localStorage, A–Z letter jump, detail page ✔/✗. |
 | Accessibility | axe scan on every page template. Keyboard-only walkthrough of the combobox. |
 | Performance | Lighthouse CI budget: performance ≥ 95, JS under 15 KB gzipped on the explorer page, under 1 KB elsewhere. |
@@ -286,25 +285,32 @@ Custom elements talk through DOM `CustomEvent`s (`bar-change`). `state.ts` is th
 
 ## 10. Deployment
 
-- A GitHub Actions workflow on push to `main` runs `npm ci` → `npm run build:data` → `npm test` → `astro build` → `actions/deploy-pages`.
-- `astro.config.mjs` sets `site` and `base: '/Cocktail-finder'` for GitHub Pages. All links go through `import.meta.env.BASE_URL`.
-- The output is plain static files, so moving to Netlify or Cloudflare Pages only means changing `base`.
+> **Decision (review of v1):** GitHub Pages for now; probably Cloudflare Pages (static) later.
+
+- A GitHub Actions workflow on push to `main` runs `npm ci` → `npm run check` (typecheck, unit tests, data validation) → `astro build` → `actions/deploy-pages`.
+- **Host-agnostic build:** `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment (GitHub Pages:
+  `BASE_PATH=/Cocktail-finder`; Cloudflare Pages: `/`). Every internal link goes through `import.meta.env.BASE_URL`,
+  so nothing is hard-coded to a sub-path. Nothing GitHub-specific goes into the output.
+- **Moving to Cloudflare Pages later:** connect the repo (build command `npm run build`, output `dist`, `BASE_PATH=/`),
+  or deploy from the same Action with `wrangler pages deploy dist`. Cloudflare-only extras (`_headers` for long-lived
+  caching of hashed assets, `_redirects`) are plain files in `public/` that GitHub Pages ignores, so they can be added
+  at any time.
 
 ---
 
 ## 11. Milestones
 
-1. **Scaffold.** Astro + TS project, lint/format, Vitest, CI build. *(small)*
-2. **Data.** Curated `ingredients.ts` catalogue for all 168 raw strings, `build-data.ts` with validation, unit tests. *(largest manual effort: curating the mapping)*
-3. **Browse.** A–Z index with letter rail and category filter, plus the cocktail detail pages. The site is useful at this point, even without JS.
-4. **Explorer logic.** `fuzzy.ts` and `match.ts` with a full set of unit tests.
+1. **Data tooling.** ✅ Schema, CLI, validator, shared libraries (`fuzzy`, `ingredients`, `match`, `names`), unit tests, style guide, ingestion skill and agents.
+2. **Data.** (in progress) Run `/ingest-cocktails` on the IBA source to produce the canonical catalogue and 90 cleaned records.
+3. **Scaffold.** Astro + TS project, lint/format, CI running `npm run check` and the build. *(small)*
+4. **Browse.** A–Z index with letter rail and category filter, plus the cocktail detail pages. The site is useful at this point, even without JS.
 5. **Explorer UI.** `<ingredient-picker>` combobox, `<cocktail-results>`, URL and localStorage state, quick-add groups, "next best bottle".
 6. **Polish.** Dark mode, view transitions, ✔/✗ on detail pages, A–Z badges, empty and error states, 404.
 7. **Quality gate.** Playwright e2e, axe, Lighthouse budget.
 8. **Deploy.** GitHub Pages workflow.
 
 ### Stretch goals
-- Get **variations** out of the `method` notes (White Russian, Kir Royal, Caipiroska, Puccini/Rossini…) and show them on the parent cocktail, possibly as cocktails you can search for.
+- Make **variations** (already in the data) searchable as cocktails in their own right.
 - `/ingredients/<id>/` pages ("What can I make with Campari?").
 - **Unit toggle**: ml ↔ oz, and serving-count scaling.
 - Service Worker / PWA manifest for offline use.
@@ -312,9 +318,10 @@ Custom elements talk through DOM `CustomEvent`s (`bar-change`). `state.ts` is th
 
 ---
 
-## 12. Open questions / decisions to confirm
+## 12. Decisions
 
-1. **Generic ↔ specific matching.** Should having only generic "Rum" satisfy a recipe that asks for "White Rum"? The plan says no, strict. A "lenient matching" toggle is an option.
-2. **Default for pantry staples.** The plan assumes them owned by default, with a toggle.
-3. **Hosting target.** The plan assumes GitHub Pages, which affects the `base` path.
-4. **Name tidying.** Should the site show cleaned-up display names (`Kir`, `Lemon Drop Martini`), or keep the IBA spelling exactly?
+1. **Generic ↔ specific matching:** a subgroup model. Having the generic ingredient covers its subgroups, and a
+   subgroup covers the generic, but siblings never match (§6.2).
+2. **Pantry staples:** assumed owned by default (water, sugar, salt, black pepper), with a toggle.
+3. **Hosting:** GitHub Pages now, Cloudflare Pages later. The build is host-agnostic (§10).
+4. **Name tidying:** done by the agent-driven ingestion workflow, which is also how new recipes are added (§5).
