@@ -5,41 +5,41 @@
  */
 import { existsSync, readdirSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
-import { parseArgs, type ParseArgsConfig } from 'node:util';
-import { fuzzySearch, Tier, type FuzzyMatch, type Searchable } from '../src/lib/fuzzy.ts';
+import { type ParseArgsConfig, parseArgs } from 'node:util';
+import { type FuzzyMatch, fuzzySearch, type Searchable, Tier } from '../src/lib/fuzzy.ts';
 import { IngredientGraph } from '../src/lib/ingredients.ts';
 import { coveredIngredients, findCocktails, suggestNextIngredients } from '../src/lib/match.ts';
 import { lintName, toTitleCase } from '../src/lib/names.ts';
 import { compact, slugify } from '../src/lib/normalize.ts';
 import {
-  INGREDIENT_GROUPS,
-  IngredientSchema,
-  RawRecipeSchema,
   type Cocktail,
+  INGREDIENT_GROUPS,
   type Ingredient,
   type IngredientLine,
+  IngredientSchema,
   type RawRecipe,
+  RawRecipeSchema,
 } from '../src/lib/schema.ts';
 import {
   COCKTAILS_DIR,
-  ROOT,
-  STAGING_DIR,
   cocktailPath,
   loadCocktails,
   loadIngredients,
+  ROOT,
   readJson,
   rel,
+  STAGING_DIR,
   saveIngredients,
   usageCounts,
   writeJson,
 } from './lib/data.ts';
-import { validate, type Issue } from './lib/validate.ts';
+import { type Issue, validate } from './lib/validate.ts';
 
 // ── helpers ──────────────────────────────────────────────────────────────
 
 class UsageError extends Error {}
 
-const out = (s = '') => process.stdout.write(s + '\n');
+const out = (s = '') => process.stdout.write(`${s}\n`);
 const json = (v: unknown) => out(JSON.stringify(v, null, 2));
 
 function parse<T extends NonNullable<ParseArgsConfig['options']>>(args: string[], options: T) {
@@ -76,12 +76,16 @@ function describeCocktail(c: Cocktail, graph: IngredientGraph): string {
   lines.push('  ingredients:');
   for (const l of c.ingredients) {
     const ids = l.ids.map((id) => (graph.get(id) ? id : `${id} (UNKNOWN)`)).join(' | ');
-    lines.push(`    - ${[formatQuantity(l), l.label].filter(Boolean).join(' ')}${l.note ? ` (${l.note})` : ''}${l.optional ? ' [optional]' : ''}   → ${ids}`);
+    lines.push(
+      `    - ${[formatQuantity(l), l.label].filter(Boolean).join(' ')}${l.note ? ` (${l.note})` : ''}${l.optional ? ' [optional]' : ''}   → ${ids}`,
+    );
   }
   lines.push(`  method: ${c.method}`);
   if (c.garnish) lines.push(`  garnish: ${c.garnish}`);
   for (const v of c.variations ?? []) lines.push(`  variation: ${v.name}: ${v.description}`);
-  lines.push(`  source: ${c.source.name}${c.source.originalName ? ` "${c.source.originalName}"` : ''}${c.source.file ? ` in ${c.source.file}` : ''}`);
+  lines.push(
+    `  source: ${c.source.name}${c.source.originalName ? ` "${c.source.originalName}"` : ''}${c.source.file ? ` in ${c.source.file}` : ''}`,
+  );
   return lines.join('\n');
 }
 
@@ -95,7 +99,10 @@ function printIssues(issues: Issue[]) {
 
 function list(value: string | string[] | undefined): string[] {
   if (value === undefined) return [];
-  return (Array.isArray(value) ? value : [value]).flatMap((v) => v.split(',')).map((v) => v.trim()).filter(Boolean);
+  return (Array.isArray(value) ? value : [value])
+    .flatMap((v) => v.split(','))
+    .map((v) => v.trim())
+    .filter(Boolean);
 }
 
 function loadRawRecipes(file: string): RawRecipe[] {
@@ -105,10 +112,14 @@ function loadRawRecipes(file: string): RawRecipe[] {
   const problems: string[] = [];
   const recipes = items.map((r, i) => {
     const parsed = RawRecipeSchema.safeParse(r);
-    if (!parsed.success) problems.push(`  [${i}] ${(r as { name?: string })?.name ?? '?'}: ${parsed.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}`);
+    if (!parsed.success)
+      problems.push(
+        `  [${i}] ${(r as { name?: string })?.name ?? '?'}: ${parsed.error.issues.map((x) => `${x.path.join('.')}: ${x.message}`).join('; ')}`,
+      );
     return parsed.data!;
   });
-  if (problems.length) throw new UsageError(`${file} has recipes that don't match the raw recipe shape (see docs/ingestion.md):\n${problems.join('\n')}`);
+  if (problems.length)
+    throw new UsageError(`${file} has recipes that don't match the raw recipe shape (see docs/ingestion.md):\n${problems.join('\n')}`);
   return recipes;
 }
 
@@ -159,13 +170,17 @@ function cmdValidate(args: string[]): number {
   const { values } = parse(args, { only: { type: 'string', multiple: true }, strict: { type: 'boolean' } });
   const only = new Set(list(values.only));
   const result = validate();
-  const issues = only.size ? result.issues.filter((i) => (i.subject && only.has(i.subject)) || [...only].some((o) => i.file.endsWith(`/${o}.json`))) : result.issues;
+  const issues = only.size
+    ? result.issues.filter((i) => (i.subject && only.has(i.subject)) || [...only].some((o) => i.file.endsWith(`/${o}.json`)))
+    : result.issues;
   const errors = issues.filter((i) => i.level === 'error').length;
   const warnings = issues.length - errors;
   if (values.json) json({ ok: errors === 0 && (!values.strict || warnings === 0), errors, warnings, issues });
   else {
     printIssues(issues);
-    out(`${result.cocktails.length} cocktails, ${result.ingredients.length} ingredients: ${errors} error(s), ${warnings} warning(s)${only.size ? ` (filtered to ${[...only].join(', ')})` : ''}`);
+    out(
+      `${result.cocktails.length} cocktails, ${result.ingredients.length} ingredients: ${errors} error(s), ${warnings} warning(s)${only.size ? ` (filtered to ${[...only].join(', ')})` : ''}`,
+    );
   }
   return errors > 0 || (values.strict && warnings > 0) ? 1 : 0;
 }
@@ -197,10 +212,22 @@ function cmdIngredient(args: string[]): number {
       const { ingredients, usage } = loadAll();
       const matches = fuzzySearch(query, ingredientSearchables(ingredients, usage), { limit: Number(values.limit ?? 8) });
       if (values.json)
-        json(matches.map((m) => ({ id: m.item.id, name: m.item.name, group: m.item.group, parent: m.item.parent, match: tierName(m.tier), matched: m.matched, usedBy: m.item.weight })));
+        json(
+          matches.map((m) => ({
+            id: m.item.id,
+            name: m.item.name,
+            group: m.item.group,
+            parent: m.item.parent,
+            match: tierName(m.tier),
+            matched: m.matched,
+            usedBy: m.item.weight,
+          })),
+        );
       else
-        printMatches(matches, (m) =>
-          `${m.item.id.padEnd(28)} ${m.item.name.padEnd(28)} ${m.item.group.padEnd(14)} ${tierName(m.tier).toLowerCase()}${m.matchedAlias ? ` via alias "${m.matched}"` : ''}${m.item.parent ? `  parent: ${m.item.parent}` : ''}  used by ${m.item.weight}`,
+        printMatches(
+          matches,
+          (m) =>
+            `${m.item.id.padEnd(28)} ${m.item.name.padEnd(28)} ${m.item.group.padEnd(14)} ${tierName(m.tier).toLowerCase()}${m.matchedAlias ? ` via alias "${m.matched}"` : ''}${m.item.parent ? `  parent: ${m.item.parent}` : ''}  used by ${m.item.weight}`,
         );
       return 0;
     }
@@ -215,8 +242,17 @@ function cmdIngredient(args: string[]): number {
         return 1;
       }
       const usedBy = cocktails.filter((c) => c.ingredients.some((l) => l.ids.includes(id))).map((c) => c.slug);
-      const coveredBy = cocktails.filter((c) => !usedBy.includes(c.slug) && c.ingredients.some((l) => l.ids.some((x) => graph.related(id).has(x)))).map((c) => c.slug);
-      const detail = { ...i, ancestors: graph.ancestors(id), children: graph.children(id), descendants: graph.descendants(id), usedBy, alsoMatches: coveredBy };
+      const coveredBy = cocktails
+        .filter((c) => !usedBy.includes(c.slug) && c.ingredients.some((l) => l.ids.some((x) => graph.related(id).has(x))))
+        .map((c) => c.slug);
+      const detail = {
+        ...i,
+        ancestors: graph.ancestors(id),
+        children: graph.children(id),
+        descendants: graph.descendants(id),
+        usedBy,
+        alsoMatches: coveredBy,
+      };
       if (values.json) json(detail);
       else for (const [k, v] of Object.entries(detail)) out(`${k}: ${Array.isArray(v) ? v.join(', ') || '—' : v}`);
       return 0;
@@ -224,13 +260,18 @@ function cmdIngredient(args: string[]): number {
     case 'tree': {
       const { positionals } = parse(rest, {});
       const { ingredients, graph, usage } = loadAll();
-      const roots = positionals[0] ? [positionals[0]] : ingredients.filter((i) => !i.parent && graph.children(i.id).length).map((i) => i.id);
+      const roots = positionals[0]
+        ? [positionals[0]]
+        : ingredients.filter((i) => !i.parent && graph.children(i.id).length).map((i) => i.id);
       const walk = (id: string, depth: number) => {
         out(`${'  '.repeat(depth)}${id}  (${graph.get(id)?.name ?? '?'}, used by ${usage.get(id) ?? 0})`);
         for (const c of [...graph.children(id)].sort()) walk(c, depth + 1);
       };
-      roots.forEach((r) => walk(r, 0));
-      if (!positionals[0]) out(`\n${ingredients.filter((i) => !i.parent && !graph.children(i.id).length).length} ingredients have no parent or children (not shown).`);
+      for (const r of roots) walk(r, 0);
+      if (!positionals[0])
+        out(
+          `\n${ingredients.filter((i) => !i.parent && !graph.children(i.id).length).length} ingredients have no parent or children (not shown).`,
+        );
       return 0;
     }
     case 'list': {
@@ -238,7 +279,11 @@ function cmdIngredient(args: string[]): number {
       const { ingredients, usage } = loadAll();
       const items = ingredients.filter((i) => !values.group || i.group === values.group);
       if (values.json) json(items.map((i) => ({ ...i, usedBy: usage.get(i.id) ?? 0 })));
-      else for (const i of items) out(`${i.id.padEnd(30)} ${i.name.padEnd(30)} ${i.group.padEnd(14)} ${i.parent ? `< ${i.parent}` : ''}${i.staple ? ' [staple]' : ''}`);
+      else
+        for (const i of items)
+          out(
+            `${i.id.padEnd(30)} ${i.name.padEnd(30)} ${i.group.padEnd(14)} ${i.parent ? `< ${i.parent}` : ''}${i.staple ? ' [staple]' : ''}`,
+          );
       return 0;
     }
     case 'add':
@@ -286,15 +331,21 @@ function cmdIngredient(args: string[]): number {
       if (values.description) entry.description = values.description;
 
       const parsed = IngredientSchema.safeParse(entry);
-      if (!parsed.success) throw new UsageError(parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n') + `\n(groups: ${INGREDIENT_GROUPS.join(', ')})`);
+      if (!parsed.success)
+        throw new UsageError(
+          `${parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('\n')}\n(groups: ${INGREDIENT_GROUPS.join(', ')})`,
+        );
       const next = parsed.data;
       const problems: string[] = [];
       for (const value of [next.name, ...(next.aliases ?? [])]) {
-        const clash = ingredients.find((o) => o.id !== next.id && [o.name, ...(o.aliases ?? [])].some((x) => compact(x) === compact(value)));
+        const clash = ingredients.find(
+          (o) => o.id !== next.id && [o.name, ...(o.aliases ?? [])].some((x) => compact(x) === compact(value)),
+        );
         if (clash) problems.push(`"${value}" is already used by "${clash.id}" (${clash.name})`);
       }
       if (next.parent && !graph.get(next.parent)) problems.push(`parent "${next.parent}" does not exist`);
-      if (next.parent && (next.parent === next.id || graph.descendants(next.id).includes(next.parent))) problems.push(`parent "${next.parent}" would create a cycle`);
+      if (next.parent && (next.parent === next.id || graph.descendants(next.id).includes(next.parent)))
+        problems.push(`parent "${next.parent}" would create a cycle`);
       for (const m of next.madeFrom ?? []) if (!graph.get(m)) problems.push(`madeFrom "${m}" does not exist`);
       for (const issue of lintName(next.name)) if (issue.level === 'error') problems.push(`name ${issue.message}`);
       if (problems.length) throw new UsageError(problems.join('\n'));
@@ -345,9 +396,18 @@ function cmdCocktail(args: string[]): number {
     case 'search': {
       const query = positionals.join(' ');
       if (!query) throw new UsageError('cocktail search <text>');
-      const matches = fuzzySearch(query, cocktails.map((c) => ({ ...c, id: c.slug })), { limit: Number(values.limit ?? 8) });
+      const matches = fuzzySearch(
+        query,
+        cocktails.map((c) => ({ ...c, id: c.slug })),
+        { limit: Number(values.limit ?? 8) },
+      );
       if (values.json) json(matches.map((m) => ({ slug: m.item.slug, name: m.item.name, match: tierName(m.tier), matched: m.matched })));
-      else printMatches(matches, (m) => `${m.item.slug.padEnd(28)} ${m.item.name.padEnd(28)} ${tierName(m.tier).toLowerCase()}${m.matchedAlias ? ` via alias "${m.matched}"` : ''}`);
+      else
+        printMatches(
+          matches,
+          (m) =>
+            `${m.item.slug.padEnd(28)} ${m.item.name.padEnd(28)} ${tierName(m.tier).toLowerCase()}${m.matchedAlias ? ` via alias "${m.matched}"` : ''}`,
+        );
       return 0;
     }
     case 'show':
@@ -385,7 +445,12 @@ function cmdName(args: string[]): number {
   if (sub !== 'check') throw new UsageError('name check <name>...');
   const { values, positionals } = parse(rest, {});
   if (!positionals.length) throw new UsageError('name check <name>...');
-  const results = positionals.map((name) => ({ name, titleCase: toTitleCase(name.trim().replace(/\s+/g, ' ')), slug: slugify(name), issues: lintName(name) }));
+  const results = positionals.map((name) => ({
+    name,
+    titleCase: toTitleCase(name.trim().replace(/\s+/g, ' ')),
+    slug: slugify(name),
+    issues: lintName(name),
+  }));
   if (values.json) json(results);
   else
     for (const r of results) {
@@ -402,7 +467,8 @@ function cmdStage(args: string[]): number {
   if (!input || !values['source-name']) throw new UsageError('stage <raw-file.json> --source-name <name> [--batch <name>]');
   const file = resolve(input);
   if (!existsSync(file)) throw new UsageError(`${input} does not exist`);
-  if (!rel(file).startsWith('data/sources/')) throw new UsageError(`keep raw sources in data/sources/ so records can point at them (got ${rel(file)})`);
+  if (!rel(file).startsWith('data/sources/'))
+    throw new UsageError(`keep raw sources in data/sources/ so records can point at them (got ${rel(file)})`);
   const recipes = loadRawRecipes(file);
   const batch = values.batch ?? `${slugify(basename(file, extname(file)))}-${new Date().toISOString().slice(0, 10)}`;
   const dir = join(STAGING_DIR, batch);
@@ -421,7 +487,12 @@ function cmdStage(args: string[]): number {
     const duplicates = fuzzySearch(raw.name, cocktailIndex, { limit: 3 })
       .filter((m) => m.tier <= Tier.WordPrefix || m.tier === Tier.Typo)
       .map((m) => ({ slug: m.item.slug, name: m.item.name, match: tierName(m.tier) }));
-    const record = { slug, source: { name: values['source-name']!, file: rel(file), originalName: raw.name, ...(values.url ? { url: values.url } : {}) }, raw, duplicates };
+    const record = {
+      slug,
+      source: { name: values['source-name']!, file: rel(file), originalName: raw.name, ...(values.url ? { url: values.url } : {}) },
+      raw,
+      duplicates,
+    };
     writeJson(join(dir, 'recipes', `${slug}.json`), record);
     return record;
   });
@@ -438,23 +509,41 @@ function cmdStage(args: string[]): number {
   const ingredientEntries = [...rawIngredients.values()]
     .sort((a, b) => a.raw.localeCompare(b.raw))
     .map((e) => {
-      const candidates = fuzzySearch(e.raw, ingIndex, { limit: 3 }).map((m) => ({ id: m.item.id, name: m.item.name, match: tierName(m.tier) }));
+      const candidates = fuzzySearch(e.raw, ingIndex, { limit: 3 }).map((m) => ({
+        id: m.item.id,
+        name: m.item.name,
+        match: tierName(m.tier),
+      }));
       return { ...e, candidates };
     });
   // Pre-fill exact matches; the ingredient curator resolves the rest.
-  const map = Object.fromEntries(ingredientEntries.map((e) => [e.raw, e.candidates[0]?.match === 'Exact' ? { ids: [e.candidates[0].id] } : { ids: [] }]));
+  const map = Object.fromEntries(
+    ingredientEntries.map((e) => [e.raw, e.candidates[0]?.match === 'Exact' ? { ids: [e.candidates[0].id] } : { ids: [] }]),
+  );
   writeJson(join(dir, 'ingredient-map.json'), map);
   writeJson(join(dir, 'manifest.json'), {
     batch,
     source: { name: values['source-name'], file: rel(file), ...(values.url ? { url: values.url } : {}) },
     createdAt: new Date().toISOString(),
-    recipes: staged.map((s) => ({ slug: s.slug, name: s.raw.name, file: rel(join(dir, 'recipes', `${s.slug}.json`)), duplicates: s.duplicates })),
+    recipes: staged.map((s) => ({
+      slug: s.slug,
+      name: s.raw.name,
+      file: rel(join(dir, 'recipes', `${s.slug}.json`)),
+      duplicates: s.duplicates,
+    })),
     ingredients: ingredientEntries,
   });
 
   const dupes = staged.filter((s) => s.duplicates.length);
   const unresolved = Object.values(map).filter((m) => !m.ids.length).length;
-  const summary = { batch, dir: rel(dir), recipes: staged.length, possibleDuplicates: dupes.map((d) => ({ slug: d.slug, matches: d.duplicates })), rawIngredients: ingredientEntries.length, unresolvedIngredients: unresolved };
+  const summary = {
+    batch,
+    dir: rel(dir),
+    recipes: staged.length,
+    possibleDuplicates: dupes.map((d) => ({ slug: d.slug, matches: d.duplicates })),
+    rawIngredients: ingredientEntries.length,
+    unresolvedIngredients: unresolved,
+  };
   if (values.json) json(summary);
   else {
     out(`staged ${staged.length} recipes into ${rel(dir)}/`);
@@ -480,7 +569,9 @@ function cmdBatch(args: string[]): number {
   const manifest = readJson(join(dir, 'manifest.json')) as { source: { file: string }; recipes: Array<{ slug: string; name: string }> };
   const map = readJson(join(dir, 'ingredient-map.json')) as Record<string, { ids: string[]; skip?: string }>;
   const { graph, cocktails } = loadAll();
-  const unmapped = Object.entries(map).filter(([, v]) => !v.ids.length && !v.skip).map(([k]) => k);
+  const unmapped = Object.entries(map)
+    .filter(([, v]) => !v.ids.length && !v.skip)
+    .map(([k]) => k);
   const unknownIds = Object.entries(map).flatMap(([k, v]) => v.ids.filter((id) => !graph.get(id)).map((id) => `${k} → ${id}`));
   // A cleaned record belongs to a staged recipe if it points back at the same source entry (its slug may have changed).
   const recordFor = (r: { slug: string; name: string }) =>
@@ -508,16 +599,24 @@ function cmdBatch(args: string[]): number {
   if (values.json) json(status);
   else {
     out(`batch ${batch}: ${status.recipes} recipes`);
-    out(`  ingredient map: ${status.ingredientMap.total - unmapped.length}/${status.ingredientMap.total} resolved${unmapped.length ? `; unmapped: ${unmapped.join(' | ')}` : ''}`);
+    out(
+      `  ingredient map: ${status.ingredientMap.total - unmapped.length}/${status.ingredientMap.total} resolved${unmapped.length ? `; unmapped: ${unmapped.join(' | ')}` : ''}`,
+    );
     if (unknownIds.length) out(`  map points at unknown ids: ${unknownIds.join('; ')}`);
-    out(`  written to ${rel(COCKTAILS_DIR)}: ${status.written}/${status.recipes}${pending.length ? `; pending: ${pending.join(', ')}` : ''}${renamed.length ? `; renamed: ${renamed.join(', ')}` : ''}`);
+    out(
+      `  written to ${rel(COCKTAILS_DIR)}: ${status.written}/${status.recipes}${pending.length ? `; pending: ${pending.join(', ')}` : ''}${renamed.length ? `; renamed: ${renamed.join(', ')}` : ''}`,
+    );
     out(`  validation for this batch: ${status.errors} error(s), ${status.warnings} warning(s)`);
   }
   return unmapped.length || unknownIds.length || pending.length || status.errors ? 1 : 0;
 }
 
 function cmdCanMake(args: string[]): number {
-  const { values } = parse(args, { have: { type: 'string', multiple: true }, 'no-staples': { type: 'boolean' }, 'max-missing': { type: 'string' } });
+  const { values } = parse(args, {
+    have: { type: 'string', multiple: true },
+    'no-staples': { type: 'boolean' },
+    'max-missing': { type: 'string' },
+  });
   const { cocktails, graph } = loadAll();
   const owned = list(values.have);
   for (const id of owned) if (!graph.get(id)) throw new UsageError(`unknown ingredient "${id}"`);
@@ -526,10 +625,16 @@ function cmdCanMake(args: string[]): number {
   const matches = findCocktails(cocktails, covered, Number(values['max-missing'] ?? 1));
   const suggestions = suggestNextIngredients(cocktails, new Set(owned), graph, options);
   if (values.json) {
-    json({ matches: matches.map((m) => ({ slug: m.cocktail.slug, missing: m.missing.map((l) => l.ids) })), suggestions: suggestions.map((s) => ({ id: s.id, unlocks: s.unlocks.map((c) => c.slug) })) });
+    json({
+      matches: matches.map((m) => ({ slug: m.cocktail.slug, missing: m.missing.map((l) => l.ids) })),
+      suggestions: suggestions.map((s) => ({ id: s.id, unlocks: s.unlocks.map((c) => c.slug) })),
+    });
     return 0;
   }
-  for (const m of matches) out(`${m.missing.length ? `missing ${m.missing.length}` : 'can make '}  ${m.cocktail.name}${m.missing.length ? `  — needs ${m.missing.map((l) => l.ids.join(' or ')).join(', ')}` : ''}`);
+  for (const m of matches)
+    out(
+      `${m.missing.length ? `missing ${m.missing.length}` : 'can make '}  ${m.cocktail.name}${m.missing.length ? `  — needs ${m.missing.map((l) => l.ids.join(' or ')).join(', ')}` : ''}`,
+    );
   if (!matches.length) out('nothing yet');
   for (const s of suggestions) out(`suggestion: add ${s.id} to unlock ${s.unlocks.length}: ${s.unlocks.map((c) => c.name).join(', ')}`);
   return 0;

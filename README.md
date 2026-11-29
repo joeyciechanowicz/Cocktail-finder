@@ -25,7 +25,11 @@ Requires Node 22.18 or later. TypeScript runs natively, with no build step.
 
 ```sh
 npm install
-npm run check                 # typecheck + unit tests + data validation
+npm run dev                   # local dev server at http://localhost:4321
+npm run build                 # static site in dist/ (set BASE_PATH=/Cocktail-finder for GitHub Pages)
+npm run check                 # typecheck + lint + unit tests + data validation
+npm run check:links           # after a build: every internal link resolves (same BASE_PATH as the build)
+npm run format                # apply Biome formatting and safe fixes
 npm run cocktail -- help      # data CLI: validate, search, show, stage, can-make, …
 npm run cocktail -- can-make --have gin,lemon-juice,cointreau
 ```

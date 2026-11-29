@@ -23,7 +23,13 @@ const ingredients: Ingredient[] = [
 ];
 const graph = new IngredientGraph(ingredients);
 
-const line = (ids: string[], extra: Partial<IngredientLine> = {}): IngredientLine => ({ ids, label: ids.join(' or '), quantity: 1, unit: 'ml', ...extra });
+const line = (ids: string[], extra: Partial<IngredientLine> = {}): IngredientLine => ({
+  ids,
+  label: ids.join(' or '),
+  quantity: 1,
+  unit: 'ml',
+  ...extra,
+});
 const cocktail = (slug: string, lines: IngredientLine[]): Cocktail => ({
   slug,
   name: slug,
@@ -42,7 +48,9 @@ const sidecar = cocktail('sidecar', [line(['cognac', 'brandy']), line(['lime-jui
 const all = [daiquiri, hemingway, stormy, cubaLibre, mojito, sidecar];
 
 const canMake = (owned: string[], options = {}) =>
-  findCocktails(all, coveredIngredients(owned, graph, options), 0).map((m) => m.cocktail.slug).sort();
+  findCocktails(all, coveredIngredients(owned, graph, options), 0)
+    .map((m) => m.cocktail.slug)
+    .sort();
 
 test('generic ingredient covers specific recipes (have Rum → White and Dark Rum recipes)', () => {
   assert.deepEqual(canMake(['rum', 'lime', 'ginger-beer']), ['daiquiri', 'dark-n-stormy', 'generic-rum']);
@@ -79,7 +87,10 @@ test('alternatives: any one id satisfies the line', () => {
 
 test('findCocktails sorts by fewest missing then most used', () => {
   const results = findCocktails(all, coveredIngredients(['white-rum', 'lime'], graph), 1).map((m) => [m.cocktail.slug, m.missing.length]);
-  assert.deepEqual(results.slice(0, 2), [['daiquiri', 0], ['generic-rum', 0]]);
+  assert.deepEqual(results.slice(0, 2), [
+    ['daiquiri', 0],
+    ['generic-rum', 0],
+  ]);
   assert.ok(results.some(([slug, n]) => slug === 'cuba-libre' && n === 1));
 });
 

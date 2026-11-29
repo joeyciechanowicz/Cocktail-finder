@@ -12,7 +12,8 @@ export function foldKeepLength(input: string): string {
   for (const ch of input.normalize('NFC')) {
     const folded = ch.normalize('NFKD').replace(MARKS, '').toLowerCase();
     // Keep a 1:1 mapping of code units so match ranges can be used to highlight the original.
-    out += folded.length === ch.length ? folded : folded.length > 0 ? folded.slice(0, ch.length).padEnd(ch.length, ' ') : ' '.repeat(ch.length);
+    out +=
+      folded.length === ch.length ? folded : folded.length > 0 ? folded.slice(0, ch.length).padEnd(ch.length, ' ') : ' '.repeat(ch.length);
   }
   return out;
 }

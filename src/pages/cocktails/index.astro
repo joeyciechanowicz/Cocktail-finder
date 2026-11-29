@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { cocktails } from '../../site/data.ts';
+
+// Basic list for the scaffold; the full A–Z (letter rail, filters, detail pages) is the next milestone.
+---
+
+<Base title="Cocktails A–Z" description="All IBA official cocktails, A–Z.">
+  <section class="stack">
+    <h1>Cocktails A–Z</h1>
+    <p class="muted">{cocktails.length} IBA official cocktails.</p>
+    <ul class="list">
+      {
+        cocktails.map((c) => (
+          <li>
+            {c.name} <span class="muted">· {c.category}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .list {
+    columns: 16rem auto;
+    gap: var(--space-l);
+    padding: 0;
+    list-style: none;
+
+    & li {
+      break-inside: avoid;
+      padding-block: var(--space-3xs);
+    }
+  }
+</style>

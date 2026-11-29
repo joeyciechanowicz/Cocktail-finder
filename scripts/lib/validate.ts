@@ -6,8 +6,8 @@ import { basename, join } from 'node:path';
 import { IngredientGraph } from '../../src/lib/ingredients.ts';
 import { lintName } from '../../src/lib/names.ts';
 import { compact, slugify } from '../../src/lib/normalize.ts';
-import { UNITS_REQUIRING_QUANTITY, type Cocktail, type Ingredient } from '../../src/lib/schema.ts';
-import { INGREDIENTS_FILE, ROOT, loadCocktails, loadIngredients, readJson, rel, usageCounts } from './data.ts';
+import { type Cocktail, type Ingredient, UNITS_REQUIRING_QUANTITY } from '../../src/lib/schema.ts';
+import { INGREDIENTS_FILE, loadCocktails, loadIngredients, ROOT, readJson, rel, usageCounts } from './data.ts';
 
 export interface Issue {
   level: 'error' | 'warning';
@@ -56,7 +56,8 @@ export function validate(): ValidationResult {
   ingredients.forEach((i, index) => {
     if (seenIds.has(i.id)) err(ingFile, i.id, `duplicate id "${i.id}"`);
     seenIds.add(i.id);
-    if (index > 0 && ingredients[index - 1]!.id.localeCompare(i.id) > 0) warn(ingFile, i.id, 'catalogue is not sorted by id (any `ingredient add/update` command re-sorts it)');
+    if (index > 0 && ingredients[index - 1]!.id.localeCompare(i.id) > 0)
+      warn(ingFile, i.id, 'catalogue is not sorted by id (any `ingredient add/update` command re-sorts it)');
 
     for (const [label, value] of [['name', i.name], ...(i.aliases ?? []).map((a) => ['alias', a] as const)] as const) {
       const key = compact(value);
@@ -65,8 +66,14 @@ export function validate(): ValidationResult {
       else if (owner === i.id && label === 'alias') warn(ingFile, i.id, `alias "${value}" duplicates its name or another alias`);
       nameOwner.set(key, i.id);
     }
-    for (const issue of lintName(i.name)) (issue.level === 'error' ? err : warn)(ingFile, i.id, `name "${i.name}" ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`);
-    for (const a of i.aliases ?? []) for (const issue of lintName(a)) if (issue.level === 'error') err(ingFile, i.id, `alias "${a}" ${issue.message}`);
+    for (const issue of lintName(i.name))
+      (issue.level === 'error' ? err : warn)(
+        ingFile,
+        i.id,
+        `name "${i.name}" ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`,
+      );
+    for (const a of i.aliases ?? [])
+      for (const issue of lintName(a)) if (issue.level === 'error') err(ingFile, i.id, `alias "${a}" ${issue.message}`);
 
     if (i.parent) {
       if (i.parent === i.id) err(ingFile, i.id, 'is its own parent');
@@ -98,32 +105,50 @@ export function validate(): ValidationResult {
       const key = compact(value);
       const owner = cocktailNameOwner.get(key);
       if (owner && owner !== c.slug) err(f, c.slug, `${label} "${value}" collides with cocktail "${owner}" (possible duplicate)`);
-      else if (owner === c.slug && label === 'alias') warn(f, c.slug, `alias "${value}" is the same as its name or another alias once normalised; remove it`);
+      else if (owner === c.slug && label === 'alias')
+        warn(f, c.slug, `alias "${value}" is the same as its name or another alias once normalised; remove it`);
       cocktailNameOwner.set(key, c.slug);
     }
-    for (const issue of lintName(c.name)) (issue.level === 'error' ? err : warn)(f, c.slug, `name "${c.name}" ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`);
-    for (const a of c.aliases ?? []) for (const issue of lintName(a)) if (issue.level === 'error') err(f, c.slug, `alias "${a}" ${issue.message}`);
+    for (const issue of lintName(c.name))
+      (issue.level === 'error' ? err : warn)(
+        f,
+        c.slug,
+        `name "${c.name}" ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`,
+      );
+    for (const a of c.aliases ?? [])
+      for (const issue of lintName(a)) if (issue.level === 'error') err(f, c.slug, `alias "${a}" ${issue.message}`);
 
     const seenInRecipe = new Map<string, number>();
     c.ingredients.forEach((line, n) => {
       const where = `ingredients[${n}] "${line.label}"`;
       for (const id of line.ids) {
-        if (!graph.get(id)) err(f, c.slug, `${where}: unknown ingredient id "${id}" (find one with \`npm run cocktail -- ingredient search\`)`);
+        if (!graph.get(id))
+          err(f, c.slug, `${where}: unknown ingredient id "${id}" (find one with \`npm run cocktail -- ingredient search\`)`);
         seenInRecipe.set(id, (seenInRecipe.get(id) ?? 0) + 1);
       }
       if (line.ids.length > 1) {
-        for (const a of line.ids) for (const b of line.ids) {
-          if (a < b && graph.related(a).has(b)) warn(f, c.slug, `${where}: alternatives "${a}" and "${b}" are related in the hierarchy; the more generic one is enough`);
-        }
+        for (const a of line.ids)
+          for (const b of line.ids) {
+            if (a < b && graph.related(a).has(b))
+              warn(f, c.slug, `${where}: alternatives "${a}" and "${b}" are related in the hierarchy; the more generic one is enough`);
+          }
       }
-      for (const issue of lintName(line.label)) (issue.level === 'error' ? err : warn)(f, c.slug, `${where}: label ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`);
-      if (UNITS_REQUIRING_QUANTITY.has(line.unit) && line.quantity === null) err(f, c.slug, `${where}: unit "${line.unit}" needs a quantity`);
+      for (const issue of lintName(line.label))
+        (issue.level === 'error' ? err : warn)(
+          f,
+          c.slug,
+          `${where}: label ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`,
+        );
+      if (UNITS_REQUIRING_QUANTITY.has(line.unit) && line.quantity === null)
+        err(f, c.slug, `${where}: unit "${line.unit}" needs a quantity`);
       if (line.unit === 'top-up' && line.quantity !== null) warn(f, c.slug, `${where}: "top-up" lines normally have quantity null`);
-      if (line.note && /optional/i.test(line.note)) warn(f, c.slug, `${where}: use "optional": true rather than writing "optional" in the note`);
+      if (line.note && /optional/i.test(line.note))
+        warn(f, c.slug, `${where}: use "optional": true rather than writing "optional" in the note`);
     });
     for (const [id, count] of seenInRecipe) if (count > 1) warn(f, c.slug, `ingredient "${id}" appears on ${count} lines`);
 
-    if (/\bnotes?\s*:/i.test(c.method)) warn(f, c.slug, 'method still contains a "Note:"; move variations to `variations` and drop or rewrite other notes');
+    if (/\bnotes?\s*:/i.test(c.method))
+      warn(f, c.slug, 'method still contains a "Note:"; move variations to `variations` and drop or rewrite other notes');
     if (/\s{2,}/.test(c.method)) warn(f, c.slug, 'method has repeated whitespace');
     if (!/[.!]$/.test(c.method.trim())) warn(f, c.slug, 'method should end with a full stop');
     if (c.garnish !== undefined) {
@@ -131,13 +156,20 @@ export function validate(): ValidationResult {
       if (/^n\/?a\b/i.test(c.garnish)) warn(f, c.slug, 'garnish "N/A": omit the field instead');
     }
     if (!c.glass) warn(f, c.slug, 'no glass set');
-    for (const v of c.variations ?? []) for (const issue of lintName(v.name)) (issue.level === 'error' ? err : warn)(f, c.slug, `variation "${v.name}" ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`);
+    for (const v of c.variations ?? [])
+      for (const issue of lintName(v.name))
+        (issue.level === 'error' ? err : warn)(
+          f,
+          c.slug,
+          `variation "${v.name}" ${issue.message}${issue.suggestion ? ` → "${issue.suggestion}"` : ''}`,
+        );
 
     if (c.source.file) {
       if (!existsSync(join(ROOT, c.source.file))) err(f, c.slug, `source.file "${c.source.file}" does not exist`);
       else if (c.source.originalName) {
         const names = namesInSource(c.source.file);
-        if (names && !names.has(c.source.originalName)) err(f, c.slug, `source.originalName "${c.source.originalName}" is not in ${c.source.file}`);
+        if (names && !names.has(c.source.originalName))
+          err(f, c.slug, `source.originalName "${c.source.originalName}" is not in ${c.source.file}`);
       }
     }
   }

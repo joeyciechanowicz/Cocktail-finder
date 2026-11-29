@@ -1,18 +1,11 @@
 {
+  "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "target": "ES2024",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
     "lib": ["ES2024", "DOM", "DOM.Iterable"],
     "types": ["node"],
-    "strict": true,
     "noUncheckedIndexedAccess": true,
-    "noEmit": true,
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true
+    "erasableSyntaxOnly": true
   },
-  "include": ["src", "scripts", "tests"]
+  "include": [".astro/types.d.ts", "src", "scripts", "tests", "astro.config.mjs"],
+  "exclude": ["dist", "node_modules"]
 }
