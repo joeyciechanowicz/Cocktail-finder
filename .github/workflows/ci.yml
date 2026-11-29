@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck, lint, unit tests, data validation
+        run: npm run check
+
+      - name: Build at the root (Cloudflare Pages layout)
+        run: npm run build && npm run check:links
+
+      - name: Build under a sub-path (GitHub Pages layout)
+        env:
+          BASE_PATH: /Cocktail-finder
+        run: npm run build && npm run check:links

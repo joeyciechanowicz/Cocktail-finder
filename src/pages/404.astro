@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../site/url.ts';
+---
+
+<Base title="Page not found">
+  <section class="stack">
+    <h1>Nothing in this glass</h1>
+    <p>We couldn't find that page. Try the <a href={url('cocktails')}>cocktails A–Z</a> or <a href={url()}>find what you can make</a>.</p>
+  </section>
+</Base>

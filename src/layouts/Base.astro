@@ -1,0 +1,131 @@
+---
+import '../styles/global.css';
+import { asset, url } from '../site/url.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const SITE_NAME = 'Cocktail Finder';
+const { title, description = 'Explore the IBA official cocktails A–Z, or find what you can make with the ingredients you have.' } =
+  Astro.props;
+const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const current = Astro.url.pathname;
+const nav = [
+  { href: url(), label: 'What can I make?' },
+  { href: url('cocktails'), label: 'A–Z' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="site-header__brand" href={url()}>{SITE_NAME}</a>
+        <nav aria-label="Main">
+          <ul class="site-header__nav">
+            {
+              nav.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p class="muted">
+          Recipes from the <a href="https://iba-world.com/iba-cocktails/">International Bartenders Association</a> official
+          cocktail list.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip-link:focus {
+    position: fixed;
+    inset-block-start: var(--space-2xs);
+    inset-inline-start: var(--space-2xs);
+    padding: var(--space-2xs) var(--space-s);
+    background: var(--color-surface);
+    z-index: 10;
+  }
+
+  .site-header {
+    border-block-end: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-block-end: var(--space-l);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-m);
+    padding-block: var(--space-s);
+  }
+
+  .site-header__brand {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: flex;
+    gap: var(--space-m);
+    list-style: none;
+    padding: 0;
+
+    & a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+
+      &:hover,
+      &[aria-current='page'] {
+        color: var(--color-text);
+        text-decoration: underline;
+        text-decoration-color: var(--color-accent);
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+
+  main {
+    min-block-size: 60dvb;
+  }
+
+  .site-footer {
+    margin-block-start: var(--space-2xl);
+    padding-block: var(--space-l);
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--step--1);
+  }
+</style>

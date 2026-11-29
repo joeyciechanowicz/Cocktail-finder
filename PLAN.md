@@ -57,7 +57,7 @@ Why:
 Other tooling:
 - **Package manager:** npm (Node LTS, pinned in `.nvmrc` / `engines`)
 - **Testing:** Node's built-in test runner (`node --test`, unit; no extra dependency), Playwright (e2e, already in the dev environment), `@axe-core/playwright` (accessibility)
-- **Lint/format:** ESLint + Prettier (or Biome as a single faster tool)
+- **Lint/format:** Biome (one fast tool for TS, Astro, CSS and JSON; Markdown and `data/` excluded)
 - **CI/CD:** GitHub Actions, which build, test and deploy to GitHub Pages
 
 No runtime dependencies are planned. With only about 90 canonical ingredients, a fuzzy matcher of about 60 lines is simpler and smaller than Fuse.js. If it turns out not to be good enough, Fuse.js can be dropped in behind the same interface.
@@ -302,7 +302,7 @@ Custom elements talk through DOM `CustomEvent`s (`bar-change`). `state.ts` is th
 
 1. **Data tooling.** ✅ Schema, CLI, validator, shared libraries (`fuzzy`, `ingredients`, `match`, `names`), unit tests, style guide, ingestion skill and agents.
 2. **Data.** ✅ Ran `/ingest-cocktails` on the IBA source: 126 canonical ingredients and 90 cleaned records, with 0 validation errors.
-3. **Scaffold.** Astro + TS project, lint/format, CI running `npm run check` and the build. *(small)*
+3. **Scaffold.** ✅ Astro 7 static site (base layout, design tokens with `light-dark()`, cascade layers, view transitions), build-time data loader that re-validates every record, host-agnostic `SITE_URL`/`BASE_PATH`, Biome lint/format, link checker, and GitHub Actions CI running `npm run check` plus builds at `/` and `/Cocktail-finder/`.
 4. **Browse.** A–Z index with letter rail and category filter, plus the cocktail detail pages. The site is useful at this point, even without JS.
 5. **Explorer UI.** `<ingredient-picker>` combobox, `<cocktail-results>`, URL and localStorage state, quick-add groups, "next best bottle".
 6. **Polish.** Dark mode, view transitions, ✔/✗ on detail pages, A–Z badges, empty and error states, 404.
