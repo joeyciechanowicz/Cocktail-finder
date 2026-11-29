@@ -1,0 +1,39 @@
+{
+  "slug": "vesper",
+  "name": "Vesper",
+  "category": "Contemporary Classics",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lillet-blanc"
+      ],
+      "label": "Lillet Blanc",
+      "quantity": 7.5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker filled with ice cubes. Shake and strain into a chilled cocktail glass.",
+  "garnish": "Lemon zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Vesper"
+  }
+}

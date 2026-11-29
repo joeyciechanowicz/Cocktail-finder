@@ -1,0 +1,82 @@
+{
+  "slug": "long-island-iced-tea",
+  "name": "Long Island Iced Tea",
+  "aliases": [
+    "Long Island Ice Tea"
+  ],
+  "category": "Contemporary Classics",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "tequila"
+      ],
+      "label": "Tequila",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Rum",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cointreau"
+      ],
+      "label": "Cointreau",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cola"
+      ],
+      "label": "Cola",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Add all ingredients into a highball glass filled with ice. Stir gently.",
+  "garnish": "Lemon slice (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Long Island Ice Tea"
+  }
+}

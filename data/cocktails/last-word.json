@@ -1,0 +1,46 @@
+{
+  "slug": "last-word",
+  "name": "Last Word",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "green-chartreuse"
+      ],
+      "label": "Green Chartreuse",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "maraschino-liqueur"
+      ],
+      "label": "Maraschino Luxardo",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Add all ingredients into a cocktail shaker. Shake with ice and strain into a chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Last word"
+  }
+}

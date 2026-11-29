@@ -1,0 +1,38 @@
+{
+  "slug": "sidecar",
+  "name": "Sidecar",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "triple-sec"
+      ],
+      "label": "Triple Sec",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 20,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into a chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Sidecar"
+  }
+}

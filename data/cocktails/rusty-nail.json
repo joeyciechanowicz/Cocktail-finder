@@ -1,0 +1,31 @@
+{
+  "slug": "rusty-nail",
+  "name": "Rusty Nail",
+  "category": "The Unforgettables",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "scotch-whisky"
+      ],
+      "label": "Scotch Whisky",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "drambuie"
+      ],
+      "label": "Drambuie",
+      "quantity": 25,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients directly into an old fashioned glass filled with ice. Stir gently.",
+  "garnish": "Lemon zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Rusty Nail"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "slug": "porto-flip",
+  "name": "Porto Flip",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "brandy"
+      ],
+      "label": "Brandy",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "port"
+      ],
+      "label": "Red Tawny Port Wine",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-yolk"
+      ],
+      "label": "Egg Yolk",
+      "quantity": 10,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into a chilled cocktail glass.",
+  "garnish": "A sprinkle of freshly ground nutmeg",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Porto Flip"
+  }
+}

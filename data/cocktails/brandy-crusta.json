@@ -1,0 +1,63 @@
+{
+  "slug": "brandy-crusta",
+  "name": "Brandy Crusta",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "brandy"
+      ],
+      "label": "Brandy",
+      "quantity": 52.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "maraschino-liqueur"
+      ],
+      "label": "Maraschino Luxardo",
+      "quantity": 7.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-curacao"
+      ],
+      "label": "Curaçao",
+      "quantity": 1,
+      "unit": "bar-spoon"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 1,
+      "unit": "bar-spoon"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Aromatic Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    }
+  ],
+  "method": "Mix together all ingredients with ice cubes in a mixing glass and strain into prepared slim cocktail glass.",
+  "garnish": "Sugar rim (rub a slice of orange or lemon around the rim of the glass and dip it in pulverized white sugar so that the sugar adheres to the edge) and orange or lemon peel carefully curled around the inside of the glass",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Brandy Crusta"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "kir",
+  "name": "Kir",
+  "category": "Contemporary Classics",
+  "ingredients": [
+    {
+      "ids": [
+        "dry-white-wine"
+      ],
+      "label": "Dry White Wine",
+      "quantity": 90,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "creme-de-cassis"
+      ],
+      "label": "Crème de Cassis",
+      "quantity": 10,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour Crème de Cassis into glass, top up with white wine.",
+  "variations": [
+    {
+      "name": "Kir Royal",
+      "description": "Use Champagne instead of dry white wine."
+    }
+  ],
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "KIR"
+  }
+}

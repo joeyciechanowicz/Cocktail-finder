@@ -1,0 +1,56 @@
+{
+  "slug": "spicy-fifty",
+  "name": "Spicy Fifty",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "vanilla-vodka"
+      ],
+      "label": "Vodka Vanilla",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "elderflower-cordial"
+      ],
+      "label": "Elderflower Cordial",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "honey-syrup"
+      ],
+      "label": "Monin Honey Syrup",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "red-chili-pepper"
+      ],
+      "label": "Red Chili Pepper",
+      "quantity": 2,
+      "unit": "piece",
+      "note": "thin slices"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, double-strain into chilled cocktail glass.",
+  "garnish": "Red chili pepper",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Spicy Fifty"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "mary-pickford",
+  "name": "Mary Pickford",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "pineapple-juice"
+      ],
+      "label": "Fresh Pineapple Juice",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "maraschino-liqueur"
+      ],
+      "label": "Maraschino Luxardo",
+      "quantity": 7.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "grenadine"
+      ],
+      "label": "Grenadine Syrup",
+      "quantity": 5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into a chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Mary Pickford"
+  }
+}

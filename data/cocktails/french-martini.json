@@ -1,0 +1,39 @@
+{
+  "slug": "french-martini",
+  "name": "French Martini",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "raspberry-liqueur"
+      ],
+      "label": "Raspberry Liqueur",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "pineapple-juice"
+      ],
+      "label": "Fresh Pineapple Juice",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "garnish": "Lemon peel oil squeezed onto the drink",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "French Martini"
+  }
+}

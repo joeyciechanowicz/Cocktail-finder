@@ -1,0 +1,55 @@
+{
+  "slug": "tuxedo",
+  "name": "Tuxedo",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "old-tom-gin"
+      ],
+      "label": "Old Tom Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "dry-vermouth"
+      ],
+      "label": "Dry Vermouth",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "maraschino-liqueur"
+      ],
+      "label": "Maraschino Luxardo",
+      "quantity": 0.5,
+      "unit": "bar-spoon"
+    },
+    {
+      "ids": [
+        "absinthe"
+      ],
+      "label": "Absinthe",
+      "quantity": 0.25,
+      "unit": "bar-spoon"
+    },
+    {
+      "ids": [
+        "orange-bitters"
+      ],
+      "label": "Orange Bitters",
+      "quantity": 3,
+      "unit": "dash"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into chilled martini cocktail glass.",
+  "garnish": "Cherry and lemon zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Tuxedo"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "caipirinha",
+  "name": "Caipirinha",
+  "category": "Contemporary Classics",
+  "glass": "double-rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "cachaca"
+      ],
+      "label": "Cachaça",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime"
+      ],
+      "label": "Lime",
+      "quantity": 1,
+      "unit": "piece",
+      "note": "cut into small wedges"
+    },
+    {
+      "ids": [
+        "white-cane-sugar"
+      ],
+      "label": "White Cane Sugar",
+      "quantity": 4,
+      "unit": "teaspoon"
+    }
+  ],
+  "method": "Place lime and sugar into a double old fashioned glass and muddle gently. Fill the glass with cracked ice and add cachaça. Stir gently to involve ingredients.",
+  "variations": [
+    {
+      "name": "Caipiroska",
+      "description": "Use vodka instead of cachaça."
+    }
+  ],
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Caipirinha"
+  }
+}

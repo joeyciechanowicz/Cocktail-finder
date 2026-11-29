@@ -1,0 +1,55 @@
+{
+  "slug": "suffering-bastard",
+  "name": "Suffering Bastard",
+  "category": "New Era Drinks",
+  "glass": "collins",
+  "ingredients": [
+    {
+      "ids": [
+        "brandy"
+      ],
+      "label": "Cognac or Brandy",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "ginger-beer"
+      ],
+      "label": "Ginger Beer",
+      "quantity": null,
+      "unit": "top-up"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker except the ginger beer, shake well with ice, pour unstrained into a Collins glass or in the original S. Bastard mug and top up with ginger beer.",
+  "garnish": "Mint sprigs and orange slice (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Suffering Bastard"
+  }
+}

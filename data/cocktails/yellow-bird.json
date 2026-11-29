@@ -1,0 +1,46 @@
+{
+  "slug": "yellow-bird",
+  "name": "Yellow Bird",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Rum",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "galliano"
+      ],
+      "label": "Galliano",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "triple-sec"
+      ],
+      "label": "Triple Sec",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Yellow Bird"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "slug": "whiskey-sour",
+  "name": "Whiskey Sour",
+  "category": "The Unforgettables",
+  "glass": "goblet",
+  "ingredients": [
+    {
+      "ids": [
+        "bourbon"
+      ],
+      "label": "Bourbon Whiskey",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 25,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Sugar Syrup",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": 20,
+      "unit": "ml",
+      "optional": true
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker filled with ice. Shake well. Strain into cobbler glass. If served \"On the rocks\", strain ingredients into an old fashioned glass filled with ice. If egg white is used, shake a little harder to release and incorporate the foam from the egg white.",
+  "garnish": "Half orange slice and maraschino cherry, orange zest (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Whiskey Sour"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "zombie",
+  "name": "Zombie",
+  "category": "Contemporary Classics",
+  "glass": "tumbler",
+  "ingredients": [
+    {
+      "ids": [
+        "jamaican-rum"
+      ],
+      "label": "Jamaican Dark Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "gold-rum"
+      ],
+      "label": "Gold Puerto Rican Rum",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "demerara-rum"
+      ],
+      "label": "Demerara Rum",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "falernum"
+      ],
+      "label": "Falernum",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "donns-mix"
+      ],
+      "label": "Donn's Mix",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "grenadine"
+      ],
+      "label": "Grenadine Syrup",
+      "quantity": 1,
+      "unit": "teaspoon"
+    },
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 1,
+      "unit": "dash"
+    },
+    {
+      "ids": [
+        "absinthe"
+      ],
+      "label": "Pernod",
+      "quantity": 6,
+      "unit": "drop"
+    }
+  ],
+  "method": "Add all ingredients into an electric blender with 170 grams of cracked ice. With pulse button blend for a few seconds. Serve in a tall tumbler glass. Donn's Mix: 2 parts of fresh yellow grapefruit and 1 part of cinnamon syrup.",
+  "garnish": "Mint leaves",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Zombie"
+  }
+}

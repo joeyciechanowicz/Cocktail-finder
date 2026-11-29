@@ -1,0 +1,39 @@
+{
+  "slug": "sea-breeze",
+  "name": "Sea Breeze",
+  "category": "Contemporary Classics",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 40,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cranberry-juice"
+      ],
+      "label": "Cranberry Juice",
+      "quantity": 120,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "grapefruit-juice"
+      ],
+      "label": "Grapefruit Juice",
+      "quantity": 30,
+      "unit": "ml"
+    }
+  ],
+  "method": "Build all ingredients in a highball glass filled with ice.",
+  "garnish": "Orange zest and cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Sea Breeze"
+  }
+}

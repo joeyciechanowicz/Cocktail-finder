@@ -1,0 +1,47 @@
+{
+  "slug": "sazerac",
+  "name": "Sazerac",
+  "category": "The Unforgettables",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "absinthe"
+      ],
+      "label": "Absinthe",
+      "quantity": 10,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sugar-cube"
+      ],
+      "label": "Sugar Cube",
+      "quantity": 1,
+      "unit": "piece"
+    },
+    {
+      "ids": [
+        "peychauds-bitters"
+      ],
+      "label": "Peychaud's Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    }
+  ],
+  "method": "Rinse a chilled old-fashioned glass with the absinthe, add crushed ice and set it aside. Stir the remaining ingredients over ice in a mixing glass. Discard the ice and any excess absinthe from the prepared glass, strain the mixed drink into the glass. The original recipe changed after the American Civil War: rye whiskey substituted Cognac as it became hard to obtain.",
+  "garnish": "Lemon zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Sazerac"
+  }
+}

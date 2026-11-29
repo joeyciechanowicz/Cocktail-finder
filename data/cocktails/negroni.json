@@ -1,0 +1,39 @@
+{
+  "slug": "negroni",
+  "name": "Negroni",
+  "category": "The Unforgettables",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "campari"
+      ],
+      "label": "Bitter Campari",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sweet-vermouth"
+      ],
+      "label": "Sweet Red Vermouth",
+      "quantity": 30,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients directly into a chilled old fashioned glass filled with ice. Stir gently.",
+  "garnish": "Half orange slice",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Negroni"
+  }
+}

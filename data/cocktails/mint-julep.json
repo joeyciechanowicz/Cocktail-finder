@@ -1,0 +1,47 @@
+{
+  "slug": "mint-julep",
+  "name": "Mint Julep",
+  "category": "Contemporary Classics",
+  "glass": "julep-cup",
+  "ingredients": [
+    {
+      "ids": [
+        "bourbon"
+      ],
+      "label": "Bourbon Whiskey",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "mint"
+      ],
+      "label": "Fresh Mint Sprigs",
+      "quantity": 4,
+      "unit": "piece"
+    },
+    {
+      "ids": [
+        "powdered-sugar"
+      ],
+      "label": "Powdered Sugar",
+      "quantity": 1,
+      "unit": "teaspoon"
+    },
+    {
+      "ids": [
+        "water"
+      ],
+      "label": "Water",
+      "quantity": 2,
+      "unit": "teaspoon"
+    }
+  ],
+  "method": "In Julep Stainless Steel Cup gently muddle the mint with sugar and water. Fill the glass with cracked ice, add the Bourbon and stir well until the cup frosts.",
+  "garnish": "Mint sprig",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Mint Julep"
+  }
+}

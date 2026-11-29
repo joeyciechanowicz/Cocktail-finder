@@ -1,0 +1,72 @@
+{
+  "slug": "illegal",
+  "name": "Illegal",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "mezcal"
+      ],
+      "label": "Espadín Mezcal",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "jamaican-overproof-white-rum"
+      ],
+      "label": "Jamaica Overproof White Rum",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "falernum"
+      ],
+      "label": "Falernum",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "maraschino-liqueur"
+      ],
+      "label": "Maraschino Luxardo",
+      "quantity": 1,
+      "unit": "bar-spoon"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "egg-white"
+      ],
+      "label": "Egg White",
+      "quantity": null,
+      "unit": "drop",
+      "optional": true,
+      "note": "a few"
+    }
+  ],
+  "method": "Pour all ingredients into the shaker. Shake vigorously with ice. Strain into a chilled cocktail glass, or \"on the rocks\" in a traditional clay or terracotta mug.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Illegal"
+  }
+}

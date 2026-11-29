@@ -1,0 +1,59 @@
+{
+  "slug": "penicillin",
+  "name": "Penicillin",
+  "category": "New Era Drinks",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "scotch-whisky"
+      ],
+      "label": "Blended Scotch Whisky",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "islay-scotch-whisky"
+      ],
+      "label": "Lagavulin 16 Whisky",
+      "quantity": 7.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "honey-syrup"
+      ],
+      "label": "Honey Syrup",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "ginger"
+      ],
+      "label": "Fresh Ginger",
+      "quantity": {
+        "min": 2,
+        "max": 3
+      },
+      "unit": "piece",
+      "note": "quarter-size slices"
+    }
+  ],
+  "method": "Muddle fresh ginger in a shaker and add the remaining ingredients, except for the Islay single malt whisky. Fill the shaker with ice and shake. Double-strain into a chilled old fashioned glass with ice. Float the single malt whisky on top.",
+  "garnish": "Candied ginger",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Penicillin"
+  }
+}

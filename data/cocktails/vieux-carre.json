@@ -1,0 +1,55 @@
+{
+  "slug": "vieux-carre",
+  "name": "Vieux Carré",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "rye-whiskey"
+      ],
+      "label": "Rye Whiskey",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cognac"
+      ],
+      "label": "Cognac",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sweet-vermouth"
+      ],
+      "label": "Sweet Vermouth",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "benedictine"
+      ],
+      "label": "Bénédictine",
+      "quantity": 1,
+      "unit": "bar-spoon"
+    },
+    {
+      "ids": [
+        "peychauds-bitters"
+      ],
+      "label": "Peychaud's Bitters",
+      "quantity": 2,
+      "unit": "dash"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into a chilled cocktail glass.",
+  "garnish": "Orange zest and maraschino cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Vieux Carrè"
+  }
+}

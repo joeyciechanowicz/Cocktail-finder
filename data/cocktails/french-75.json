@@ -1,0 +1,46 @@
+{
+  "slug": "french-75",
+  "name": "French 75",
+  "category": "Contemporary Classics",
+  "glass": "flute",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Sugar Syrup",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "champagne"
+      ],
+      "label": "Champagne",
+      "quantity": 60,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all the ingredients, except Champagne, into a shaker. Shake well and strain into a Champagne flute. Top up with Champagne. Stir gently.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "French 75"
+  }
+}

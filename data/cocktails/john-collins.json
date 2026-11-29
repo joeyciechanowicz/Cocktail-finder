@@ -1,0 +1,53 @@
+{
+  "slug": "john-collins",
+  "name": "John Collins",
+  "category": "The Unforgettables",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "gin"
+      ],
+      "label": "Gin",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "simple-syrup"
+      ],
+      "label": "Simple Syrup",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "soda-water"
+      ],
+      "label": "Soda Water",
+      "quantity": 60,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients directly into a highball filled with ice. Stir gently.",
+  "garnish": "Lemon slice and maraschino cherry",
+  "variations": [
+    {
+      "name": "Tom Collins",
+      "description": "Use Old Tom gin instead of gin."
+    }
+  ],
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "John Collins"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "grasshopper",
+  "name": "Grasshopper",
+  "category": "Contemporary Classics",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "creme-de-cacao"
+      ],
+      "label": "Crème de Cacao",
+      "quantity": 20,
+      "unit": "ml",
+      "note": "white"
+    },
+    {
+      "ids": [
+        "green-creme-de-menthe"
+      ],
+      "label": "Crème de Menthe",
+      "quantity": 20,
+      "unit": "ml",
+      "note": "green"
+    },
+    {
+      "ids": [
+        "cream"
+      ],
+      "label": "Fresh Cream",
+      "quantity": 20,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into shaker filled with ice. Shake briskly for a few seconds. Strain into chilled cocktail glass.",
+  "garnish": "Mint leaf (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Grasshopper"
+  }
+}

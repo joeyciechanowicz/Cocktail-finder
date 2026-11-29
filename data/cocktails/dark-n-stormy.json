@@ -1,0 +1,31 @@
+{
+  "slug": "dark-n-stormy",
+  "name": "Dark 'n' Stormy",
+  "category": "New Era Drinks",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "dark-rum"
+      ],
+      "label": "Goslings Rum",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "ginger-beer"
+      ],
+      "label": "Ginger Beer",
+      "quantity": 100,
+      "unit": "ml"
+    }
+  ],
+  "method": "In a highball glass filled with ice, pour the ginger beer and top floating with the rum.",
+  "garnish": "Lime wedge or slice",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Dark ‘n' stormy"
+  }
+}

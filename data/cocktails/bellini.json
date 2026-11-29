@@ -1,0 +1,44 @@
+{
+  "slug": "bellini",
+  "name": "Bellini",
+  "category": "Contemporary Classics",
+  "glass": "flute",
+  "ingredients": [
+    {
+      "ids": [
+        "prosecco"
+      ],
+      "label": "Prosecco",
+      "quantity": 100,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "white-peach-puree"
+      ],
+      "label": "White Peach Purée",
+      "quantity": 50,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour peach purée into the mixing glass with ice, add the Prosecco wine. Stir gently and pour in a chilled flute glass.",
+  "variations": [
+    {
+      "name": "Puccini",
+      "description": "Use fresh mandarin orange juice instead of white peach purée."
+    },
+    {
+      "name": "Rossini",
+      "description": "Use fresh strawberry purée instead of white peach purée."
+    },
+    {
+      "name": "Tintoretto",
+      "description": "Use fresh pomegranate juice instead of white peach purée."
+    }
+  ],
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Bellini"
+  }
+}

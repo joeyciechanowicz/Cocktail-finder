@@ -1,0 +1,896 @@
+[
+  {
+    "id": "absinthe",
+    "name": "Absinthe",
+    "group": "spirit",
+    "aliases": [
+      "Pernod"
+    ]
+  },
+  {
+    "id": "agave-nectar",
+    "name": "Agave Nectar",
+    "group": "pantry"
+  },
+  {
+    "id": "agave-syrup",
+    "name": "Agave Syrup",
+    "group": "syrup",
+    "madeFrom": [
+      "agave-nectar",
+      "water"
+    ]
+  },
+  {
+    "id": "aged-rum",
+    "name": "Aged Rum",
+    "group": "spirit",
+    "parent": "rum",
+    "aliases": [
+      "Añejo Rum"
+    ]
+  },
+  {
+    "id": "amaretto",
+    "name": "Amaretto",
+    "group": "liqueur",
+    "aliases": [
+      "Disaronno"
+    ]
+  },
+  {
+    "id": "amaro-nonino",
+    "name": "Amaro Nonino",
+    "group": "liqueur"
+  },
+  {
+    "id": "angostura-bitters",
+    "name": "Angostura Bitters",
+    "group": "bitters",
+    "aliases": [
+      "Aromatic Bitters"
+    ]
+  },
+  {
+    "id": "aperol",
+    "name": "Aperol",
+    "group": "aperitif"
+  },
+  {
+    "id": "apricot-brandy",
+    "name": "Apricot Brandy",
+    "group": "liqueur",
+    "aliases": [
+      "Apricot Liqueur"
+    ],
+    "description": "Apricot liqueur, not an apricot eau-de-vie"
+  },
+  {
+    "id": "benedictine",
+    "name": "Bénédictine",
+    "group": "liqueur",
+    "aliases": [
+      "DOM Bénédictine"
+    ]
+  },
+  {
+    "id": "black-pepper",
+    "name": "Black Pepper",
+    "group": "spice",
+    "aliases": [
+      "Pepper"
+    ],
+    "staple": true
+  },
+  {
+    "id": "bourbon",
+    "name": "Bourbon",
+    "group": "spirit",
+    "parent": "whisky",
+    "aliases": [
+      "Bourbon Whiskey"
+    ]
+  },
+  {
+    "id": "brandy",
+    "name": "Brandy",
+    "group": "spirit"
+  },
+  {
+    "id": "cachaca",
+    "name": "Cachaça",
+    "group": "spirit"
+  },
+  {
+    "id": "calvados",
+    "name": "Calvados",
+    "group": "spirit"
+  },
+  {
+    "id": "campari",
+    "name": "Campari",
+    "group": "aperitif",
+    "aliases": [
+      "Bitter Campari"
+    ]
+  },
+  {
+    "id": "celery-salt",
+    "name": "Celery Salt",
+    "group": "spice"
+  },
+  {
+    "id": "chamomile-cordial",
+    "name": "Chamomile Cordial",
+    "group": "syrup"
+  },
+  {
+    "id": "champagne",
+    "name": "Champagne",
+    "group": "wine",
+    "parent": "sparkling-wine"
+  },
+  {
+    "id": "cherry-liqueur",
+    "name": "Cherry Liqueur",
+    "group": "liqueur",
+    "aliases": [
+      "Cherry Heering",
+      "Heering"
+    ]
+  },
+  {
+    "id": "cinnamon-syrup",
+    "name": "Cinnamon Syrup",
+    "group": "syrup"
+  },
+  {
+    "id": "citrus-vodka",
+    "name": "Citrus Vodka",
+    "group": "spirit",
+    "aliases": [
+      "Vodka Citron",
+      "Lemon Vodka"
+    ]
+  },
+  {
+    "id": "coconut-cream",
+    "name": "Coconut Cream",
+    "group": "pantry",
+    "aliases": [
+      "Cream of Coconut",
+      "Coco López"
+    ],
+    "description": "Sweetened cream of coconut, as used in a Piña Colada"
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "group": "pantry"
+  },
+  {
+    "id": "coffee-liqueur",
+    "name": "Coffee Liqueur",
+    "group": "liqueur",
+    "aliases": [
+      "Kahlúa"
+    ]
+  },
+  {
+    "id": "cognac",
+    "name": "Cognac",
+    "group": "spirit",
+    "parent": "brandy"
+  },
+  {
+    "id": "cointreau",
+    "name": "Cointreau",
+    "group": "liqueur",
+    "parent": "triple-sec"
+  },
+  {
+    "id": "cola",
+    "name": "Cola",
+    "group": "mixer",
+    "aliases": [
+      "Coca-Cola",
+      "Coke"
+    ]
+  },
+  {
+    "id": "cranberry-juice",
+    "name": "Cranberry Juice",
+    "group": "juice"
+  },
+  {
+    "id": "cream",
+    "name": "Cream",
+    "group": "dairy",
+    "aliases": [
+      "Heavy Cream",
+      "Double Cream"
+    ]
+  },
+  {
+    "id": "creme-de-cacao",
+    "name": "Crème de Cacao",
+    "group": "liqueur"
+  },
+  {
+    "id": "creme-de-cassis",
+    "name": "Crème de Cassis",
+    "group": "liqueur",
+    "aliases": [
+      "Cassis"
+    ]
+  },
+  {
+    "id": "creme-de-menthe",
+    "name": "Crème de Menthe",
+    "group": "liqueur"
+  },
+  {
+    "id": "creme-de-mure",
+    "name": "Crème de Mûre",
+    "group": "liqueur",
+    "aliases": [
+      "Blackberry Liqueur"
+    ]
+  },
+  {
+    "id": "creme-de-violette",
+    "name": "Crème de Violette",
+    "group": "liqueur",
+    "aliases": [
+      "Violet Liqueur"
+    ]
+  },
+  {
+    "id": "cuban-aguardiente",
+    "name": "Cuban Aguardiente",
+    "group": "spirit",
+    "parent": "rum",
+    "aliases": [
+      "Aguardiente de Caña"
+    ],
+    "description": "Young Cuban sugar-cane spirit, the forerunner of Cuban rum"
+  },
+  {
+    "id": "dark-rum",
+    "name": "Dark Rum",
+    "group": "spirit",
+    "parent": "rum",
+    "aliases": [
+      "Black Rum",
+      "Goslings"
+    ]
+  },
+  {
+    "id": "demerara-rum",
+    "name": "Demerara Rum",
+    "group": "spirit",
+    "parent": "rum",
+    "aliases": [
+      "Guyanese Rum"
+    ]
+  },
+  {
+    "id": "donns-mix",
+    "name": "Donn's Mix",
+    "group": "syrup",
+    "madeFrom": [
+      "grapefruit-juice",
+      "cinnamon-syrup"
+    ],
+    "description": "2 parts grapefruit juice to 1 part cinnamon syrup"
+  },
+  {
+    "id": "drambuie",
+    "name": "Drambuie",
+    "group": "liqueur"
+  },
+  {
+    "id": "dry-vermouth",
+    "name": "Dry Vermouth",
+    "group": "fortified-wine",
+    "aliases": [
+      "French Vermouth"
+    ]
+  },
+  {
+    "id": "dry-white-wine",
+    "name": "Dry White Wine",
+    "group": "wine",
+    "aliases": [
+      "White Wine"
+    ]
+  },
+  {
+    "id": "egg",
+    "name": "Egg",
+    "group": "egg"
+  },
+  {
+    "id": "egg-white",
+    "name": "Egg White",
+    "group": "egg",
+    "madeFrom": [
+      "egg"
+    ]
+  },
+  {
+    "id": "egg-yolk",
+    "name": "Egg Yolk",
+    "group": "egg",
+    "madeFrom": [
+      "egg"
+    ]
+  },
+  {
+    "id": "elderflower-cordial",
+    "name": "Elderflower Cordial",
+    "group": "syrup",
+    "aliases": [
+      "Elderflower Syrup"
+    ]
+  },
+  {
+    "id": "espresso",
+    "name": "Espresso",
+    "group": "pantry"
+  },
+  {
+    "id": "falernum",
+    "name": "Falernum",
+    "group": "liqueur",
+    "aliases": [
+      "Velvet Falernum"
+    ]
+  },
+  {
+    "id": "fernet-branca",
+    "name": "Fernet-Branca",
+    "group": "liqueur",
+    "aliases": [
+      "Fernet"
+    ]
+  },
+  {
+    "id": "galliano",
+    "name": "Galliano",
+    "group": "liqueur"
+  },
+  {
+    "id": "gin",
+    "name": "Gin",
+    "group": "spirit"
+  },
+  {
+    "id": "ginger",
+    "name": "Ginger",
+    "group": "spice",
+    "aliases": [
+      "Ginger Root"
+    ],
+    "description": "Fresh ginger root"
+  },
+  {
+    "id": "ginger-ale",
+    "name": "Ginger Ale",
+    "group": "mixer"
+  },
+  {
+    "id": "ginger-beer",
+    "name": "Ginger Beer",
+    "group": "mixer"
+  },
+  {
+    "id": "gold-rum",
+    "name": "Gold Rum",
+    "group": "spirit",
+    "parent": "rum",
+    "aliases": [
+      "Amber Rum"
+    ]
+  },
+  {
+    "id": "grand-marnier",
+    "name": "Grand Marnier",
+    "group": "liqueur",
+    "parent": "orange-curacao"
+  },
+  {
+    "id": "grapefruit",
+    "name": "Grapefruit",
+    "group": "fruit"
+  },
+  {
+    "id": "grapefruit-juice",
+    "name": "Grapefruit Juice",
+    "group": "juice",
+    "madeFrom": [
+      "grapefruit"
+    ]
+  },
+  {
+    "id": "grapefruit-soda",
+    "name": "Grapefruit Soda",
+    "group": "mixer",
+    "aliases": [
+      "Pink Grapefruit Soda"
+    ]
+  },
+  {
+    "id": "grappa",
+    "name": "Grappa",
+    "group": "spirit"
+  },
+  {
+    "id": "green-chartreuse",
+    "name": "Green Chartreuse",
+    "group": "liqueur"
+  },
+  {
+    "id": "green-creme-de-menthe",
+    "name": "Green Crème de Menthe",
+    "group": "liqueur",
+    "parent": "creme-de-menthe"
+  },
+  {
+    "id": "grenadine",
+    "name": "Grenadine",
+    "group": "syrup",
+    "aliases": [
+      "Grenadine Syrup"
+    ]
+  },
+  {
+    "id": "honey",
+    "name": "Honey",
+    "group": "pantry"
+  },
+  {
+    "id": "honey-syrup",
+    "name": "Honey Syrup",
+    "group": "syrup",
+    "madeFrom": [
+      "honey",
+      "water"
+    ],
+    "aliases": [
+      "Honey Mix"
+    ]
+  },
+  {
+    "id": "hot-sauce",
+    "name": "Hot Sauce",
+    "group": "pantry",
+    "aliases": [
+      "Tabasco"
+    ]
+  },
+  {
+    "id": "irish-whiskey",
+    "name": "Irish Whiskey",
+    "group": "spirit",
+    "parent": "whisky"
+  },
+  {
+    "id": "islay-scotch-whisky",
+    "name": "Islay Scotch Whisky",
+    "group": "spirit",
+    "parent": "scotch-whisky",
+    "aliases": [
+      "Islay Single Malt",
+      "Lagavulin",
+      "Laphroaig"
+    ]
+  },
+  {
+    "id": "jamaican-overproof-white-rum",
+    "name": "Jamaican Overproof White Rum",
+    "group": "spirit",
+    "parent": "jamaican-rum",
+    "aliases": [
+      "Wray & Nephew"
+    ]
+  },
+  {
+    "id": "jamaican-rum",
+    "name": "Jamaican Rum",
+    "group": "spirit",
+    "parent": "rum"
+  },
+  {
+    "id": "lemon",
+    "name": "Lemon",
+    "group": "fruit"
+  },
+  {
+    "id": "lemon-juice",
+    "name": "Lemon Juice",
+    "group": "juice",
+    "madeFrom": [
+      "lemon"
+    ]
+  },
+  {
+    "id": "lillet-blanc",
+    "name": "Lillet Blanc",
+    "group": "aperitif"
+  },
+  {
+    "id": "lime",
+    "name": "Lime",
+    "group": "fruit"
+  },
+  {
+    "id": "lime-juice",
+    "name": "Lime Juice",
+    "group": "juice",
+    "madeFrom": [
+      "lime"
+    ]
+  },
+  {
+    "id": "london-dry-gin",
+    "name": "London Dry Gin",
+    "group": "spirit",
+    "parent": "gin",
+    "aliases": [
+      "Dry Gin"
+    ]
+  },
+  {
+    "id": "maraschino-liqueur",
+    "name": "Maraschino Liqueur",
+    "group": "liqueur",
+    "aliases": [
+      "Luxardo",
+      "Maraschino"
+    ]
+  },
+  {
+    "id": "martinique-rum",
+    "name": "Martinique Rum",
+    "group": "spirit",
+    "parent": "rum",
+    "description": "Rum from Martinique; the IBA Mai Tai asks for a molasses (not agricole) style"
+  },
+  {
+    "id": "mezcal",
+    "name": "Mezcal",
+    "group": "spirit"
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "group": "herb",
+    "aliases": [
+      "Mint Leaves",
+      "Mint Sprigs",
+      "Spearmint"
+    ]
+  },
+  {
+    "id": "old-tom-gin",
+    "name": "Old Tom Gin",
+    "group": "spirit",
+    "parent": "gin"
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "group": "fruit"
+  },
+  {
+    "id": "orange-bitters",
+    "name": "Orange Bitters",
+    "group": "bitters"
+  },
+  {
+    "id": "orange-curacao",
+    "name": "Orange Curaçao",
+    "group": "liqueur",
+    "parent": "orange-liqueur",
+    "aliases": [
+      "Curaçao",
+      "Dry Curaçao"
+    ]
+  },
+  {
+    "id": "orange-flower-water",
+    "name": "Orange Flower Water",
+    "group": "pantry",
+    "aliases": [
+      "Orange Blossom Water"
+    ]
+  },
+  {
+    "id": "orange-juice",
+    "name": "Orange Juice",
+    "group": "juice",
+    "madeFrom": [
+      "orange"
+    ]
+  },
+  {
+    "id": "orange-liqueur",
+    "name": "Orange Liqueur",
+    "group": "liqueur"
+  },
+  {
+    "id": "orgeat",
+    "name": "Orgeat",
+    "group": "syrup",
+    "aliases": [
+      "Orgeat Syrup",
+      "Almond Syrup"
+    ]
+  },
+  {
+    "id": "peach-schnapps",
+    "name": "Peach Schnapps",
+    "group": "liqueur",
+    "aliases": [
+      "Peach Liqueur"
+    ]
+  },
+  {
+    "id": "peychauds-bitters",
+    "name": "Peychaud's Bitters",
+    "group": "bitters"
+  },
+  {
+    "id": "pineapple-juice",
+    "name": "Pineapple Juice",
+    "group": "juice"
+  },
+  {
+    "id": "pisco",
+    "name": "Pisco",
+    "group": "spirit"
+  },
+  {
+    "id": "port",
+    "name": "Port",
+    "group": "fortified-wine",
+    "aliases": [
+      "Porto",
+      "Port Wine"
+    ]
+  },
+  {
+    "id": "powdered-sugar",
+    "name": "Powdered Sugar",
+    "group": "pantry",
+    "parent": "sugar",
+    "aliases": [
+      "Icing Sugar",
+      "Confectioners' Sugar"
+    ]
+  },
+  {
+    "id": "prosecco",
+    "name": "Prosecco",
+    "group": "wine",
+    "parent": "sparkling-wine"
+  },
+  {
+    "id": "raspberry-liqueur",
+    "name": "Raspberry Liqueur",
+    "group": "liqueur",
+    "aliases": [
+      "Chambord"
+    ]
+  },
+  {
+    "id": "raspberry-syrup",
+    "name": "Raspberry Syrup",
+    "group": "syrup"
+  },
+  {
+    "id": "red-chili-pepper",
+    "name": "Red Chili Pepper",
+    "group": "spice",
+    "aliases": [
+      "Red Chilli"
+    ]
+  },
+  {
+    "id": "red-wine",
+    "name": "Red Wine",
+    "group": "wine"
+  },
+  {
+    "id": "rum",
+    "name": "Rum",
+    "group": "spirit",
+    "aliases": [
+      "Rhum",
+      "Ron"
+    ]
+  },
+  {
+    "id": "rye-whiskey",
+    "name": "Rye Whiskey",
+    "group": "spirit",
+    "parent": "whisky",
+    "aliases": [
+      "Rye Whisky",
+      "Rye"
+    ]
+  },
+  {
+    "id": "salt",
+    "name": "Salt",
+    "group": "pantry",
+    "staple": true
+  },
+  {
+    "id": "scotch-whisky",
+    "name": "Scotch Whisky",
+    "group": "spirit",
+    "parent": "whisky",
+    "aliases": [
+      "Scotch",
+      "Blended Scotch Whisky"
+    ]
+  },
+  {
+    "id": "simple-syrup",
+    "name": "Simple Syrup",
+    "group": "syrup",
+    "madeFrom": [
+      "sugar",
+      "water"
+    ],
+    "aliases": [
+      "Sugar Syrup"
+    ]
+  },
+  {
+    "id": "soda-water",
+    "name": "Soda Water",
+    "group": "mixer",
+    "aliases": [
+      "Club Soda",
+      "Sparkling Water"
+    ]
+  },
+  {
+    "id": "sparkling-wine",
+    "name": "Sparkling Wine",
+    "group": "wine"
+  },
+  {
+    "id": "sugar",
+    "name": "Sugar",
+    "group": "pantry",
+    "staple": true
+  },
+  {
+    "id": "sugar-cane-juice",
+    "name": "Sugar Cane Juice",
+    "group": "juice",
+    "description": "Fresh-pressed juice of sugar cane"
+  },
+  {
+    "id": "sugar-cube",
+    "name": "Sugar Cube",
+    "group": "pantry",
+    "parent": "sugar"
+  },
+  {
+    "id": "superfine-sugar",
+    "name": "Superfine Sugar",
+    "group": "pantry",
+    "parent": "sugar",
+    "aliases": [
+      "Caster Sugar"
+    ]
+  },
+  {
+    "id": "sweet-vermouth",
+    "name": "Sweet Vermouth",
+    "group": "fortified-wine",
+    "aliases": [
+      "Red Vermouth",
+      "Rosso Vermouth"
+    ]
+  },
+  {
+    "id": "tequila",
+    "name": "Tequila",
+    "group": "spirit"
+  },
+  {
+    "id": "tequila-reposado",
+    "name": "Tequila Reposado",
+    "group": "spirit",
+    "parent": "tequila",
+    "aliases": [
+      "Reposado"
+    ]
+  },
+  {
+    "id": "tomato-juice",
+    "name": "Tomato Juice",
+    "group": "juice"
+  },
+  {
+    "id": "triple-sec",
+    "name": "Triple Sec",
+    "group": "liqueur",
+    "parent": "orange-liqueur"
+  },
+  {
+    "id": "vanilla-extract",
+    "name": "Vanilla Extract",
+    "group": "pantry"
+  },
+  {
+    "id": "vanilla-vodka",
+    "name": "Vanilla Vodka",
+    "group": "spirit"
+  },
+  {
+    "id": "vodka",
+    "name": "Vodka",
+    "group": "spirit"
+  },
+  {
+    "id": "water",
+    "name": "Water",
+    "group": "pantry",
+    "staple": true
+  },
+  {
+    "id": "whisky",
+    "name": "Whisky",
+    "group": "spirit",
+    "aliases": [
+      "Whiskey"
+    ]
+  },
+  {
+    "id": "white-cane-sugar",
+    "name": "White Cane Sugar",
+    "group": "pantry",
+    "parent": "sugar"
+  },
+  {
+    "id": "white-creme-de-menthe",
+    "name": "White Crème de Menthe",
+    "group": "liqueur",
+    "parent": "creme-de-menthe"
+  },
+  {
+    "id": "white-peach-puree",
+    "name": "White Peach Purée",
+    "group": "juice",
+    "aliases": [
+      "Peach Purée"
+    ]
+  },
+  {
+    "id": "white-rum",
+    "name": "White Rum",
+    "group": "spirit",
+    "parent": "rum",
+    "aliases": [
+      "Light Rum",
+      "Silver Rum"
+    ]
+  },
+  {
+    "id": "worcestershire-sauce",
+    "name": "Worcestershire Sauce",
+    "group": "pantry"
+  },
+  {
+    "id": "yellow-chartreuse",
+    "name": "Yellow Chartreuse",
+    "group": "liqueur"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "slug": "hanky-panky",
+  "name": "Hanky Panky",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "london-dry-gin"
+      ],
+      "label": "London Dry Gin",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sweet-vermouth"
+      ],
+      "label": "Sweet Red Vermouth",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "fernet-branca"
+      ],
+      "label": "Fernet Branca",
+      "quantity": 7.5,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into chilled cocktail glass.",
+  "garnish": "Orange zest",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Hanky Panky"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "boulevardier",
+  "name": "Boulevardier",
+  "category": "The Unforgettables",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "bourbon",
+        "rye-whiskey"
+      ],
+      "label": "Bourbon or Rye Whiskey",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "campari"
+      ],
+      "label": "Bitter Campari",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "sweet-vermouth"
+      ],
+      "label": "Sweet Red Vermouth",
+      "quantity": 30,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into mixing glass with ice cubes. Stir well. Strain into a chilled cocktail glass.",
+  "garnish": "Orange zest, lemon zest (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Boulevardier"
+  }
+}

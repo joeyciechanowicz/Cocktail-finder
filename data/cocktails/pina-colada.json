@@ -1,0 +1,39 @@
+{
+  "slug": "pina-colada",
+  "name": "Piña Colada",
+  "category": "Contemporary Classics",
+  "glass": "hurricane",
+  "ingredients": [
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Rum",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "coconut-cream"
+      ],
+      "label": "Coconut Cream",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "pineapple-juice"
+      ],
+      "label": "Fresh Pineapple Juice",
+      "quantity": 50,
+      "unit": "ml"
+    }
+  ],
+  "method": "Blend all the ingredients with ice in an electric blender, pour into a large glass, and serve with straws. Historically, a few drops of fresh lime juice were added to taste. 4 slices of fresh pineapple can be used instead of juice.",
+  "garnish": "Pineapple slice with a cocktail cherry",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Pina Colada"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "golden-dream",
+  "name": "Golden Dream",
+  "category": "Contemporary Classics",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "galliano"
+      ],
+      "label": "Galliano",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "triple-sec"
+      ],
+      "label": "Triple Sec",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orange-juice"
+      ],
+      "label": "Fresh Orange Juice",
+      "quantity": 20,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cream"
+      ],
+      "label": "Fresh Cream",
+      "quantity": 10,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into shaker filled with ice. Shake briskly for a few seconds. Strain into chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Golden Dream"
+  }
+}

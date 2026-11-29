@@ -1,0 +1,36 @@
+{
+  "slug": "black-russian",
+  "name": "Black Russian",
+  "category": "Contemporary Classics",
+  "glass": "rocks",
+  "ingredients": [
+    {
+      "ids": [
+        "vodka"
+      ],
+      "label": "Vodka",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "coffee-liqueur"
+      ],
+      "label": "Coffee Liqueur",
+      "quantity": 20,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour the ingredients into the old fashioned glass filled with ice cubes. Stir gently.",
+  "variations": [
+    {
+      "name": "White Russian",
+      "description": "Float fresh cream on top and stir in slowly."
+    }
+  ],
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Black Russian"
+  }
+}

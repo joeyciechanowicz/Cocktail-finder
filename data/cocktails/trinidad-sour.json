@@ -1,0 +1,46 @@
+{
+  "slug": "trinidad-sour",
+  "name": "Trinidad Sour",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "angostura-bitters"
+      ],
+      "label": "Angostura Bitters",
+      "quantity": 45,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "orgeat"
+      ],
+      "label": "Orgeat Syrup",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 22.5,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "rye-whiskey"
+      ],
+      "label": "Rye Whisky",
+      "quantity": 15,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into a cocktail shaker, shake well with ice, strain into a chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Trinidad Sour"
+  }
+}

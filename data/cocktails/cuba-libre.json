@@ -1,0 +1,39 @@
+{
+  "slug": "cuba-libre",
+  "name": "Cuba Libre",
+  "category": "Contemporary Classics",
+  "glass": "highball",
+  "ingredients": [
+    {
+      "ids": [
+        "white-rum"
+      ],
+      "label": "White Rum",
+      "quantity": 50,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "cola"
+      ],
+      "label": "Coca-Cola",
+      "quantity": 120,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 10,
+      "unit": "ml"
+    }
+  ],
+  "method": "Build all ingredients in a highball glass filled with ice.",
+  "garnish": "Lime wedge",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Cuba Libre"
+  }
+}

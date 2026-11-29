@@ -1,0 +1,34 @@
+{
+  "slug": "mimosa",
+  "name": "Mimosa",
+  "aliases": [
+    "Buck's Fizz"
+  ],
+  "category": "Contemporary Classics",
+  "glass": "flute",
+  "ingredients": [
+    {
+      "ids": [
+        "orange-juice"
+      ],
+      "label": "Fresh Orange Juice",
+      "quantity": 75,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "prosecco"
+      ],
+      "label": "Prosecco",
+      "quantity": 75,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour orange juice into a flute glass and gently pour the sparkling wine. Stir gently.",
+  "garnish": "Orange twist (optional)",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Mimosa"
+  }
+}

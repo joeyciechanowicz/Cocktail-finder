@@ -1,0 +1,46 @@
+{
+  "slug": "canchanchara",
+  "name": "Canchanchara",
+  "category": "New Era Drinks",
+  "ingredients": [
+    {
+      "ids": [
+        "cuban-aguardiente"
+      ],
+      "label": "Cuban Aguardiente",
+      "quantity": 60,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lime-juice"
+      ],
+      "label": "Fresh Lime Juice",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "honey"
+      ],
+      "label": "Raw Honey",
+      "quantity": 15,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "water"
+      ],
+      "label": "Water",
+      "quantity": 50,
+      "unit": "ml"
+    }
+  ],
+  "method": "Mix honey with water and lime juice and spread the mixture on the bottom and sides of the glass. Add cracked ice, and then the rum. End by energetically stirring from bottom to top.",
+  "garnish": "Lime wedge",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Canchanchara"
+  }
+}

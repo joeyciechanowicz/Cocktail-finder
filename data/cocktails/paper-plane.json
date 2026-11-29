@@ -1,0 +1,46 @@
+{
+  "slug": "paper-plane",
+  "name": "Paper Plane",
+  "category": "New Era Drinks",
+  "glass": "cocktail",
+  "ingredients": [
+    {
+      "ids": [
+        "bourbon"
+      ],
+      "label": "Bourbon Whiskey",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "amaro-nonino"
+      ],
+      "label": "Amaro Nonino",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "aperol"
+      ],
+      "label": "Aperol",
+      "quantity": 30,
+      "unit": "ml"
+    },
+    {
+      "ids": [
+        "lemon-juice"
+      ],
+      "label": "Fresh Lemon Juice",
+      "quantity": 30,
+      "unit": "ml"
+    }
+  ],
+  "method": "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass.",
+  "source": {
+    "name": "IBA",
+    "file": "data/sources/iba-cocktails-web.json",
+    "originalName": "Paper Plane"
+  }
+}
