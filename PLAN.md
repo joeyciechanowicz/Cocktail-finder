@@ -303,7 +303,7 @@ Custom elements talk through DOM `CustomEvent`s (`bar-change`). `state.ts` is th
 1. **Data tooling.** ✅ Schema, CLI, validator, shared libraries (`fuzzy`, `ingredients`, `match`, `names`), unit tests, style guide, ingestion skill and agents.
 2. **Data.** ✅ Ran `/ingest-cocktails` on the IBA source: 126 canonical ingredients and 90 cleaned records, with 0 validation errors.
 3. **Scaffold.** ✅ Astro 7 static site (base layout, design tokens with `light-dark()`, cascade layers, view transitions), build-time data loader that re-validates every record, host-agnostic `SITE_URL`/`BASE_PATH`, Biome lint/format, link checker, and GitHub Actions CI running `npm run check` plus builds at `/` and `/Cocktail-finder/`.
-4. **Browse.** A–Z index with letter rail and category filter, plus the cocktail detail pages. The site is useful at this point, even without JS.
+4. **Browse.** ✅ A–Z index (cards grouped by letter, sticky letter rail, name and category filter as a progressive-enhancement custom element synced to `?q=&category=`) and 90 pre-rendered detail pages (ingredients with formatted amounts, method, garnish, glass, variations, prev/next, schema.org `Recipe` JSON-LD, view-transition title morph). Works fully without JS. Badges showing "can make" from the saved bar move to milestone 6, once `state.ts` exists.
 5. **Explorer UI.** `<ingredient-picker>` combobox, `<cocktail-results>`, URL and localStorage state, quick-add groups, "next best bottle".
 6. **Polish.** Dark mode, view transitions, ✔/✗ on detail pages, A–Z badges, empty and error states, 404.
 7. **Quality gate.** Playwright e2e, axe, Lighthouse budget.

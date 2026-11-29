@@ -1,0 +1,207 @@
+---
+import { CATEGORIES } from '../lib/schema.ts';
+import { cocktails } from '../site/data.ts';
+import { CATEGORY_KEYS } from '../site/labels.ts';
+
+// Only offer categories that actually have cocktails.
+const categories = CATEGORIES.filter((c) => cocktails.some((x) => x.category === c));
+---
+
+<!--
+  Progressive enhancement: the form is hidden until the custom element upgrades, so without JavaScript the
+  page is a plain, complete A–Z list. State is mirrored to ?q=&category= so filters survive reload and sharing.
+-->
+<cocktail-filter data-total={cocktails.length}>
+  <form class="filter" role="search" aria-label="Filter cocktails" hidden>
+    <label class="filter__search">
+      <span>Search by name</span>
+      <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="e.g. Negroni" />
+    </label>
+    <fieldset class="filter__categories">
+      <legend class="visually-hidden">Category</legend>
+      <label><input type="radio" name="category" value="" checked /> All</label>
+      {
+        categories.map((c) => (
+          <label>
+            <input type="radio" name="category" value={CATEGORY_KEYS[c]} /> {c}
+          </label>
+        ))
+      }
+    </fieldset>
+    <p class="filter__status muted" role="status" aria-live="polite"></p>
+  </form>
+  <p class="filter__empty" hidden>
+    No cocktails match. <button type="button" class="filter__reset">Clear filters</button>
+  </p>
+</cocktail-filter>
+
+<script>
+  import { fold } from '../lib/normalize.ts';
+
+  class CocktailFilter extends HTMLElement {
+    #form!: HTMLFormElement;
+    #status!: HTMLElement;
+    #empty!: HTMLElement;
+
+    connectedCallback() {
+      this.#form = this.querySelector('form')!;
+      this.#status = this.querySelector('.filter__status')!;
+      this.#empty = this.querySelector('.filter__empty')!;
+
+      const params = new URLSearchParams(location.search);
+      this.#field('q').value = params.get('q') ?? '';
+      const category = params.get('category') ?? '';
+      const radio = this.#form.querySelector<HTMLInputElement>(`input[name="category"][value="${CSS.escape(category)}"]`);
+      if (radio) radio.checked = true;
+
+      this.#form.hidden = false;
+      this.#form.addEventListener('input', () => this.#update());
+      this.#form.addEventListener('submit', (e) => e.preventDefault());
+      this.querySelector('.filter__reset')?.addEventListener('click', () => {
+        this.#form.reset();
+        this.#update();
+        this.#field('q').focus();
+      });
+      this.#apply();
+    }
+
+    #field(name: string): HTMLInputElement {
+      return this.#form.elements.namedItem(name) as HTMLInputElement;
+    }
+
+    #values() {
+      const data = new FormData(this.#form);
+      return { q: String(data.get('q') ?? '').trim(), category: String(data.get('category') ?? '') };
+    }
+
+    #update() {
+      const { q, category } = this.#values();
+      const url = new URL(location.href);
+      q ? url.searchParams.set('q', q) : url.searchParams.delete('q');
+      category ? url.searchParams.set('category', category) : url.searchParams.delete('category');
+      history.replaceState(history.state, '', url);
+      this.#apply();
+    }
+
+    #apply() {
+      const { q, category } = this.#values();
+      const query = fold(q);
+      let shown = 0;
+      const visibleLetters = new Set<string>();
+
+      for (const section of document.querySelectorAll<HTMLElement>('[data-letter-section]')) {
+        let sectionShown = 0;
+        for (const card of section.querySelectorAll<HTMLElement>('[data-cocktail]')) {
+          const match = (!query || card.dataset.search!.includes(query)) && (!category || card.dataset.category === category);
+          card.hidden = !match;
+          if (match) sectionShown++;
+        }
+        section.hidden = sectionShown === 0;
+        if (sectionShown) visibleLetters.add(section.dataset.letterSection!);
+        shown += sectionShown;
+      }
+
+      for (const link of document.querySelectorAll<HTMLAnchorElement>('.rail a[data-letter]')) {
+        const enabled = visibleLetters.has(link.dataset.letter!);
+        if (enabled) {
+          link.removeAttribute('aria-disabled');
+          link.removeAttribute('tabindex');
+        } else {
+          link.setAttribute('aria-disabled', 'true');
+          link.tabIndex = -1;
+        }
+      }
+
+      const total = Number(this.dataset.total);
+      const filtered = Boolean(query || category);
+      this.#status.textContent = filtered ? `Showing ${shown} of ${total} cocktails` : `${total} cocktails`;
+      this.#empty.hidden = shown > 0;
+    }
+  }
+
+  customElements.define('cocktail-filter', CocktailFilter);
+</script>
+
+<style>
+  cocktail-filter {
+    display: block;
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .filter__search {
+    display: grid;
+    gap: var(--space-3xs);
+    flex: 1 1 16rem;
+    max-inline-size: 24rem;
+    font-size: var(--step--1);
+    font-weight: 600;
+
+    & input {
+      padding: var(--space-2xs) var(--space-xs);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-s);
+      background: var(--color-surface);
+      font-weight: 400;
+      font-size: var(--step-0);
+    }
+  }
+
+  .filter__categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    border: 0;
+    padding: 0;
+
+    & label {
+      position: relative;
+      padding: var(--space-3xs) var(--space-xs);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      font-size: var(--step--1);
+      cursor: pointer;
+
+      &:has(:checked) {
+        background: var(--color-text);
+        border-color: var(--color-text);
+        color: var(--color-bg);
+      }
+
+      &:has(:focus-visible) {
+        outline: 3px solid var(--color-focus);
+        outline-offset: 2px;
+      }
+    }
+
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  .filter__status {
+    flex-basis: 100%;
+    font-size: var(--step--1);
+  }
+
+  .filter__empty {
+    padding-block: var(--space-l);
+
+    & button {
+      margin-inline-start: var(--space-2xs);
+      padding: var(--space-3xs) var(--space-xs);
+      border: 1px solid var(--color-accent);
+      border-radius: var(--radius-s);
+      background: transparent;
+      color: var(--color-accent);
+      cursor: pointer;
+    }
+  }
+</style>

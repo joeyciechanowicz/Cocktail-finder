@@ -6,20 +6,13 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { type ParseArgsConfig, parseArgs } from 'node:util';
+import { formatLine } from '../src/lib/format.ts';
 import { type FuzzyMatch, fuzzySearch, type Searchable, Tier } from '../src/lib/fuzzy.ts';
 import { IngredientGraph } from '../src/lib/ingredients.ts';
 import { coveredIngredients, findCocktails, suggestNextIngredients } from '../src/lib/match.ts';
 import { lintName, toTitleCase } from '../src/lib/names.ts';
 import { compact, slugify } from '../src/lib/normalize.ts';
-import {
-  type Cocktail,
-  INGREDIENT_GROUPS,
-  type Ingredient,
-  type IngredientLine,
-  IngredientSchema,
-  type RawRecipe,
-  RawRecipeSchema,
-} from '../src/lib/schema.ts';
+import { type Cocktail, INGREDIENT_GROUPS, type Ingredient, IngredientSchema, type RawRecipe, RawRecipeSchema } from '../src/lib/schema.ts';
 import {
   COCKTAILS_DIR,
   cocktailPath,
@@ -63,22 +56,13 @@ const ingredientSearchables = (ingredients: Ingredient[], usage: Map<string, num
 
 const tierName = (t: Tier) => Object.entries(Tier).find(([, v]) => v === t)?.[0] ?? String(t);
 
-function formatQuantity(line: IngredientLine): string {
-  const q = line.quantity;
-  const qty = q === null ? '' : typeof q === 'number' ? String(q) : `${q.min}–${q.max}`;
-  const unit = line.unit === 'top-up' ? 'top up with' : line.unit === 'piece' ? '' : line.unit.replace('-', ' ');
-  return [qty, unit].filter(Boolean).join(' ');
-}
-
 function describeCocktail(c: Cocktail, graph: IngredientGraph): string {
   const lines = [`${c.name}  (${c.slug})`, `  category: ${c.category}${c.glass ? `   glass: ${c.glass}` : ''}`];
   if (c.aliases?.length) lines.push(`  aliases: ${c.aliases.join(', ')}`);
   lines.push('  ingredients:');
   for (const l of c.ingredients) {
     const ids = l.ids.map((id) => (graph.get(id) ? id : `${id} (UNKNOWN)`)).join(' | ');
-    lines.push(
-      `    - ${[formatQuantity(l), l.label].filter(Boolean).join(' ')}${l.note ? ` (${l.note})` : ''}${l.optional ? ' [optional]' : ''}   → ${ids}`,
-    );
+    lines.push(`    - ${formatLine(l)}   → ${ids}`);
   }
   lines.push(`  method: ${c.method}`);
   if (c.garnish) lines.push(`  garnish: ${c.garnish}`);

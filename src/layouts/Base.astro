@@ -13,6 +13,8 @@ const { title, description = 'Explore the IBA official cocktails A–Z, or find 
 const pageTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const current = Astro.url.pathname;
+// "A–Z" stays highlighted on cocktail detail pages too.
+const isCurrent = (href: string) => current === href || (href !== url() && current.startsWith(href));
 const nav = [
   { href: url(), label: 'What can I make?' },
   { href: url('cocktails'), label: 'A–Z' },
@@ -30,6 +32,7 @@ const nav = [
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
     <meta name="generator" content={Astro.generator} />
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link visually-hidden" href="#main">Skip to content</a>
@@ -41,7 +44,7 @@ const nav = [
             {
               nav.map((item) => (
                 <li>
-                  <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>
+                  <a href={item.href} aria-current={current === item.href ? 'page' : isCurrent(item.href) ? 'true' : undefined}>
                     {item.label}
                   </a>
                 </li>
@@ -109,7 +112,7 @@ const nav = [
       text-decoration: none;
 
       &:hover,
-      &[aria-current='page'] {
+      &[aria-current] {
         color: var(--color-text);
         text-decoration: underline;
         text-decoration-color: var(--color-accent);
