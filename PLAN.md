@@ -301,7 +301,7 @@ Custom elements talk through DOM `CustomEvent`s (`bar-change`). `state.ts` is th
 ## 11. Milestones
 
 1. **Data tooling.** ✅ Schema, CLI, validator, shared libraries (`fuzzy`, `ingredients`, `match`, `names`), unit tests, style guide, ingestion skill and agents.
-2. **Data.** (in progress) Run `/ingest-cocktails` on the IBA source to produce the canonical catalogue and 90 cleaned records.
+2. **Data.** ✅ Ran `/ingest-cocktails` on the IBA source: 126 canonical ingredients and 90 cleaned records, with 0 validation errors.
 3. **Scaffold.** Astro + TS project, lint/format, CI running `npm run check` and the build. *(small)*
 4. **Browse.** A–Z index with letter rail and category filter, plus the cocktail detail pages. The site is useful at this point, even without JS.
 5. **Explorer UI.** `<ingredient-picker>` combobox, `<cocktail-results>`, URL and localStorage state, quick-add groups, "next best bottle".
