@@ -1,0 +1,438 @@
+---
+import { graph } from '../../site/data.ts';
+
+const stapleNames = graph
+  .staples()
+  .map((id) => graph.get(id)!.name.toLowerCase())
+  .sort();
+const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at(-1)}`;
+---
+
+<!--
+  Combobox following the WAI-ARIA APG "list autocomplete with automatic selection" pattern:
+  the first suggestion is active, ↑/↓ move, Enter adds, Esc closes (then clears), Backspace on an empty
+  field removes the last ingredient. Chips are buttons that remove the ingredient.
+-->
+<ingredient-picker>
+  <label class="picker__label" for="ingredient-input">Add the ingredients you have</label>
+  <div class="picker__field">
+    <ul class="picker__chips" role="list" aria-label="Your ingredients"></ul>
+    <div class="picker__combo">
+      <input
+        id="ingredient-input"
+        class="picker__input"
+        type="text"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="ingredient-listbox"
+        aria-describedby="ingredient-hint"
+        autocomplete="off"
+        autocapitalize="none"
+        spellcheck="false"
+        enterkeyhint="done"
+        placeholder="Type an ingredient, e.g. gin"
+      />
+      <ul id="ingredient-listbox" class="picker__listbox" role="listbox" aria-label="Suggested ingredients" hidden></ul>
+    </div>
+  </div>
+  <p id="ingredient-hint" class="picker__hint muted">Use ↑ and ↓ to choose a suggestion and Enter to add it.</p>
+  <div class="picker__options">
+    <label class="picker__staples">
+      <input type="checkbox" data-staples checked />
+      Assume I have {staplesText}
+    </label>
+    <button type="button" class="picker__clear" data-clear hidden>Clear all</button>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-announce></p>
+</ingredient-picker>
+
+<script>
+  import { explorer } from '../../client/explorer.ts';
+  import { type FuzzyMatch, fuzzySearch } from '../../lib/fuzzy.ts';
+  import type { ExplorerIngredient } from '../../site/explorer-data.ts';
+
+  type Match = FuzzyMatch<ExplorerIngredient>;
+
+  /** Appends `text` to `parent`, wrapping the given ranges in <mark>. */
+  function highlight(parent: HTMLElement, text: string, ranges: Array<[number, number]>) {
+    let at = 0;
+    for (const [start, end] of ranges) {
+      if (start > at) parent.append(text.slice(at, start));
+      const mark = document.createElement('mark');
+      mark.textContent = text.slice(start, end);
+      parent.append(mark);
+      at = end;
+    }
+    if (at < text.length) parent.append(text.slice(at));
+  }
+
+  class IngredientPicker extends HTMLElement {
+    #input!: HTMLInputElement;
+    #listbox!: HTMLUListElement;
+    #chips!: HTMLUListElement;
+    #announce!: HTMLElement;
+    #results: Match[] = [];
+    #active = -1;
+
+    connectedCallback() {
+      const { store } = explorer();
+      this.#input = this.querySelector('input[role="combobox"]')!;
+      this.#listbox = this.querySelector('[role="listbox"]')!;
+      this.#chips = this.querySelector('.picker__chips')!;
+      this.#announce = this.querySelector('[data-announce]')!;
+      const staples = this.querySelector<HTMLInputElement>('[data-staples]')!;
+      const clear = this.querySelector<HTMLButtonElement>('[data-clear]')!;
+
+      this.#input.addEventListener('input', () => this.#search());
+      this.#input.addEventListener('keydown', (e) => this.#onKeyDown(e));
+      this.#input.addEventListener('blur', () => this.#close());
+      this.#input.addEventListener('focus', () => this.#input.value && this.#search());
+      // Keep focus in the input while clicking an option.
+      this.#listbox.addEventListener('mousedown', (e) => e.preventDefault());
+      this.#listbox.addEventListener('click', (e) => {
+        const option = (e.target as HTMLElement).closest<HTMLElement>('[role="option"]');
+        if (option) this.#choose(Number(option.dataset.index));
+      });
+      this.#chips.addEventListener('click', (e) => {
+        const chip = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-id]');
+        if (chip) this.#removeChip(chip);
+      });
+      staples.addEventListener('change', () => store.setAssumeStaples(staples.checked));
+      clear.addEventListener('click', () => {
+        store.clear();
+        this.#say('Cleared all ingredients.');
+        this.#input.focus();
+      });
+
+      const sync = () => {
+        staples.checked = store.bar.assumeStaples;
+        clear.hidden = store.bar.have.length === 0;
+        this.#renderChips();
+      };
+      store.addEventListener('change', sync);
+      sync();
+    }
+
+    #search() {
+      const { data, store } = explorer();
+      const query = this.#input.value.trim();
+      this.#results = query ? fuzzySearch(query, data.ingredients, { limit: 8, exclude: new Set(store.bar.have) }) : [];
+      this.#active = this.#results.length ? 0 : -1;
+      this.#render();
+      if (query) this.#say(this.#results.length ? `${this.#results.length} suggestions.` : 'No matching ingredients.');
+    }
+
+    #render() {
+      const { byId } = explorer();
+      this.#listbox.replaceChildren(
+        ...this.#results.map((match, index) => {
+          const li = document.createElement('li');
+          li.id = `ingredient-option-${match.item.id}`;
+          li.role = 'option';
+          li.dataset.index = String(index);
+          li.ariaSelected = String(index === this.#active);
+          const name = document.createElement('span');
+          name.className = 'option__name';
+          if (match.matchedAlias) {
+            name.textContent = match.item.name;
+            const alias = document.createElement('span');
+            alias.className = 'option__alias';
+            highlight(alias, match.matched, match.ranges);
+            li.append(name, ' ', alias);
+          } else {
+            highlight(name, match.item.name, match.ranges);
+            li.append(name);
+          }
+          const parent = match.item.parent ? byId.get(match.item.parent) : undefined;
+          const meta = document.createElement('span');
+          meta.className = 'option__meta';
+          meta.textContent = parent ? `a kind of ${parent.name.toLowerCase()}` : `${match.item.weight} cocktail${match.item.weight === 1 ? '' : 's'}`;
+          li.append(meta);
+          return li;
+        }),
+      );
+      const open = this.#results.length > 0;
+      this.#listbox.hidden = !open;
+      this.#input.ariaExpanded = String(open);
+      const active = this.#results[this.#active];
+      if (active) this.#input.setAttribute('aria-activedescendant', `ingredient-option-${active.item.id}`);
+      else this.#input.removeAttribute('aria-activedescendant');
+      this.#listbox.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    }
+
+    #close() {
+      this.#results = [];
+      this.#active = -1;
+      this.#render();
+    }
+
+    #move(delta: number) {
+      if (!this.#results.length) return this.#search();
+      this.#active = (this.#active + delta + this.#results.length) % this.#results.length;
+      this.#render();
+    }
+
+    #choose(index: number) {
+      const match = this.#results[index];
+      if (!match) return;
+      const { store } = explorer();
+      store.add(match.item.id);
+      this.#input.value = '';
+      this.#close();
+      this.#say(`Added ${match.item.name}. ${store.bar.have.length} in your bar.`);
+      this.#input.focus();
+    }
+
+    #onKeyDown(e: KeyboardEvent) {
+      const open = this.#results.length > 0;
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          this.#move(1);
+          break;
+        case 'ArrowUp':
+          e.preventDefault();
+          this.#move(-1);
+          break;
+        case 'Enter':
+          if (open && this.#active >= 0) {
+            e.preventDefault();
+            this.#choose(this.#active);
+          }
+          break;
+        case 'Escape':
+          if (open) this.#close();
+          else this.#input.value = '';
+          break;
+        case 'Backspace': {
+          const { store, name } = explorer();
+          const last = store.bar.have.at(-1);
+          if (!this.#input.value && last) {
+            store.remove(last);
+            this.#say(`Removed ${name(last)}.`);
+          }
+          break;
+        }
+        case 'Tab':
+          this.#close();
+          break;
+      }
+    }
+
+    #renderChips() {
+      const { store, name } = explorer();
+      this.#chips.replaceChildren(
+        ...store.bar.have.map((id) => {
+          const li = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'chip';
+          button.dataset.id = id;
+          button.ariaLabel = `Remove ${name(id)}`;
+          button.textContent = name(id);
+          const x = document.createElement('span');
+          x.ariaHidden = 'true';
+          x.className = 'chip__x';
+          x.textContent = '×';
+          button.append(x);
+          li.append(button);
+          return li;
+        }),
+      );
+      this.#chips.hidden = store.bar.have.length === 0;
+    }
+
+    #removeChip(chip: HTMLButtonElement) {
+      const { store, name } = explorer();
+      const id = chip.dataset.id!;
+      const index = store.bar.have.indexOf(id);
+      store.remove(id);
+      this.#say(`Removed ${name(id)}.`);
+      // Keep focus nearby: the chip that took its place, else the previous one, else the input.
+      const chips = this.#chips.querySelectorAll<HTMLButtonElement>('button');
+      (chips[index] ?? chips[index - 1] ?? this.#input).focus();
+    }
+
+    #say(message: string) {
+      // Clear first so repeating the same message is still announced.
+      this.#announce.textContent = '';
+      requestAnimationFrame(() => {
+        this.#announce.textContent = message;
+      });
+    }
+  }
+
+  customElements.define('ingredient-picker', IngredientPicker);
+</script>
+
+<style is:global>
+  ingredient-picker {
+    display: grid;
+    gap: var(--space-2xs);
+
+    & .picker__label {
+      font-weight: 700;
+    }
+
+    & .picker__field {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+      padding: var(--space-2xs);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-m);
+      box-shadow: var(--shadow-s);
+
+      &:focus-within {
+        border-color: var(--color-focus);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-focus) 25%, transparent);
+      }
+    }
+
+    & .picker__chips {
+      display: contents;
+      list-style: none;
+    }
+
+    & .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      padding: var(--space-3xs) var(--space-2xs) var(--space-3xs) var(--space-xs);
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--color-text);
+      color: var(--color-bg);
+      font-size: var(--step--1);
+      cursor: pointer;
+
+      &:hover .chip__x,
+      &:focus-visible .chip__x {
+        background: color-mix(in oklab, var(--color-bg) 30%, transparent);
+      }
+    }
+
+    & .chip__x {
+      display: grid;
+      place-items: center;
+      inline-size: 1.25em;
+      block-size: 1.25em;
+      border-radius: 50%;
+      line-height: 1;
+    }
+
+    & .picker__combo {
+      position: relative;
+      flex: 1 1 12rem;
+    }
+
+    & .picker__input {
+      inline-size: 100%;
+      padding: var(--space-3xs) var(--space-2xs);
+      border: 0;
+      background: transparent;
+      outline: none;
+    }
+
+    & .picker__listbox {
+      position: absolute;
+      z-index: 5;
+      inset-inline: calc(-1 * var(--space-2xs));
+      inset-block-start: calc(100% + var(--space-2xs));
+      max-block-size: min(22rem, 60dvb);
+      overflow-y: auto;
+      margin: 0;
+      padding: var(--space-3xs);
+      list-style: none;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-m);
+      box-shadow: 0 8px 24px light-dark(rgb(35 29 23 / 0.15), rgb(0 0 0 / 0.5));
+    }
+
+    & [role='option'] {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 var(--space-2xs);
+      padding: var(--space-2xs) var(--space-xs);
+      border-radius: var(--radius-s);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--color-surface-2);
+      }
+
+      &[aria-selected='true'] {
+        background: color-mix(in oklab, var(--color-accent) 14%, var(--color-surface));
+      }
+
+      & mark {
+        background: none;
+        color: inherit;
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-color: var(--color-accent);
+      }
+    }
+
+    & .option__alias {
+      color: var(--color-text-muted);
+      font-size: var(--step--1);
+
+      &::before {
+        content: '(';
+      }
+      &::after {
+        content: ')';
+      }
+    }
+
+    & .option__meta {
+      margin-inline-start: auto;
+      color: var(--color-text-muted);
+      font-size: var(--step--1);
+    }
+
+    & .picker__hint {
+      font-size: var(--step--1);
+    }
+
+    & .picker__options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2xs) var(--space-s);
+      font-size: var(--step--1);
+    }
+
+    & .picker__staples {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2xs);
+      cursor: pointer;
+
+      & input {
+        accent-color: var(--color-accent);
+        inline-size: 1.1em;
+        block-size: 1.1em;
+      }
+    }
+
+    & .picker__clear {
+      padding: var(--space-3xs) var(--space-xs);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-s);
+      background: transparent;
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--color-accent);
+        color: var(--color-accent);
+      }
+    }
+  }
+</style>

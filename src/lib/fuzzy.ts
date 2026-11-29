@@ -109,9 +109,10 @@ export function matchString(query: string, candidate: string): StringMatch | nul
   const at = t.indexOf(q);
   if (at >= 0 && q.length >= 2) return { tier: Tier.Substring, ranges: [[at, at + q.length]], distance: 0 };
 
-  // Subsequence ("cntru" → "Cointreau"): must start at a word boundary and be at least 3 characters.
+  // Subsequence ("cntru" → "Cointreau"): must start at a word boundary and be at least 4 characters, because
+  // shorter ones match almost anything ("gin" → "Grenadine").
   const qc = q.replace(/[^\p{L}\p{N}]/gu, '');
-  if (qc.length >= 3) {
+  if (qc.length >= 4) {
     for (const start of candidateWords) {
       if (start.text[0] !== qc[0]) continue;
       const ranges: Array<[number, number]> = [];

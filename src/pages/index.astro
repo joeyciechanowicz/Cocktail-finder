@@ -1,29 +1,93 @@
 ---
+import CocktailResults from '../components/explorer/CocktailResults.astro';
+import IngredientPicker from '../components/explorer/IngredientPicker.astro';
+import QuickAdd from '../components/explorer/QuickAdd.astro';
 import Base from '../layouts/Base.astro';
 import { cocktails, ingredients } from '../site/data.ts';
+import { explorerData } from '../site/explorer-data.ts';
 import { url } from '../site/url.ts';
+
+// Embedded as JSON so the explorer needs no network request. "<" is escaped so the data can never close the script tag.
+const payload = JSON.stringify(explorerData()).replaceAll('<', '\\u003c');
 ---
 
-<Base>
+<Base description="Find the cocktails you can make with the ingredients you have, from the IBA official cocktail list.">
   <section class="hero stack">
     <h1>What's in your bar?</h1>
     <p class="lead">
       Tell us the ingredients you have and we'll show the cocktails you can make, and what you're one bottle away from.
     </p>
-    <p class="muted">
-      {cocktails.length} IBA cocktails · {ingredients.length} ingredients · <a href={url('cocktails')}>Browse them A–Z</a>
-    </p>
   </section>
+
+  <noscript>
+    <p class="noscript">
+      The ingredient explorer needs JavaScript. You can still browse all {cocktails.length} cocktails
+      <a href={url('cocktails')}>A–Z</a>.
+    </p>
+  </noscript>
+
+  <!-- Source order is picker, results, quick-add: on small screens results come straight after the picker. -->
+  <div class="explorer" data-explorer hidden>
+    <div class="explorer__picker"><IngredientPicker /></div>
+    <div class="explorer__results"><CocktailResults /></div>
+    <div class="explorer__quick"><QuickAdd /></div>
+  </div>
+
+  <p class="muted footnote">
+    {cocktails.length} IBA cocktails · {ingredients.length} ingredients · <a href={url('cocktails')}>Browse them A–Z</a>
+  </p>
+
+  <script is:inline type="application/json" id="explorer-data" set:html={payload} />
 </Base>
 
 <style>
   .hero {
-    --stack-space: var(--space-m);
-    max-inline-size: 42rem;
-    padding-block: var(--space-xl);
+    --stack-space: var(--space-s);
+    max-inline-size: 44rem;
+    padding-block: var(--space-m) var(--space-l);
   }
 
   .lead {
     font-size: var(--step-1);
+  }
+
+  .noscript {
+    padding: var(--space-m);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-m);
+  }
+
+  .explorer {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .explorer {
+      grid-template-columns: minmax(20rem, 2fr) 3fr;
+      grid-template-areas:
+        'picker results'
+        'quick results';
+      grid-template-rows: auto 1fr;
+      gap: var(--space-l) var(--space-xl);
+    }
+
+    .explorer__picker {
+      grid-area: picker;
+    }
+
+    .explorer__results {
+      grid-area: results;
+    }
+
+    .explorer__quick {
+      grid-area: quick;
+    }
+  }
+
+  .footnote {
+    margin-block-start: var(--space-2xl);
+    font-size: var(--step--1);
   }
 </style>
