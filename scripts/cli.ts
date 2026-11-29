@@ -477,21 +477,30 @@ function cmdBatch(args: string[]): number {
   }
   const dir = join(STAGING_DIR, batch);
   if (!existsSync(join(dir, 'manifest.json'))) throw new UsageError(`no batch at ${rel(dir)}`);
-  const manifest = readJson(join(dir, 'manifest.json')) as { recipes: Array<{ slug: string; name: string }> };
+  const manifest = readJson(join(dir, 'manifest.json')) as { source: { file: string }; recipes: Array<{ slug: string; name: string }> };
   const map = readJson(join(dir, 'ingredient-map.json')) as Record<string, { ids: string[]; skip?: string }>;
-  const { graph } = loadAll();
+  const { graph, cocktails } = loadAll();
   const unmapped = Object.entries(map).filter(([, v]) => !v.ids.length && !v.skip).map(([k]) => k);
   const unknownIds = Object.entries(map).flatMap(([k, v]) => v.ids.filter((id) => !graph.get(id)).map((id) => `${k} → ${id}`));
-  const written = manifest.recipes.filter((r) => existsSync(cocktailPath(r.slug)));
-  const pending = manifest.recipes.filter((r) => !existsSync(cocktailPath(r.slug))).map((r) => r.slug);
+  // A cleaned record belongs to a staged recipe if it points back at the same source entry (its slug may have changed).
+  const recordFor = (r: { slug: string; name: string }) =>
+    cocktails.find((c) => c.source.file === manifest.source.file && c.source.originalName === r.name) ??
+    (existsSync(cocktailPath(r.slug)) ? cocktails.find((c) => c.slug === r.slug) : undefined);
+  const written = manifest.recipes.filter((r) => recordFor(r));
+  const pending = manifest.recipes.filter((r) => !recordFor(r)).map((r) => r.slug);
+  const renamed = manifest.recipes.flatMap((r) => {
+    const c = recordFor(r);
+    return c && c.slug !== r.slug ? [`${r.slug} → ${c.slug}`] : [];
+  });
   const result = validate();
-  const slugs = new Set(manifest.recipes.map((r) => r.slug));
+  const slugs = new Set(manifest.recipes.map((r) => recordFor(r)?.slug ?? r.slug));
   const batchIssues = result.issues.filter((i) => i.subject && slugs.has(i.subject));
   const status = {
     batch,
     recipes: manifest.recipes.length,
     ingredientMap: { total: Object.keys(map).length, unmapped, unknownIds },
     written: written.length,
+    renamed,
     pending,
     errors: batchIssues.filter((i) => i.level === 'error').length,
     warnings: batchIssues.filter((i) => i.level === 'warning').length,
@@ -501,7 +510,7 @@ function cmdBatch(args: string[]): number {
     out(`batch ${batch}: ${status.recipes} recipes`);
     out(`  ingredient map: ${status.ingredientMap.total - unmapped.length}/${status.ingredientMap.total} resolved${unmapped.length ? `; unmapped: ${unmapped.join(' | ')}` : ''}`);
     if (unknownIds.length) out(`  map points at unknown ids: ${unknownIds.join('; ')}`);
-    out(`  written to ${rel(COCKTAILS_DIR)}: ${status.written}/${status.recipes}${pending.length ? `; pending: ${pending.join(', ')}` : ''}`);
+    out(`  written to ${rel(COCKTAILS_DIR)}: ${status.written}/${status.recipes}${pending.length ? `; pending: ${pending.join(', ')}` : ''}${renamed.length ? `; renamed: ${renamed.join(', ')}` : ''}`);
     out(`  validation for this batch: ${status.errors} error(s), ${status.warnings} warning(s)`);
   }
   return unmapped.length || unknownIds.length || pending.length || status.errors ? 1 : 0;

@@ -60,7 +60,7 @@ there is one.
   | flute, Champagne flute, Champagne glass | `flute` |
   | Champagne saucer | `champagne-saucer` |
   | wine glass, goblet for wine drinks | `wine` |
-  | goblet (other drinks) | `goblet` |
+  | goblet (other drinks), cobbler glass | `goblet` |
   | Hurricane, "large glass" for blended tiki drinks | `hurricane` |
   | Irish coffee glass | `irish-coffee` |
   | julep cup | `julep-cup` |
@@ -83,11 +83,11 @@ lines.
 | Field | Rule |
 |---|---|
 | `ids` | Canonical ids from the batch's `ingredient-map.json`. "X or Y" uses both ids, unless one is an ancestor of the other, in which case use only the generic one. |
-| `label` | What the recipe asks for, in Title Case, with no quantity or unit. Keep the recipe's own specificity: `Fresh Lime Juice`, `Cointreau`, `London Dry Gin`, `Lagavulin 16 Whisky`. Correct obvious misspellings (`Ron` → `Rum` in `White Cuban Ron`), and move qualifiers in brackets to `note`. Drop prep phrases: `Lime cut into small wedges` becomes label `Lime` with note `cut into small wedges`. |
+| `label` | What the recipe asks for, in Title Case, with no quantity or unit. Keep the recipe's own specificity: `Fresh Lime Juice`, `Cointreau`, `London Dry Gin`, `Lagavulin 16 Whisky`. Correct obvious misspellings (`Ron` → `Rum` in `White Cuban Ron`), and move qualifiers in brackets to `note`. Drop decorative prefixes such as `DOM` / `D.O.M.` (`DOM Bénédictine` → `Bénédictine`). Drop prep phrases: `Lime cut into small wedges` becomes label `Lime` with note `cut into small wedges`. |
 | `quantity` | A number from `direction`. Fractions become decimals (`1/2` → `0.5`). Ranges (`6-8`, `6/8 pcs`, `2-3`) become `{ "min": 6, "max": 8 }`. Use `null` when the source gives no amount (`few drops`, `Tabasco`, `Top up`). **Never convert units.** |
 | `unit` | `ml`; `dash` (dashes); `drop` (drops); `bar-spoon`; `teaspoon` (tsp); `tablespoon`; `piece` for counted things (a lime, a sugar cube, an egg white, mint sprigs or leaves, slices, "1 strong espresso"); `pinch`; `splash`; `top-up` ("top up", "fill up", "top with"). If the source gives no amount, pick the natural unit (Tabasco: `dash`; celery salt or pepper: `pinch`) and set `quantity: null`. |
 | `optional` | `true` when the source says optional, "if preferred" or "if desired". Otherwise leave it out. "Up to taste" is **not** optional; put it in a note instead. |
-| `note` | A short lower-case qualifier: `chilled`, `white`, `green`, `brown`, `to taste`, `Shiraz or Malbec`, `cut into small wedges`. Don't repeat the label, and don't write "optional" here. |
+| `note` | A short lower-case qualifier. When the source says "few" with no number ("few drops", "few dashes"), write exactly `a few` here, because the unit already says drops or dashes. Other examples: `chilled`, `white`, `green`, `brown`, `to taste`, `Shiraz or Malbec`, `cut into small wedges`. Don't repeat the label, and don't write "optional" here. |
 
 ## 5. Method
 
