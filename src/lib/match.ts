@@ -66,20 +66,11 @@ export function matchCocktail(cocktail: Cocktail, covered: ReadonlySet<string>):
  * Cocktails missing at most `maxMissing` ingredients, sorted by fewest missing, then most ingredients
  * used, then name.
  */
-export function findCocktails(
-  cocktails: readonly Cocktail[],
-  covered: ReadonlySet<string>,
-  maxMissing = 2,
-): CocktailMatch[] {
+export function findCocktails(cocktails: readonly Cocktail[], covered: ReadonlySet<string>, maxMissing = 2): CocktailMatch[] {
   return cocktails
     .map((c) => matchCocktail(c, covered))
     .filter((m) => m.missing.length <= maxMissing)
-    .sort(
-      (a, b) =>
-        a.missing.length - b.missing.length ||
-        b.have.length - a.have.length ||
-        a.cocktail.name.localeCompare(b.cocktail.name),
-    );
+    .sort((a, b) => a.missing.length - b.missing.length || b.have.length - a.have.length || a.cocktail.name.localeCompare(b.cocktail.name));
 }
 
 export interface Suggestion {
@@ -116,7 +107,5 @@ export function suggestNextIngredients(
     const unlocks = cocktails.filter((c) => matchCocktail(c, covered).missing.length > 0 && matchCocktail(c, withIt).missing.length === 0);
     suggestions.push({ id, unlocks });
   }
-  return suggestions
-    .sort((a, b) => b.unlocks.length - a.unlocks.length || a.id.localeCompare(b.id))
-    .slice(0, limit);
+  return suggestions.sort((a, b) => b.unlocks.length - a.unlocks.length || a.id.localeCompare(b.id)).slice(0, limit);
 }

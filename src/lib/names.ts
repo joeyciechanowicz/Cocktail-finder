@@ -5,8 +5,32 @@
 
 /** Words kept lower-case unless they start the name. */
 export const MINOR_WORDS = new Set([
-  'a', 'an', 'and', 'as', 'at', 'but', 'by', 'de', 'del', 'des', 'di', 'du', 'en', 'for', 'from', 'in',
-  'into', 'n', 'nor', 'of', 'on', 'or', 'the', 'to', 'with', 'y',
+  'a',
+  'an',
+  'and',
+  'as',
+  'at',
+  'but',
+  'by',
+  'de',
+  'del',
+  'des',
+  'di',
+  'du',
+  'en',
+  'for',
+  'from',
+  'in',
+  'into',
+  'n',
+  'nor',
+  'of',
+  'on',
+  'or',
+  'the',
+  'to',
+  'with',
+  'y',
 ]);
 
 const capitaliseFirstLetter = (word: string): string => {
@@ -16,7 +40,11 @@ const capitaliseFirstLetter = (word: string): string => {
 
 const fixWord = (word: string, isFirst: boolean): string => {
   // Hyphenated words are cased part by part: "mai-tai" → "Mai-Tai".
-  if (word.includes('-')) return word.split('-').map((part, i) => fixWord(part, isFirst && i === 0)).join('-');
+  if (word.includes('-'))
+    return word
+      .split('-')
+      .map((part, i) => fixWord(part, isFirst && i === 0))
+      .join('-');
   const letters = word.replace(/[^\p{L}]/gu, '');
   if (!letters) return word;
   // Abbreviations with dots (VE.N.TO) and words with internal capitals (McKinley) are left alone.
@@ -47,11 +75,20 @@ export function lintName(name: string): NameIssue[] {
   if (name !== name.trim()) issues.push({ level: 'error', message: 'has leading or trailing whitespace', suggestion: name.trim() });
   if (/\s{2,}/.test(name)) issues.push({ level: 'error', message: 'has repeated whitespace', suggestion: name.replace(/\s+/g, ' ') });
   if (/[‘’‚‛′`´“”]/.test(name)) {
-    issues.push({ level: 'error', message: 'uses typographic quotes; use a plain apostrophe (\') instead', suggestion: name.replace(/[‘’‚‛′`´]/g, "'").replace(/[“”]/g, '"') });
+    issues.push({
+      level: 'error',
+      message: "uses typographic quotes; use a plain apostrophe (') instead",
+      suggestion: name.replace(/[‘’‚‛′`´]/g, "'").replace(/[“”]/g, '"'),
+    });
   }
-  if (name.normalize('NFC') !== name) issues.push({ level: 'error', message: 'is not Unicode NFC-normalised', suggestion: name.normalize('NFC') });
+  if (name.normalize('NFC') !== name)
+    issues.push({ level: 'error', message: 'is not Unicode NFC-normalised', suggestion: name.normalize('NFC') });
   if (/[\p{Cc}\p{Cf}]/u.test(name)) issues.push({ level: 'error', message: 'contains control or invisible characters' });
-  const cleaned = name.trim().replace(/\s+/g, ' ').replace(/[‘’‚‛′`´]/g, "'").normalize('NFC');
+  const cleaned = name
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/[‘’‚‛′`´]/g, "'")
+    .normalize('NFC');
   const titled = toTitleCase(cleaned);
   if (titled !== cleaned) issues.push({ level: 'warning', message: 'is not in Title Case', suggestion: titled });
   return issues;

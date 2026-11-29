@@ -19,5 +19,8 @@ test('lintName', () => {
   assert.ok(lintName("Dark ‘n' Stormy").some((i) => i.level === 'error'));
   assert.ok(lintName('Gin  Fizz').some((i) => i.level === 'error'));
   assert.ok(lintName('Crème de Cassis').some((i) => i.level === 'error'));
-  assert.deepEqual(lintName('Last word').map((i) => i.level), ['warning']);
+  assert.deepEqual(
+    lintName('Last word').map((i) => i.level),
+    ['warning'],
+  );
 });

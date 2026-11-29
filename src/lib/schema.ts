@@ -6,18 +6,7 @@ import { z } from 'zod';
 
 export const CATEGORIES = ['The Unforgettables', 'Contemporary Classics', 'New Era Drinks', 'Other'] as const;
 
-export const UNITS = [
-  'ml',
-  'dash',
-  'drop',
-  'bar-spoon',
-  'teaspoon',
-  'tablespoon',
-  'piece',
-  'pinch',
-  'splash',
-  'top-up',
-] as const;
+export const UNITS = ['ml', 'dash', 'drop', 'bar-spoon', 'teaspoon', 'tablespoon', 'piece', 'pinch', 'splash', 'top-up'] as const;
 
 /** Units that only make sense with a numeric quantity. */
 export const UNITS_REQUIRING_QUANTITY: ReadonlySet<Unit> = new Set(['ml', 'teaspoon', 'tablespoon', 'bar-spoon', 'piece']);
@@ -66,9 +55,7 @@ export type Glass = (typeof GLASSES)[number];
 export type Category = (typeof CATEGORIES)[number];
 export type IngredientGroup = (typeof INGREDIENT_GROUPS)[number];
 
-const kebabId = z
-  .string()
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be lower-case kebab-case (a-z, 0-9, single hyphens)');
+const kebabId = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'must be lower-case kebab-case (a-z, 0-9, single hyphens)');
 
 const text = z.string().trim().min(1);
 

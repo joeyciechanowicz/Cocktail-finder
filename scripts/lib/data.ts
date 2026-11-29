@@ -1,9 +1,9 @@
 /**
  * Node-side loading and saving of the curated dataset.
  */
-import { readdirSync, readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { CocktailSchema, IngredientCatalogueSchema, type Cocktail, type Ingredient } from '../../src/lib/schema.ts';
+import { type Cocktail, CocktailSchema, type Ingredient, IngredientCatalogueSchema } from '../../src/lib/schema.ts';
 
 export const ROOT = resolve(import.meta.dirname, '..', '..');
 export const DATA_DIR = join(ROOT, 'data');
@@ -21,7 +21,7 @@ export function readJson(path: string): unknown {
 /** Stable, diff-friendly JSON: 2-space indent, trailing newline. */
 export function writeJson(path: string, value: unknown): void {
   mkdirSync(resolve(path, '..'), { recursive: true });
-  writeFileSync(path, JSON.stringify(value, null, 2) + '\n');
+  writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
 
 export interface LoadIssue {
@@ -53,7 +53,10 @@ export function loadIngredients(): Loaded<Ingredient> {
     if (one.success) items.push(one.data);
     else
       for (const issue of one.error.issues)
-        issues.push({ file: rel(INGREDIENTS_FILE), message: `[${index}] ${(entry as { id?: string })?.id ?? '?'}: ${issue.path.join('.') || '(root)'}: ${issue.message}` });
+        issues.push({
+          file: rel(INGREDIENTS_FILE),
+          message: `[${index}] ${(entry as { id?: string })?.id ?? '?'}: ${issue.path.join('.') || '(root)'}: ${issue.message}`,
+        });
   });
   return { items, issues };
 }
@@ -71,7 +74,9 @@ export function loadCocktails(): Loaded<Cocktail & { file: string }> {
   const items: Array<Cocktail & { file: string }> = [];
   const issues: LoadIssue[] = [];
   if (!existsSync(COCKTAILS_DIR)) return { items, issues };
-  for (const name of readdirSync(COCKTAILS_DIR).filter((f) => f.endsWith('.json')).sort()) {
+  for (const name of readdirSync(COCKTAILS_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort()) {
     const file = rel(join(COCKTAILS_DIR, name));
     let raw: unknown;
     try {

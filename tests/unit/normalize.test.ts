@@ -19,5 +19,6 @@ test('fold treats precomposed and combining accents the same', () => {
 });
 
 test('foldKeepLength preserves indices', () => {
-  for (const s of ['Crème de Mûre', 'Kahlúa', 'Bénédictine', "Bee's Knees"]) assert.equal(foldKeepLength(s).length, s.normalize('NFC').length);
+  for (const s of ['Crème de Mûre', 'Kahlúa', 'Bénédictine', "Bee's Knees"])
+    assert.equal(foldKeepLength(s).length, s.normalize('NFC').length);
 });
