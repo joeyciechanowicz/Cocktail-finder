@@ -33,6 +33,7 @@ const nav = [
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={asset('sitemap.xml')} type="application/xml" />
     <meta name="generator" content={Astro.generator} />
     <slot name="head" />
   </head>

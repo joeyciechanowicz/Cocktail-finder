@@ -1,6 +1,10 @@
 # Cocktail Finder
 
 Find cocktails by the ingredients you have. A static site built from the IBA official cocktail list.
+
+**Live site:** https://joeyciechanowicz.github.io/Cocktail-finder/
+
+Every push to `main` that passes CI is deployed to GitHub Pages automatically (`.github/workflows/deploy.yml`). You can also run that workflow by hand from the Actions tab.
 The plan is in [PLAN.md](PLAN.md).
 
 ## Data
