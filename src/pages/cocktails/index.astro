@@ -1,4 +1,5 @@
 ---
+import BarBadges from '../../components/BarBadges.astro';
 import CocktailCard from '../../components/CocktailCard.astro';
 import CocktailFilter from '../../components/CocktailFilter.astro';
 import LetterRail from '../../components/LetterRail.astro';
@@ -14,6 +15,7 @@ const counts = new Map([...groups].map(([letter, list]) => [letter, list.length]
   <header class="page-header stack">
     <h1>Cocktails A–Z</h1>
     <CocktailFilter />
+    <BarBadges />
   </header>
 
   <LetterRail counts={counts} />

@@ -12,6 +12,7 @@
     --color-accent: light-dark(#b4441f, #f08a5d);
     --color-accent-contrast: light-dark(#ffffff, #1b120d);
     --color-focus: light-dark(#1f5fbf, #8ab4ff);
+    --color-success: light-dark(#2d6e38, #7fd28f);
 
     /* Category accents (badges, card rules). */
     --color-unforgettables: light-dark(#7a4b10, #e3b46b);

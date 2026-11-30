@@ -62,7 +62,7 @@ const examples = [
 </cocktail-results>
 
 <script>
-  import { explorer } from '../../client/explorer.ts';
+  import { type Explorer, explorer } from '../../client/explorer.ts';
   import { coveredIngredients, findCocktails, suggestNextIngredients } from '../../lib/match.ts';
   import type { ExplorerCocktail } from '../../site/explorer-data.ts';
   import { url } from '../../site/url.ts';
@@ -72,11 +72,15 @@ const examples = [
   const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
   class CocktailResults extends HTMLElement {
+    #ex!: Explorer;
     /** Groups the user expanded with "Show all". */
     #expanded = new Set<string>();
 
     connectedCallback() {
-      const { store } = explorer();
+      const ex = explorer();
+      if (!ex) return;
+      this.#ex = ex;
+      const { store } = ex;
       this.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
         const example = target.closest<HTMLButtonElement>('[data-example]');
@@ -94,7 +98,7 @@ const examples = [
     }
 
     #render(announce: boolean) {
-      const { data, graph, store, name } = explorer();
+      const { data, graph, store, name } = this.#ex;
       const { have, assumeStaples } = store.bar;
       const empty = have.length === 0;
       this.querySelector<HTMLElement>('[data-empty]')!.hidden = !empty;

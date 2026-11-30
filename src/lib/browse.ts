@@ -29,3 +29,20 @@ export function groupByLetter<T>(items: readonly T[], name: (item: T) => string)
 export function searchText(name: string, aliases: readonly string[] = []): string {
   return [name, ...aliases].map(fold).join(' | ');
 }
+
+/**
+ * Words to search for from a not-found URL path, for "did you mean" suggestions:
+ * "/Cocktail-finder/cocktails/negorni/" → "negorni", "/cocktails/old-fashoned" → "old fashoned".
+ * Returns "" when the path has nothing useful (e.g. the site root).
+ */
+export function queryFromPath(pathname: string, base = '/'): string {
+  let path = decodeURIComponent(pathname);
+  const prefix = base.replace(/\/+$/, '');
+  if (prefix && path.startsWith(prefix)) path = path.slice(prefix.length);
+  const segments = path.split('/').filter((s) => s && s !== 'cocktails' && !/^index(\.html?)?$/.test(s));
+  const last = segments.at(-1) ?? '';
+  return last
+    .replace(/\.html?$/, '')
+    .replace(/[-_+.]+/g, ' ')
+    .trim();
+}

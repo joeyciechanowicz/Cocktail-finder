@@ -48,7 +48,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
 </ingredient-picker>
 
 <script>
-  import { explorer } from '../../client/explorer.ts';
+  import { type Explorer, explorer } from '../../client/explorer.ts';
   import { type FuzzyMatch, fuzzySearch } from '../../lib/fuzzy.ts';
   import type { ExplorerIngredient } from '../../site/explorer-data.ts';
 
@@ -68,6 +68,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
   }
 
   class IngredientPicker extends HTMLElement {
+    #ex!: Explorer;
     #input!: HTMLInputElement;
     #listbox!: HTMLUListElement;
     #chips!: HTMLUListElement;
@@ -76,7 +77,10 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
     #active = -1;
 
     connectedCallback() {
-      const { store } = explorer();
+      const ex = explorer();
+      if (!ex) return;
+      this.#ex = ex;
+      const { store } = ex;
       this.#input = this.querySelector('input[role="combobox"]')!;
       this.#listbox = this.querySelector('[role="listbox"]')!;
       this.#chips = this.querySelector('.picker__chips')!;
@@ -115,7 +119,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
     }
 
     #search() {
-      const { data, store } = explorer();
+      const { data, store } = this.#ex;
       const query = this.#input.value.trim();
       this.#results = query ? fuzzySearch(query, data.ingredients, { limit: 8, exclude: new Set(store.bar.have) }) : [];
       this.#active = this.#results.length ? 0 : -1;
@@ -124,7 +128,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
     }
 
     #render() {
-      const { byId } = explorer();
+      const { byId } = this.#ex;
       this.#listbox.replaceChildren(
         ...this.#results.map((match, index) => {
           const li = document.createElement('li');
@@ -176,7 +180,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
     #choose(index: number) {
       const match = this.#results[index];
       if (!match) return;
-      const { store } = explorer();
+      const { store } = this.#ex;
       store.add(match.item.id);
       this.#input.value = '';
       this.#close();
@@ -206,7 +210,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
           else this.#input.value = '';
           break;
         case 'Backspace': {
-          const { store, name } = explorer();
+          const { store, name } = this.#ex;
           const last = store.bar.have.at(-1);
           if (!this.#input.value && last) {
             store.remove(last);
@@ -221,7 +225,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
     }
 
     #renderChips() {
-      const { store, name } = explorer();
+      const { store, name } = this.#ex;
       this.#chips.replaceChildren(
         ...store.bar.have.map((id) => {
           const li = document.createElement('li');
@@ -244,7 +248,7 @@ const staplesText = `${stapleNames.slice(0, -1).join(', ')} and ${stapleNames.at
     }
 
     #removeChip(chip: HTMLButtonElement) {
-      const { store, name } = explorer();
+      const { store, name } = this.#ex;
       const id = chip.dataset.id!;
       const index = store.bar.have.indexOf(id);
       store.remove(id);

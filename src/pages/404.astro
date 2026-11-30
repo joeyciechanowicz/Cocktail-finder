@@ -1,11 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url } from '../site/url.ts';
+import { asset, url } from '../site/url.ts';
 ---
 
 <Base title="Page not found">
   <section class="stack">
     <h1>Nothing in this glass</h1>
-    <p>We couldn't find that page. Try the <a href={url('cocktails')}>cocktails A–Z</a> or <a href={url()}>find what you can make</a>.</p>
+    <p>We couldn't find that page.</p>
+    <did-you-mean data-src={asset('explorer-data.json')} data-cocktails-href={url('cocktails')} data-base={import.meta.env.BASE_URL}>
+      <div data-suggestions hidden>
+        <p>Did you mean:</p>
+        <ul role="list"></ul>
+      </div>
+    </did-you-mean>
+    <p>
+      Try the <a href={url('cocktails')}>cocktails A–Z</a> or <a href={url()}>find what you can make</a>.
+    </p>
   </section>
 </Base>
+
+<script>
+  import { loadExplorer } from '../client/explorer.ts';
+  import { queryFromPath } from '../lib/browse.ts';
+  import { fuzzySearch, Tier } from '../lib/fuzzy.ts';
+
+  /** Suggests the closest cocktails to a mistyped URL, e.g. /cocktails/negorni/ → Negroni. */
+  class DidYouMean extends HTMLElement {
+    async connectedCallback() {
+      const query = queryFromPath(location.pathname, this.dataset.base);
+      if (!query) return;
+      const ex = await loadExplorer(this.dataset.src!);
+      if (!ex) return;
+      const matches = fuzzySearch(
+        query,
+        ex.data.cocktails.map((c) => ({ ...c, id: c.slug })),
+        { limit: 3 },
+      ).filter((m) => m.tier <= Tier.Typo);
+      if (!matches.length) return;
+      const box = this.querySelector<HTMLElement>('[data-suggestions]')!;
+      box.querySelector('ul')!.replaceChildren(
+        ...matches.map((m) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `${this.dataset.cocktailsHref}${m.item.slug}/`;
+          a.textContent = m.item.name;
+          li.append(a);
+          return li;
+        }),
+      );
+      box.hidden = false;
+    }
+  }
+
+  customElements.define('did-you-mean', DidYouMean);
+</script>
+
+<style>
+  [data-suggestions] ul {
+    padding-inline-start: var(--space-m);
+    font-size: var(--step-1);
+  }
+</style>
