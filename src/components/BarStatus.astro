@@ -1,0 +1,154 @@
+---
+import { asset, url } from '../site/url.ts';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<!--
+  Enhances a recipe page for visitors with a saved bar: marks each ingredient line (✔ have / ✗ missing),
+  summarises what's missing, and offers "I have …" buttons. New visitors download nothing extra:
+  the dataset is only fetched when localStorage already holds ingredients.
+-->
+<bar-status data-src={asset('explorer-data.json')} data-cocktail={slug} data-explorer-href={url()}>
+  <div class="bar-status" data-panel hidden></div>
+  <p class="visually-hidden" role="status" aria-live="polite" data-announce></p>
+</bar-status>
+
+<script>
+  import { type Explorer, hasSavedBar, loadExplorer } from '../client/explorer.ts';
+  import { coveredIngredients, lineSatisfied } from '../lib/match.ts';
+
+  class BarStatus extends HTMLElement {
+    #ex!: Explorer;
+
+    async connectedCallback() {
+      if (!hasSavedBar()) return;
+      const ex = await loadExplorer(this.dataset.src!);
+      if (!ex) return;
+      this.#ex = ex;
+      this.addEventListener('click', (e) => {
+        const button = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-add]');
+        if (!button) return;
+        ex.store.add(button.dataset.add!);
+        this.#say(`Added ${ex.name(button.dataset.add!)} to your bar.`);
+      });
+      ex.store.addEventListener('change', () => this.#render());
+      this.#render();
+    }
+
+    #render() {
+      const { graph, store, name } = this.#ex;
+      const list = document.querySelector<HTMLElement>('.ingredients');
+      const panel = this.querySelector<HTMLElement>('[data-panel]')!;
+      if (!list) return;
+      const rows = [...list.querySelectorAll<HTMLElement>('li[data-ids]')];
+
+      if (store.bar.have.length === 0) {
+        // Bar emptied (e.g. in another tab): back to the plain recipe.
+        delete list.dataset.withStatus;
+        for (const row of rows) {
+          delete row.dataset.status;
+          row.querySelector('.status-text')?.remove();
+        }
+        panel.hidden = true;
+        return;
+      }
+
+      const covered = coveredIngredients(store.bar.have, graph, { assumeStaples: store.bar.assumeStaples });
+      const missing: string[][] = [];
+      list.dataset.withStatus = '';
+      for (const row of rows) {
+        const line = { ids: row.dataset.ids!.split(' '), optional: row.classList.contains('optional') };
+        const have = line.ids.some((id) => covered.has(id));
+        const status = have ? 'have' : line.optional ? 'optional' : 'missing';
+        row.dataset.status = status;
+        let text = row.querySelector<HTMLElement>('.status-text');
+        if (!text) {
+          text = document.createElement('span');
+          text.className = 'status-text visually-hidden';
+          row.prepend(text);
+        }
+        text.textContent = status === 'have' ? 'You have this: ' : status === 'missing' ? 'Missing: ' : 'Optional, not in your bar: ';
+        if (status === 'missing' && !lineSatisfied(line, covered)) missing.push(line.ids);
+      }
+
+      const heading = document.createElement('p');
+      heading.className = 'bar-status__summary';
+      if (missing.length === 0) {
+        heading.textContent = '✔ You have everything for this cocktail.';
+        heading.dataset.complete = '';
+      } else {
+        heading.textContent = `You're missing ${missing.length} ingredient${missing.length === 1 ? '' : 's'}: ${missing
+          .map((ids) => ids.map(name).join(' or '))
+          .join(', ')}.`;
+      }
+      const actions = document.createElement('div');
+      actions.className = 'bar-status__actions';
+      for (const id of missing.flat()) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.add = id;
+        button.textContent = `I have ${name(id)}`;
+        actions.append(button);
+      }
+      const edit = document.createElement('a');
+      edit.href = this.dataset.explorerHref!;
+      edit.textContent = 'Edit your bar';
+      actions.append(edit);
+      panel.replaceChildren(heading, actions);
+      panel.hidden = false;
+    }
+
+    #say(message: string) {
+      const live = this.querySelector<HTMLElement>('[data-announce]')!;
+      live.textContent = '';
+      requestAnimationFrame(() => {
+        live.textContent = message;
+      });
+    }
+  }
+
+  customElements.define('bar-status', BarStatus);
+</script>
+
+<style is:global>
+  bar-status .bar-status {
+    display: grid;
+    gap: var(--space-2xs);
+    margin-block-end: var(--space-s);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-s);
+    background: var(--color-surface-2);
+    font-size: var(--step--1);
+  }
+
+  bar-status .bar-status__summary {
+    font-weight: 600;
+
+    &[data-complete] {
+      color: var(--color-success);
+    }
+  }
+
+  bar-status .bar-status__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-s);
+
+    & button {
+      padding: var(--space-3xs) var(--space-xs);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      background: var(--color-surface);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--color-accent);
+      }
+    }
+  }
+</style>

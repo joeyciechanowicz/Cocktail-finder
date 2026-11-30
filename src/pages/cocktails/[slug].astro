@@ -1,4 +1,5 @@
 ---
+import BarStatus from '../../components/BarStatus.astro';
 import CategoryBadge from '../../components/CategoryBadge.astro';
 import Base from '../../layouts/Base.astro';
 import { formatAmount, formatLine } from '../../lib/format.ts';
@@ -60,6 +61,7 @@ const jsonLd = {
     <div class="recipe">
       <section class="recipe__ingredients" aria-labelledby="ingredients-heading">
         <h2 id="ingredients-heading">Ingredients</h2>
+        <BarStatus slug={cocktail.slug} />
         <ul class="ingredients" role="list">
           {
             ingredients.map((line) => {
@@ -203,6 +205,37 @@ const jsonLd = {
       &:last-child {
         border-block-end: 0;
       }
+    }
+  }
+
+  /* With a saved bar, BarStatus marks each line: ✔ have, ✗ missing, ○ optional and not owned. */
+  .ingredients[data-with-status] li {
+    grid-template-columns: 1.25rem 6.5rem 1fr;
+
+    &::before {
+      content: '';
+      font-weight: 700;
+    }
+
+    &[data-status='have']::before {
+      content: '✔';
+      color: var(--color-success);
+    }
+
+    &[data-status='missing'] {
+      &::before {
+        content: '✗';
+        color: var(--color-accent);
+      }
+
+      & .ingredients__label {
+        font-weight: 600;
+      }
+    }
+
+    &[data-status='optional']::before {
+      content: '○';
+      color: var(--color-text-muted);
     }
   }
 

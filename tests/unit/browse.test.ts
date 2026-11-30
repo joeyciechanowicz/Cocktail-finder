@@ -22,3 +22,12 @@ test('groupByLetter includes every letter, in order', () => {
 test('searchText folds name and aliases', () => {
   assert.equal(searchText('Piña Colada', ['Pina Colada']), 'pina colada | pina colada');
 });
+
+test('queryFromPath extracts search words from a not-found path', async () => {
+  const { queryFromPath } = await import('../../src/lib/browse.ts');
+  assert.equal(queryFromPath('/cocktails/negorni/'), 'negorni');
+  assert.equal(queryFromPath('/Cocktail-finder/cocktails/old-fashoned', '/Cocktail-finder/'), 'old fashoned');
+  assert.equal(queryFromPath('/Cocktail-finder/', '/Cocktail-finder'), '');
+  assert.equal(queryFromPath('/mojito.html'), 'mojito');
+  assert.equal(queryFromPath('/cocktails/pi%C3%B1a-colada/'), 'piña colada');
+});

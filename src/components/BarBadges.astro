@@ -1,0 +1,87 @@
+---
+import { asset, url } from '../site/url.ts';
+---
+
+<!--
+  For visitors with a saved bar: adds "✔ Can make" / "Missing 1" badges to the A–Z cards and a one-line
+  summary. Nothing is fetched for visitors without a saved bar.
+-->
+<bar-badges data-src={asset('explorer-data.json')} data-explorer-href={url()}>
+  <p class="bar-badges__summary" data-summary hidden></p>
+</bar-badges>
+
+<script>
+  import { type Explorer, hasSavedBar, loadExplorer } from '../client/explorer.ts';
+  import { coveredIngredients, matchCocktail } from '../lib/match.ts';
+
+  class BarBadges extends HTMLElement {
+    #ex!: Explorer;
+
+    async connectedCallback() {
+      if (!hasSavedBar()) return;
+      const ex = await loadExplorer(this.dataset.src!);
+      if (!ex) return;
+      this.#ex = ex;
+      ex.store.addEventListener('change', () => this.#render());
+      this.#render();
+    }
+
+    #render() {
+      const { data, graph, store, name } = this.#ex;
+      const covered = coveredIngredients(store.bar.have, graph, { assumeStaples: store.bar.assumeStaples });
+      const bySlug = new Map(data.cocktails.map((c) => [c.slug, c]));
+      const active = store.bar.have.length > 0;
+      let canMake = 0;
+
+      for (const card of document.querySelectorAll<HTMLElement>('[data-cocktail]')) {
+        card.querySelector('.bar-badge')?.remove();
+        const cocktail = bySlug.get(card.dataset.cocktail!);
+        if (!active || !cocktail) continue;
+        const { missing } = matchCocktail(cocktail, covered);
+        if (missing.length > 1) continue;
+        const badge = document.createElement('span');
+        badge.className = 'bar-badge';
+        if (missing.length === 0) {
+          canMake++;
+          badge.dataset.state = 'can';
+          badge.textContent = '✔ You can make this';
+        } else {
+          badge.dataset.state = 'almost';
+          badge.textContent = `Missing ${missing[0]!.ids.map(name).join(' or ')}`;
+        }
+        card.append(badge);
+      }
+
+      const summary = this.querySelector<HTMLElement>('[data-summary]')!;
+      summary.hidden = !active;
+      if (!active) return;
+      const link = document.createElement('a');
+      link.href = this.dataset.explorerHref!;
+      link.textContent = 'Edit your bar';
+      summary.replaceChildren(`With your bar you can make ${canMake} of these. `, link);
+    }
+  }
+
+  customElements.define('bar-badges', BarBadges);
+</script>
+
+<style is:global>
+  bar-badges .bar-badges__summary {
+    font-size: var(--step--1);
+    color: var(--color-text-muted);
+  }
+
+  [data-cocktail] .bar-badge {
+    justify-self: start;
+    font-size: var(--step--1);
+    font-weight: 600;
+
+    &[data-state='can'] {
+      color: var(--color-success);
+    }
+
+    &[data-state='almost'] {
+      color: var(--color-accent);
+    }
+  }
+</style>

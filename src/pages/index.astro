@@ -26,6 +26,14 @@ const payload = JSON.stringify(explorerData()).replaceAll('<', '\\u003c');
     </p>
   </noscript>
 
+  <div class="explorer-error" data-explorer-error hidden role="alert">
+    <h2>Something went wrong</h2>
+    <p>
+      The ingredient explorer couldn't load its data. Try reloading the page, or browse all {cocktails.length} cocktails
+      <a href={url('cocktails')}>A–Z</a>.
+    </p>
+  </div>
+
   <!-- Source order is picker, results, quick-add: on small screens results come straight after the picker. -->
   <div class="explorer" data-explorer hidden>
     <div class="explorer__picker"><IngredientPicker /></div>
@@ -55,6 +63,18 @@ const payload = JSON.stringify(explorerData()).replaceAll('<', '\\u003c');
     padding: var(--space-m);
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-m);
+  }
+
+  .explorer-error {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-m);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-m);
+
+    & h2 {
+      font-size: var(--step-1);
+    }
   }
 
   .explorer {

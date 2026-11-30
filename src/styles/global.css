@@ -81,3 +81,28 @@
     color: var(--color-text-muted);
   }
 }
+
+/* Printed recipes: just the recipe. */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .back,
+  .pager,
+  bar-status,
+  cocktail-filter,
+  .rail {
+    /* biome-ignore lint/complexity/noImportantStyles: print must beat the (more specific) scoped component styles */
+    display: none !important;
+  }
+
+  body {
+    background: none;
+    color: #000;
+  }
+
+  .recipe__ingredients {
+    border: 0;
+    padding: 0;
+  }
+}

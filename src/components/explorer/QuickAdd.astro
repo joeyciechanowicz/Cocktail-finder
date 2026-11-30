@@ -39,7 +39,9 @@ const groups = INGREDIENT_GROUPS.map((group) => ({
 
   class BarQuickAdd extends HTMLElement {
     connectedCallback() {
-      const { store } = explorer();
+      const ex = explorer();
+      if (!ex) return;
+      const { store } = ex;
       this.addEventListener('change', (e) => {
         const box = e.target as HTMLInputElement;
         if (box.type === 'checkbox') store.toggle(box.value, box.checked);
