@@ -117,7 +117,7 @@ function create(data: ExplorerData, syncUrl: boolean): Explorer {
 /** Shows the page's `[data-explorer-error]` message (if any) instead of the explorer. */
 function showError(error: unknown): void {
   console.error(error);
-  for (const el of document.querySelectorAll<HTMLElement>('[data-explorer]')) el.hidden = true;
+  for (const el of document.querySelectorAll<HTMLElement>('[data-explorer], [data-explorer-fallback]')) el.hidden = true;
   for (const el of document.querySelectorAll<HTMLElement>('[data-explorer-error]')) el.hidden = false;
 }
 
@@ -132,6 +132,7 @@ export function explorer(): Explorer | undefined {
     if (!el?.textContent) throw new Error('Explorer data (#explorer-data) is missing from the page.');
     instance = create(JSON.parse(el.textContent) as ExplorerData, true);
     for (const el of document.querySelectorAll<HTMLElement>('[data-explorer]')) el.hidden = false;
+    for (const el of document.querySelectorAll<HTMLElement>('[data-explorer-fallback]')) el.hidden = true;
     return instance;
   } catch (error) {
     showError(error);

@@ -25,6 +25,8 @@ const nav = [
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <!-- Marks JS as available before first paint, so no-JS fallbacks (.js-hidden) never flash. -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <title>{pageTitle}</title>

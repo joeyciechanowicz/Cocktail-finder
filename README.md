@@ -30,6 +30,9 @@ npm run build                 # static site in dist/ (set BASE_PATH=/Cocktail-fi
 npm run check                 # typecheck + lint + unit tests + data validation
 npm run check:links           # after a build: every internal link resolves (same BASE_PATH as the build)
 npm run format                # apply Biome formatting and safe fixes
+npm run test:e2e              # build under /Cocktail-finder and run Playwright + axe (desktop and mobile)
+npm run budget                # after a build: gzipped JS/CSS/HTML per page within budget
+npm run lighthouse            # after a root build: Lighthouse CI (needs Chrome; set CHROME_PATH if not found)
 npm run cocktail -- help      # data CLI: validate, search, show, stage, can-make, …
 npm run cocktail -- can-make --have gin,lemon-juice,cointreau
 ```

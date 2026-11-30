@@ -8,11 +8,11 @@ const categories = CATEGORIES.filter((c) => cocktails.some((x) => x.category ===
 ---
 
 <!--
-  Progressive enhancement: the form is hidden until the custom element upgrades, so without JavaScript the
-  page is a plain, complete A–Z list. State is mirrored to ?q=&category= so filters survive reload and sharing.
+  Progressive enhancement: the form only shows when JavaScript is available (`.js-only`, decided before first
+  paint so nothing shifts), so without JavaScript the page is a plain, complete A–Z list. State is mirrored to ?q=&category= so filters survive reload and sharing.
 -->
 <cocktail-filter data-total={cocktails.length}>
-  <form class="filter" role="search" aria-label="Filter cocktails" hidden>
+  <form class="filter js-only" role="search" aria-label="Filter cocktails">
     <label class="filter__search">
       <span>Search by name</span>
       <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="e.g. Negroni" />
@@ -28,7 +28,7 @@ const categories = CATEGORIES.filter((c) => cocktails.some((x) => x.category ===
         ))
       }
     </fieldset>
-    <p class="filter__status muted" role="status" aria-live="polite"></p>
+    <p class="filter__status muted" role="status" aria-live="polite">{cocktails.length} cocktails</p>
   </form>
   <p class="filter__empty" hidden>
     No cocktails match. <button type="button" class="filter__reset">Clear filters</button>
@@ -54,7 +54,6 @@ const categories = CATEGORIES.filter((c) => cocktails.some((x) => x.category ===
       const radio = this.#form.querySelector<HTMLInputElement>(`input[name="category"][value="${CSS.escape(category)}"]`);
       if (radio) radio.checked = true;
 
-      this.#form.hidden = false;
       this.#form.addEventListener('input', () => this.#update());
       this.#form.addEventListener('submit', (e) => e.preventDefault());
       this.querySelector('.filter__reset')?.addEventListener('click', () => {
