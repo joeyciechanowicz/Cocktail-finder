@@ -2,7 +2,18 @@
  * "What can I make?" logic. Pure functions, shared by the website and the CLI.
  */
 import type { IngredientGraph } from './ingredients.ts';
-import type { Cocktail, IngredientLine } from './schema.ts';
+import type { IngredientLine } from './schema.ts';
+
+/** The parts of an ingredient line matching needs. Full `IngredientLine`s satisfy it. */
+export type MatchLine = Pick<IngredientLine, 'ids' | 'optional'>;
+
+/** The parts of a cocktail matching needs. Full `Cocktail` records satisfy it, as do the slim client-side records. */
+export interface Matchable {
+  name: string;
+  ingredients: readonly MatchLine[];
+}
+
+type LineOf<C extends Matchable> = C['ingredients'][number];
 
 export interface MatchOptions {
   /** Treat staple ingredients (water, sugar, …) as owned. Defaults to true. */
@@ -42,19 +53,19 @@ function addMakeable(covered: Set<string>, graph: IngredientGraph): Set<string> 
   return covered;
 }
 
-export const lineSatisfied = (line: IngredientLine, covered: ReadonlySet<string>): boolean =>
+export const lineSatisfied = (line: MatchLine, covered: ReadonlySet<string>): boolean =>
   line.optional === true || line.ids.some((id) => covered.has(id));
 
-export interface CocktailMatch {
-  cocktail: Cocktail;
-  missing: IngredientLine[];
+export interface CocktailMatch<C extends Matchable> {
+  cocktail: C;
+  missing: LineOf<C>[];
   /** Required lines the user has. */
-  have: IngredientLine[];
+  have: LineOf<C>[];
 }
 
-export function matchCocktail(cocktail: Cocktail, covered: ReadonlySet<string>): CocktailMatch {
-  const missing: IngredientLine[] = [];
-  const have: IngredientLine[] = [];
+export function matchCocktail<C extends Matchable>(cocktail: C, covered: ReadonlySet<string>): CocktailMatch<C> {
+  const missing: LineOf<C>[] = [];
+  const have: LineOf<C>[] = [];
   for (const line of cocktail.ingredients) {
     if (!lineSatisfied(line, covered)) missing.push(line);
     else if (!line.optional) have.push(line);
@@ -66,29 +77,33 @@ export function matchCocktail(cocktail: Cocktail, covered: ReadonlySet<string>):
  * Cocktails missing at most `maxMissing` ingredients, sorted by fewest missing, then most ingredients
  * used, then name.
  */
-export function findCocktails(cocktails: readonly Cocktail[], covered: ReadonlySet<string>, maxMissing = 2): CocktailMatch[] {
+export function findCocktails<C extends Matchable>(
+  cocktails: readonly C[],
+  covered: ReadonlySet<string>,
+  maxMissing = 2,
+): CocktailMatch<C>[] {
   return cocktails
     .map((c) => matchCocktail(c, covered))
     .filter((m) => m.missing.length <= maxMissing)
     .sort((a, b) => a.missing.length - b.missing.length || b.have.length - a.have.length || a.cocktail.name.localeCompare(b.cocktail.name));
 }
 
-export interface Suggestion {
+export interface Suggestion<C extends Matchable> {
   id: string;
   /** Cocktails that would become makeable by adding this ingredient alone. */
-  unlocks: Cocktail[];
+  unlocks: C[];
 }
 
 /** The single ingredients that would unlock the most new cocktails. */
-export function suggestNextIngredients(
-  cocktails: readonly Cocktail[],
+export function suggestNextIngredients<C extends Matchable>(
+  cocktails: readonly C[],
   owned: ReadonlySet<string>,
   graph: IngredientGraph,
   options: MatchOptions = {},
   limit = 3,
-): Suggestion[] {
+): Suggestion<C>[] {
   const covered = coveredIngredients(owned, graph, options);
-  const candidates = new Map<string, Cocktail[]>();
+  const candidates = new Map<string, C[]>();
   for (const c of cocktails) {
     const { missing } = matchCocktail(c, covered);
     if (missing.length !== 1) continue;
@@ -101,7 +116,7 @@ export function suggestNextIngredients(
   // Re-check with the candidate actually added, because adding one ingredient can cover more than one line.
   // A suggested bottle is a specific thing you buy, so it only counts as itself and its ancestors: suggesting
   // generic "Rum" must not claim to unlock every White Rum and Dark Rum recipe at once.
-  const suggestions: Suggestion[] = [];
+  const suggestions: Suggestion<C>[] = [];
   for (const id of candidates.keys()) {
     const withIt = addMakeable(new Set([...covered, id, ...graph.ancestors(id)]), graph);
     const unlocks = cocktails.filter((c) => matchCocktail(c, covered).missing.length > 0 && matchCocktail(c, withIt).missing.length === 0);

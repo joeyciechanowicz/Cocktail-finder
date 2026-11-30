@@ -1,0 +1,351 @@
+---
+import { graph } from '../../site/data.ts';
+
+// One-click example bars for the empty state (only ids that exist, so a data change can't break them).
+const examples = [
+  ['gin', 'lemon', 'cointreau', 'campari', 'sweet-vermouth'],
+  ['white-rum', 'lime', 'mint', 'soda-water'],
+  ['bourbon', 'angostura-bitters', 'lemon'],
+]
+  .map((ids) => ids.filter((id) => graph.get(id)))
+  .filter((ids) => ids.length > 1)
+  .map((ids) => ({ ids, label: ids.map((id) => graph.get(id)!.name).join(', ') }));
+---
+
+<cocktail-results>
+  <div class="results__empty" data-empty>
+    <h2>Start with what you have</h2>
+    <p>Add a few ingredients and we'll show what you can make, and what you're one bottle away from.</p>
+    {
+      examples.length > 0 && (
+        <>
+          <p class="muted">Or try an example bar:</p>
+          <ul class="results__examples" role="list">
+            {examples.map((e) => (
+              <li>
+                <button type="button" data-example={e.ids.join(',')}>
+                  {e.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </div>
+
+
+  <section class="results__group" data-missing="0" hidden aria-labelledby="results-0">
+    <h2 id="results-0">You can make <span data-count></span></h2>
+    <ul class="results__cards" role="list"></ul>
+  </section>
+  <section class="results__suggestions" data-suggestions hidden aria-labelledby="suggestions-heading">
+    <h2 id="suggestions-heading">Next bottle to buy</h2>
+    <ul role="list"></ul>
+  </section>
+  <section class="results__group" data-missing="1" hidden aria-labelledby="results-1">
+    <h2 id="results-1">Missing one ingredient <span data-count></span></h2>
+    <ul class="results__cards" role="list"></ul>
+    <button type="button" class="results__more" data-more hidden></button>
+  </section>
+  <section class="results__group" data-missing="2" hidden aria-labelledby="results-2">
+    <h2 id="results-2">Missing two ingredients <span data-count></span></h2>
+    <ul class="results__cards" role="list"></ul>
+    <button type="button" class="results__more" data-more hidden></button>
+  </section>
+
+  <p class="results__none" data-none hidden>
+    No cocktails are within two ingredients of your bar yet. Try adding a base spirit such as gin, rum or whisky.
+  </p>
+
+  <p class="visually-hidden" role="status" aria-live="polite" data-announce></p>
+</cocktail-results>
+
+<script>
+  import { explorer } from '../../client/explorer.ts';
+  import { coveredIngredients, findCocktails, suggestNextIngredients } from '../../lib/match.ts';
+  import type { ExplorerCocktail } from '../../site/explorer-data.ts';
+  import { url } from '../../site/url.ts';
+
+  /** Cards shown per "missing" group before "Show all". */
+  const PREVIEW = 9;
+  const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+  class CocktailResults extends HTMLElement {
+    /** Groups the user expanded with "Show all". */
+    #expanded = new Set<string>();
+
+    connectedCallback() {
+      const { store } = explorer();
+      this.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const example = target.closest<HTMLButtonElement>('[data-example]');
+        if (example) store.add(...example.dataset.example!.split(','));
+        const add = target.closest<HTMLButtonElement>('[data-add]');
+        if (add) store.add(add.dataset.add!);
+        const more = target.closest<HTMLButtonElement>('[data-more]');
+        if (more) {
+          this.#expanded.add(more.closest<HTMLElement>('[data-missing]')!.dataset.missing!);
+          this.#render(false);
+        }
+      });
+      store.addEventListener('change', () => this.#render(true));
+      this.#render(false);
+    }
+
+    #render(announce: boolean) {
+      const { data, graph, store, name } = explorer();
+      const { have, assumeStaples } = store.bar;
+      const empty = have.length === 0;
+      this.querySelector<HTMLElement>('[data-empty]')!.hidden = !empty;
+
+      const covered = coveredIngredients(have, graph, { assumeStaples });
+      const matches = empty ? [] : findCocktails(data.cocktails, covered, 2);
+      const byMissing = [0, 1, 2].map((n) => matches.filter((m) => m.missing.length === n));
+
+      for (const [n, list] of byMissing.entries()) {
+        const section = this.querySelector<HTMLElement>(`[data-missing="${n}"]`)!;
+        section.hidden = list.length === 0;
+        section.querySelector('[data-count]')!.textContent = `(${list.length})`;
+        const showAll = n === 0 || this.#expanded.has(String(n)) || list.length <= PREVIEW + 1;
+        const shown = showAll ? list : list.slice(0, PREVIEW);
+        section.querySelector('ul')!.replaceChildren(...shown.map((m) => this.#card(m.cocktail, m.missing.map((l) => l.ids.map(name).join(' or ')))));
+        const more = section.querySelector<HTMLButtonElement>('[data-more]');
+        if (more) {
+          more.hidden = showAll;
+          more.textContent = `Show all ${list.length}`;
+        }
+      }
+
+      const suggestions = empty ? [] : suggestNextIngredients(data.cocktails, new Set(have), graph, { assumeStaples }, 3).filter((s) => s.unlocks.length > 0);
+      const suggestionBox = this.querySelector<HTMLElement>('[data-suggestions]')!;
+      suggestionBox.hidden = suggestions.length === 0;
+      suggestionBox.querySelector('ul')!.replaceChildren(
+        ...suggestions.map((s) => {
+          const li = document.createElement('li');
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.add = s.id;
+          const strong = document.createElement('strong');
+          strong.textContent = `Add ${name(s.id)}`;
+          const detail = document.createElement('span');
+          detail.textContent = `unlocks ${plural(s.unlocks.length, 'cocktail')}: ${s.unlocks.map((c) => c.name).join(', ')}`;
+          button.append(strong, detail);
+          li.append(button);
+          return li;
+        }),
+      );
+
+      this.querySelector<HTMLElement>('[data-none]')!.hidden = empty || matches.length > 0;
+
+      if (announce) {
+        const [now, one] = byMissing;
+        this.#say(empty ? 'Your bar is empty.' : `You can make ${plural(now!.length, 'cocktail')}; ${one!.length} more need one ingredient.`);
+      }
+    }
+
+    #card(cocktail: ExplorerCocktail, missing: string[]): HTMLLIElement {
+      const li = document.createElement('li');
+      li.className = 'result-card';
+      li.dataset.category = cocktail.category;
+      const title = document.createElement('h3');
+      const link = document.createElement('a');
+      link.href = url('cocktails', cocktail.slug);
+      link.textContent = cocktail.name;
+      link.style.setProperty('view-transition-name', `cocktail-${cocktail.slug}`);
+      title.append(link);
+      const detail = document.createElement('p');
+      if (missing.length) {
+        detail.className = 'result-card__missing';
+        detail.textContent = `Needs ${missing.join(' and ')}`;
+      } else {
+        detail.className = 'result-card__uses muted';
+        detail.textContent = cocktail.ingredients
+          .filter((l) => !l.optional)
+          .map((l) => l.label)
+          .join(' · ');
+      }
+      li.append(title, detail);
+      return li;
+    }
+
+    #say(message: string) {
+      const live = this.querySelector<HTMLElement>('[data-announce]')!;
+      live.textContent = '';
+      requestAnimationFrame(() => {
+        live.textContent = message;
+      });
+    }
+  }
+
+  customElements.define('cocktail-results', CocktailResults);
+</script>
+
+<style is:global>
+  cocktail-results {
+    display: grid;
+    gap: var(--space-l);
+    container-type: inline-size;
+
+    & h2 {
+      font-size: var(--step-1);
+      margin-block-end: var(--space-s);
+
+      & [data-count] {
+        color: var(--color-text-muted);
+        font-family: var(--font-sans);
+        font-size: var(--step-0);
+        font-weight: 400;
+      }
+    }
+
+    & .results__empty {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-l);
+      border: 1px dashed var(--color-border);
+      border-radius: var(--radius-m);
+
+      & h2 {
+        margin: 0;
+      }
+    }
+
+    & .results__examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2xs);
+      padding: 0;
+      list-style: none;
+
+      & button {
+        padding: var(--space-3xs) var(--space-xs);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-pill);
+        background: var(--color-surface);
+        font-size: var(--step--1);
+        cursor: pointer;
+
+        &:hover {
+          border-color: var(--color-accent);
+        }
+      }
+    }
+
+    & .results__suggestions ul {
+      display: grid;
+      gap: var(--space-2xs);
+      padding: 0;
+      list-style: none;
+
+      & button {
+        display: grid;
+        gap: var(--space-3xs);
+        inline-size: 100%;
+        padding: var(--space-xs) var(--space-s);
+        border: 1px solid color-mix(in oklab, var(--color-accent) 50%, var(--color-border));
+        border-radius: var(--radius-m);
+        background: color-mix(in oklab, var(--color-accent) 7%, var(--color-surface));
+        text-align: start;
+        cursor: pointer;
+
+        &:hover {
+          border-color: var(--color-accent);
+        }
+
+        & strong {
+          color: var(--color-accent);
+        }
+
+        & span {
+          color: var(--color-text-muted);
+          font-size: var(--step--1);
+        }
+      }
+    }
+
+    & .results__cards {
+      display: grid;
+      gap: var(--space-s);
+      padding: 0;
+      list-style: none;
+    }
+
+    @container (min-width: 32rem) {
+      & .results__cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @container (min-width: 50rem) {
+      & .results__cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    & .result-card {
+      position: relative;
+      display: grid;
+      gap: var(--space-3xs);
+      align-content: start;
+      padding: var(--space-s);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-inline-start: 4px solid var(--card-accent, var(--color-border));
+      border-radius: var(--radius-m);
+
+      &[data-category='unforgettables'] {
+        --card-accent: var(--color-unforgettables);
+      }
+      &[data-category='contemporary'] {
+        --card-accent: var(--color-contemporary);
+      }
+      &[data-category='new-era'] {
+        --card-accent: var(--color-new-era);
+      }
+
+      &:hover,
+      &:focus-within {
+        border-color: var(--color-accent);
+        border-inline-start-color: var(--card-accent, var(--color-accent));
+      }
+
+      & h3 {
+        font-size: var(--step-1);
+      }
+
+      & a {
+        color: var(--color-text);
+        text-decoration: none;
+
+        &::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+        }
+      }
+
+      & p {
+        font-size: var(--step--1);
+      }
+    }
+
+    & .result-card__missing {
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    & .results__more {
+      margin-block-start: var(--space-s);
+      padding: var(--space-2xs) var(--space-s);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-s);
+      background: transparent;
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--color-accent);
+      }
+    }
+  }
+</style>
