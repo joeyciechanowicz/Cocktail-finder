@@ -1,0 +1,97 @@
+name: Deploy to GitHub Pages
+
+# Deploys only commits on main that passed CI (all three jobs), or on demand.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel one that is half-way through publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    name: Build for GitHub Pages
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # The exact commit CI tested (workflow_run), or the dispatched ref.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          # From the Pages settings, so a custom domain later needs no change here.
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Check links and size budget
+        run: npm run check:links && npm run budget
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  smoke-test:
+    name: Smoke test the live site
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Key pages respond
+        env:
+          SITE: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          check() {
+            local path="$1" expected="$2" code
+            # The Pages CDN can take a moment to serve a new deployment.
+            for attempt in 1 2 3 4 5 6; do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "${SITE}${path}")
+              [ "$code" = "$expected" ] && break
+              sleep 10
+            done
+            echo "$code ${SITE}${path} (expected $expected)"
+            [ "$code" = "$expected" ]
+          }
+          check "" 200
+          check "cocktails/" 200
+          check "cocktails/negroni/" 200
+          check "explorer-data.json" 200
+          check "sitemap.xml" 200
+          check "cocktails/not-a-cocktail/" 404
+          curl -s "${SITE}" | grep -q 'id="explorer-data"'
+          curl -s "${SITE}cocktails/negroni/" | grep -q '<h1[^>]*>Negroni</h1>'
