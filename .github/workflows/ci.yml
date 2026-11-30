@@ -17,25 +17,59 @@ env:
 
 jobs:
   check:
-    name: Check and build
+    name: Typecheck, lint, unit tests, data
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
           cache: npm
-
       - run: npm ci
+      - run: npm run check
 
-      - name: Typecheck, lint, unit tests, data validation
-        run: npm run check
+  e2e:
+    name: Sub-path build, links, budget, browser and a11y tests
+    runs-on: ubuntu-latest
+    env:
+      # GitHub Pages layout: everything under /Cocktail-finder/, the stricter of the two.
+      BASE_PATH: /Cocktail-finder
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check:links
+      - run: npm run budget
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
 
-      - name: Build at the root (Cloudflare Pages layout)
-        run: npm run build && npm run check:links
-
-      - name: Build under a sub-path (GitHub Pages layout)
-        env:
-          BASE_PATH: /Cocktail-finder
-        run: npm run build && npm run check:links
+  lighthouse:
+    name: Root build, links and Lighthouse
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Cloudflare Pages layout: served at /.
+      - run: npm run build
+      - run: npm run check:links
+      - run: npm run lighthouse
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports/
+          retention-days: 7

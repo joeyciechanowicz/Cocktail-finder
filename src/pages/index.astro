@@ -19,12 +19,11 @@ const payload = JSON.stringify(explorerData()).replaceAll('<', '\\u003c');
     </p>
   </section>
 
-  <noscript>
-    <p class="noscript">
-      The ingredient explorer needs JavaScript. You can still browse all {cocktails.length} cocktails
-      <a href={url('cocktails')}>A–Z</a>.
-    </p>
-  </noscript>
+  <!-- Shown until the explorer starts, so it also covers scripts that fail to load, not just JS being off. -->
+  <p class="noscript no-js-only" data-explorer-fallback>
+    The ingredient explorer needs JavaScript. You can still browse all {cocktails.length} cocktails
+    <a href={url('cocktails')}>A–Z</a>.
+  </p>
 
   <div class="explorer-error" data-explorer-error hidden role="alert">
     <h2>Something went wrong</h2>
@@ -35,7 +34,7 @@ const payload = JSON.stringify(explorerData()).replaceAll('<', '\\u003c');
   </div>
 
   <!-- Source order is picker, results, quick-add: on small screens results come straight after the picker. -->
-  <div class="explorer" data-explorer hidden>
+  <div class="explorer js-only" data-explorer>
     <div class="explorer__picker"><IngredientPicker /></div>
     <div class="explorer__results"><CocktailResults /></div>
     <div class="explorer__quick"><QuickAdd /></div>

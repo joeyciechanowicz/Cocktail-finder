@@ -77,6 +77,13 @@
     white-space: nowrap;
   }
 
+  /* Decided before first paint (the `js` class is set inline in the page head), so nothing pops in and shifts the layout. */
+  .js .no-js-only,
+  html:not(.js) .js-only {
+    /* biome-ignore lint/complexity/noImportantStyles: a layered !important is what beats unlayered component display rules */
+    display: none !important;
+  }
+
   .muted {
     color: var(--color-text-muted);
   }
