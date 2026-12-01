@@ -93,5 +93,10 @@ jobs:
           check "explorer-data.json" 200
           check "sitemap.xml" 200
           check "cocktails/not-a-cocktail/" 404
-          curl -s "${SITE}" | grep -q 'id="explorer-data"'
-          curl -s "${SITE}cocktails/negroni/" | grep -q '<h1[^>]*>Negroni</h1>'
+          # Fetch first, then search: piping curl into `grep -q` fails under pipefail, because grep exits on
+          # the first match and curl then writes to a closed pipe (exit 23).
+          home=$(curl -fsS "${SITE}")
+          grep -q 'id="explorer-data"' <<<"$home"
+          recipe=$(curl -fsS "${SITE}cocktails/negroni/")
+          grep -q '<h1[^>]*>Negroni</h1>' <<<"$recipe"
+          echo "Content checks passed"
